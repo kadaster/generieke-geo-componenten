@@ -155,7 +155,10 @@ export class ExampleIndexComponent {
     new ExampleLayerStylesComponent().componentInfo,
     new ExampleLayerStylesVectorTileComponent().componentInfo,
     new ExampleLayerStylesCapabilitiesComponent().componentInfo,
-    new ExampleLayerStylesCapabilitiesVectorTileComponent().componentInfo
+    new ExampleLayerStylesCapabilitiesVectorTileComponent().componentInfo,
+    new ExampleMapExtraOverzichtComponent().componentInfo,
+    new ExampleMapDriedExtraOverzichtComponent().componentInfo,
+    new ExampleLayerGeojsonComponentAdv().componentInfo
   ];
 
   private readonly sessionStorageService = inject(SessionStorageService);
