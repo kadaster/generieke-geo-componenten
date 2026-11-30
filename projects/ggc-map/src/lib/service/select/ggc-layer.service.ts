@@ -592,31 +592,44 @@ export class GgcLayerService {
     }
   }
 
-  //voegt features toe aan de al bestaande features
+  /**
+   * Voegt features toe aan een bestaande GeoJSON-laag.
+   * Voor andere laagtypen gebeurt er niets.
+   *
+   * @param features - De toe te voegen OpenLayers-features.
+   * @param layerId - De identifier van de laag.
+   * @param mapIndex - De kaart waarop de laag staat;
+   * */
   addFeaturesToLayer(
     features: Feature[],
     layerId: string,
     mapIndex: string = DEFAULT_MAPINDEX
   ): void {
-    //is dit niet meer iets voor een core service?
     if (this.getTypeOfLayer(layerId, mapIndex) === Webservice2DType.GEOJSON) {
-      const layer = this.getLayer(
-        layerId,
-        mapIndex
-      ) as VectorLayer;
-      layer
-        .getSource()!
-        .getFeatures()
-        .push(...features);
+      const layer = this.getLayer(layerId, mapIndex) as VectorLayer;
+      layer.getSource()!.addFeatures(features);
     }
   }
 
-  //overschrijft de features van een laag. Hiermee kan je dus ook alle features verwijderen met bv een lege lijst
+  /**
+   * Overschrijft de features van een laag.
+   * Hiermee kan je dus ook alle features verwijderen met bv een lege lijst
+   *
+   * @param features - De nieuwe lijst met OpenLayers-features of lege lijst.
+   * @param layerId - De identifier van de laag.
+   * @param mapIndex - De kaart waarop de laag staat; standaard DEFAULT_MAPINDEX.
+   */
   setFeaturesInLayer(
     features: Feature[],
     layerId: string,
-    mapIndex?: string
-  ): void {}
+    mapIndex: string = DEFAULT_MAPINDEX
+  ): void {
+    if (this.getTypeOfLayer(layerId, mapIndex) === Webservice2DType.GEOJSON) {
+      const layer = this.getLayer(layerId, mapIndex) as VectorLayer;
+      layer.getSource()!.clear();
+      layer.getSource()!.addFeatures(features);
+    }
+  }
 
   /**
    * Voegt de laag toe met de component die bij het webservice‑type hoort.
