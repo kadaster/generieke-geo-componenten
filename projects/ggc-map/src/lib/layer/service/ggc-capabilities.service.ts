@@ -210,7 +210,7 @@ export class GgcCapabilitiesService {
           layerId: crypto.randomUUID(),
           layerName: layer.name,
           requestCapabilities: true,
-          visible: webService.visible ?? false,
+          visible: webService.visible ?? true,
           zIndex: webService.zIndex
         }));
         return webService;
