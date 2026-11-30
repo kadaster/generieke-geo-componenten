@@ -109,7 +109,14 @@ export class ExampleMapDriedExtraOverzichtComponent
       .pipe(takeUntilDestroyed(this.componentDestroyRef))
       .subscribe((corners) => {
         if (corners === undefined) {
-          this.handleNoCorners();
+          this.setOverzichtkaartGreyedOut(true);
+
+          if (!this.bboxFeature) {
+            return;
+          }
+
+          this.mapService.clearSelectionLayer(this.mapIndexOverzichtkaart);
+          this.bboxFeature = undefined;
           return;
         }
 
@@ -138,17 +145,6 @@ export class ExampleMapDriedExtraOverzichtComponent
         )
       )
     );
-  }
-
-  private handleNoCorners(): void {
-    this.setOverzichtkaartGreyedOut(true);
-
-    if (!this.bboxFeature) {
-      return;
-    }
-
-    this.mapService.clearSelectionLayer(this.mapIndexOverzichtkaart);
-    this.bboxFeature = undefined;
   }
 
   private setBoxStyle() {
