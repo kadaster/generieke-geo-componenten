@@ -4,7 +4,8 @@ import { Webservice2DType } from "@kadaster/ggc-models";
 /**
  * Interface voor het configureren van webservices.
  */
-export interface Webservice {
+/** @inline */
+interface WebserviceBase {
   /** Type service */
   type: Webservice2DType;
 
@@ -17,12 +18,27 @@ export interface Webservice {
   /** extra http headers zoals bijvoorbeeld een API-key bij het opvragen van een webservice. Werkt momenteel alleen voor geojson. */
   customHeaders?: [string, string][];
 
-  /** Kaartlagen die van de service opgehaald worden */
-  layers?: AbstractConfigurableLayerOptions[];
-
-  requestCapabilities?: boolean;
-
   serviceId?: string;
   visible?: boolean;
   zIndex?: number;
 }
+
+/** @inline */
+type WithoutLayers = {
+  /** Verplicht `true` wanneer `layers` ontbreekt. */
+  requestCapabilities: true;
+  layers?: undefined;
+};
+
+/** @inline */
+type WithLayers = {
+  requestCapabilities?: boolean;
+
+  /** Kaartlagen die van de service opgehaald worden */
+  layers: AbstractConfigurableLayerOptions[];
+};
+
+/**
+ * Interface voor het configureren van webservices.
+ */
+export type Webservice = WebserviceBase & (WithoutLayers | WithLayers);
