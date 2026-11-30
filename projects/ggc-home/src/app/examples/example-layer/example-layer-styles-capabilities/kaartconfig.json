@@ -13,7 +13,6 @@
   {
     "type": "wms",
     "url": "https://service.pdok.nl/rvo/habitatrichtlijn-verspreiding-soorten/wms/v1_0",
-    "requestCapabilities": true,
-    "visible": true
+    "requestCapabilities": true
   }
 ]
