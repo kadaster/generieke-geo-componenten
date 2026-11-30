@@ -138,7 +138,7 @@ export class GgcLayerService {
     const result: LayerLegend[] = [];
     const services = this.mapConfigurations.get(mapIndex) ?? [];
     services.forEach((service) => {
-      service.layers.forEach((layer) => {
+      (service.layers ?? []).forEach((layer) => {
         const layerId = layer.layerId;
         if (layerId && this.isVisible(layerId, mapIndex)) {
           result.push(this.buildLayerLegend(layerId, mapIndex));
@@ -535,7 +535,7 @@ export class GgcLayerService {
     mapIndex: string
   ): Webservice2DType | undefined {
     return this.mapConfigurations.get(mapIndex)?.find((service) => {
-      return service.layers.some((layer) => {
+      return service.layers?.some((layer) => {
         return layer.layerId === layerId;
       });
     })?.type;
@@ -570,7 +570,7 @@ export class GgcLayerService {
     return this.mapConfigurations
       .get(mapIndex)
       ?.flatMap((service) => service.layers)
-      .find((layer) => layer.layerId === layerId);
+      .find((layer) => layer?.layerId === layerId);
   }
 
   getStyles(layerId: string, mapIndex: string = DEFAULT_MAPINDEX): Style[] {
@@ -642,7 +642,9 @@ export class GgcLayerService {
         this.initialiseLayers(updatedService, mapIndex).subscribe(() => {
           const event: WebserviceInitialisedEvent = {
             mapIndex: mapIndex,
-            layerIds: updatedService.layers.map((layer) => layer.layerId || ""),
+            layerIds: (updatedService.layers ?? []).map(
+              (layer) => layer.layerId || ""
+            ),
             serviceId: updatedService.serviceId
           };
           if (this.mapConfigurations.get(mapIndex)?.includes(service)) {
@@ -660,16 +662,16 @@ export class GgcLayerService {
   }
 
   private initialiseLayers(service: Webservice, mapIndex: string) {
-    service.layers = service.layers.map((layerOptions) => ({
+    service.layers = service.layers?.map((layerOptions) => ({
       ...layerOptions,
       url: service.url,
       customHeaders: service.customHeaders,
       mapIndex: mapIndex
     }));
-    const layerInitialisations = service.layers.map((layerOptions) =>
+    const layerInitialisations = service.layers?.map((layerOptions) =>
       this.initialiseLayer(layerOptions, service.type, mapIndex)
     );
-    return layerInitialisations.length
+    return layerInitialisations?.length
       ? forkJoin(layerInitialisations)
       : of([]);
   }
@@ -775,7 +777,7 @@ export class GgcLayerService {
     const matchingLayer = this.mapConfigurations
       .get(mapIndex)
       ?.flatMap((service) => service.layers)
-      .find((layer) => layer.layerId === targetLayerId);
+      .find((layer) => layer?.layerId === targetLayerId);
 
     if (!matchingLayer) {
       return undefined;
@@ -789,7 +791,7 @@ export class GgcLayerService {
     const configuration = this.mapConfigurations.get(mapIndex);
     if (configuration) {
       configuration.forEach((service) => {
-        service.layers.forEach((layer) => {
+        (service.layers ?? []).forEach((layer) => {
           if (layer.layerId) {
             this.removeLayer(mapIndex, layer.layerId);
           }
@@ -862,7 +864,7 @@ export class GgcLayerService {
     mapIndex: string
   ): string | undefined {
     return this.mapConfigurations.get(mapIndex)?.find((service) => {
-      return service.layers.some((layer) => {
+      return service.layers?.some((layer) => {
         return layer.layerId === layerId;
       });
     })?.title;

@@ -18,7 +18,7 @@ export interface Webservice {
   customHeaders?: [string, string][];
 
   /** Kaartlagen die van de service opgehaald worden */
-  layers: AbstractConfigurableLayerOptions[];
+  layers?: AbstractConfigurableLayerOptions[];
 
   requestCapabilities?: boolean;
 
