@@ -63,6 +63,7 @@ import { ExampleLayerStylesVectorTileComponent } from "../example-layer/example-
 import { ExampleCapabilitiesLayerOptionsComponent } from "../example-map/example-capabilities-layer-options/example-capabilities-layer-options.component";
 import { ExampleLayerStylesCapabilitiesComponent } from "../example-layer/example-layer-styles-capabilities/example-layer-styles-capabilities.component";
 import { ExampleLayerStylesCapabilitiesVectorTileComponent } from "../example-layer/example-layer-styles-capabilities-vector-tile/example-layer-styles-capabilities-vector-tile.component";
+import { ExampleLayerGeojsonComponentAdv } from "../example-layer/example-layer-geojson-adv/example-layer-geojson-adv.component";
 // PLOP:IMPORT
 
 interface GroupedCards {
@@ -145,6 +146,7 @@ export class ExampleIndexComponent {
     new ExampleConversionComponent().componentInfo,
     new ExampleDynamicLayerOgcBasicComponent().componentInfo,
     new ExampleCapabilitiesLayerOptionsComponent().componentInfo,
+    new ExampleLayerGeojsonComponentAdv().componentInfo,
     // PLOP:CARD
     new Example3dLayerGeojsonComponent().componentInfo,
     new ExampleFeatureInfoTemplateComponent().componentInfo,

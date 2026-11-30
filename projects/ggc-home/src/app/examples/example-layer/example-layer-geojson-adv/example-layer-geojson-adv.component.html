@@ -1,0 +1,80 @@
+<ggc-home-example-format
+  [extraConfigLabel]="`GeoJson Gelderland (json)`"
+  [pathExtraConfig]="'example-layer/example-layer-geojson-adv/gelderland.json'"
+  [pathModule]="urlComponentModule"
+  [title]="componentInfo.title"
+  [urlTSDocs]="tsDocsUrl"
+>
+  @if (componentInfo.tags && componentInfo.tags?.length > 0) {
+    <div page-labels>
+      @for (tag of componentInfo.tags; track tag) {
+        <span class="badge rounded-pill tag-technical mx-1">{{
+          tag.toLocaleLowerCase()
+        }}</span>
+      }
+    </div>
+  }
+
+  <div page-introduction>
+    <p>
+      {{ componentInfo.introduction }}
+    </p>
+    <p>
+      De kaart toont een GeoJSON-laag met de provincie Gelderland. Met de
+      knoppen kan Overijssel als feature aan deze laag worden toegevoegd, kunnen
+      alle features uit de laag worden verwijderd en Gelderland weer worden toegevoegd.
+    </p>
+    <p>
+      Het toevoegen gebeurt met <code>addFeaturesToLayer</code> van de
+      <code>GgcLayerService</code>. Voor het verwijderen wordt
+      <code>setFeaturesInLayer</code> met een lege lijst gebruikt.
+    </p>
+  </div>
+
+  <div page-functionality>
+    <!-- DOCS:START functionality -->
+    <div class="row">
+      <div class="col-xl-8 col-md-8 col-sm-12">
+        <div class="map-container">
+          <ggc-map [mapIndex]="mapIndex" [webServices]="mapConfig"></ggc-map>
+        </div>
+      </div>
+      <!-- DOCS:END functionality -->
+      <div class="col-xl-4 col-md-4 col-sm-12">
+        <div class="row options-toggle">
+          <label class="switch">
+            <input
+              (change)="goToPage('/layer-geojson')"
+              checked
+              type="checkbox"
+            />
+            <span class="slider round"></span>
+            Extra opties
+          </label>
+          <hr />
+          <button
+            (click)="addOverijssel()"
+            class="btn btn-primary mb-3"
+            type="button"
+          >
+            Overijssel toevoegen
+          </button>
+          <button
+            (click)="removeAllFeatures()"
+            class="btn btn-primary mb-3"
+            type="button"
+          >
+            Alle features verwijderen
+          </button>
+          <button
+            (click)="addGelderland()"
+            class="btn btn-primary mb-3"
+            type="button"
+          >
+            Gelderland toevoegen
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</ggc-home-example-format>

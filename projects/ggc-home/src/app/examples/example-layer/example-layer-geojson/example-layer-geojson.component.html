@@ -1,9 +1,9 @@
 <ggc-home-example-format
-  [title]="componentInfo.title"
-  [pathModule]="urlComponentModule"
-  [urlTSDocs]="tsDocsUrl"
-  [pathExtraConfig]="'example-layer/example-layer-geojson/gelderland.json'"
   [extraConfigLabel]="`GeoJson Gelderland (json)`"
+  [pathExtraConfig]="'example-layer/example-layer-geojson/gelderland.json'"
+  [pathModule]="urlComponentModule"
+  [title]="componentInfo.title"
+  [urlTSDocs]="tsDocsUrl"
 >
   @if (componentInfo.tags && componentInfo.tags?.length > 0) {
     <div page-labels>
@@ -27,9 +27,23 @@
 
   <div page-functionality>
     <!-- DOCS:START functionality -->
-    <div class="map-container">
-      <ggc-map [webServices]="mapConfig"></ggc-map>
+    <div class="row">
+      <div class="col-xl-8 col-md-8 col-sm-12">
+        <div class="map-container">
+          <ggc-map [webServices]="mapConfig"></ggc-map>
+        </div>
+      </div>
+
+      <!-- DOCS:END functionality -->
+      <div class="col-xl-4 col-md-4 col-sm-12">
+        <div class="row options-toggle">
+          <label class="switch">
+            <input (change)="goToPage('/layer-geojson-adv')" type="checkbox" />
+            <span class="slider round"></span>
+            Extra opties
+          </label>
+        </div>
+      </div>
     </div>
-    <!-- DOCS:END functionality -->
   </div>
 </ggc-home-example-format>
