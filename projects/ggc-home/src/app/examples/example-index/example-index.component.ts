@@ -152,7 +152,6 @@ export class ExampleIndexComponent {
     new ExampleSearchLocationAlternativeSearchComponent().componentInfo,
     new ExampleLayerStylesComponent().componentInfo,
     new ExampleLayerStylesVectorTileComponent().componentInfo,
-    new Example3dLayerGeojsonComponent().componentInfo,
     new ExampleMapExtraOverzichtComponent().componentInfo,
     new ExampleMapDriedExtraOverzichtComponent().componentInfo,
     // PLOP:CARD
