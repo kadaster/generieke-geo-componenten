@@ -6,7 +6,7 @@
     xmlns="http://www.w3.org/2000/svg"
     aria-label="Terugmeldingen BAG (type svg)"
 >
-  <g id="legend-item-nieuw" role="listitem" >
+  <g role="listitem" >
       <!-- icoon -->
       <g role="img" aria-label="blauwe pin met uitroepteken" transform="matrix(0.74536,0,0,0.74536,1.4219998,1.4841471)">
         <path
@@ -25,7 +25,7 @@
       </text>
     </g>
 
-    <g id="legend-item-onderzoek" role="listitem">
+    <g role="listitem">
       <!-- icoon -->
       <g role="img" aria-label="oranje pin met vraagteken" transform="matrix(0.9317,0,0,0.9317,-1.0628441,13.409907)">
         <path
@@ -45,7 +45,7 @@
       </text>
     </g>
 
-    <g id="legend-item-doorgestuurd" role="listitem">
+    <g role="listitem">
       <!-- icoon -->
       <g role="img" aria-label="oranje pin met pijl naar rechts" transform="matrix(0.74536,0,0,0.74536,1.4219998,64.094387)">
         <path
@@ -64,7 +64,7 @@
       </text>
     </g>
 
-    <g id="legend-item-ingepland" role="listitem">
+    <g role="listitem">
       <!-- icoon -->
       <g role="img" aria-label="oranje pin met vinkje" transform="matrix(0.74536,0,0,0.74536,1.4219998,95.399506)">
         <path
@@ -83,7 +83,7 @@
       </text>
     </g>
 
-    <g id="legend-item-afgerond" role="listitem">
+    <g role="listitem">
       <!-- icoon -->
       <g role="img" aria-label="groene pin met 2 vinkjes" transform="matrix(0.74536,0,0,0.74536,1.4219998,126.70463)">
         <path
@@ -102,7 +102,7 @@
       </text>
     </g>
 
-    <g id="legend-item-afgewezen" role="listitem">
+    <g role="listitem">
       <!-- icoon -->
       <g role="img" aria-label="groene pin met kruis" transform="matrix(0.74536,0,0,0.74536,1.4219998,158.00975)">
         <path
