@@ -10,7 +10,8 @@ import Map from "ol/Map";
 import { of } from "rxjs";
 import {
   FeatureCollectionForCoordinate,
-  GGC_FEATURE_LAYERID
+  GGC_FEATURE_LAYERID,
+  MapComponentEventTypes
 } from "@kadaster/ggc-models";
 
 /**
