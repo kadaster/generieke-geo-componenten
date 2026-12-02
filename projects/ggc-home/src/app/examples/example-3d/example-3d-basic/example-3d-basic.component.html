@@ -2,6 +2,7 @@
   [title]="componentInfo.title"
   [pathModule]="urlComponentModule"
   [urlTSDocs]="tsDocsUrl"
+  [livecodesConfig]="livecodesConfigFactory()"
 >
   @if (componentInfo.tags && componentInfo.tags.length > 0) {
     <div page-labels>
@@ -67,6 +68,6 @@
         </div>
       </div>
     </div>
+    <!-- DOCS:END functionality -->
   </div>
-  <!-- DOCS:END functionality -->
 </ggc-home-example-format>

@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from "@angular/core";
+import { Component, inject, OnInit, signal } from "@angular/core";
 import { ExampleFormatComponent } from "../../example-format/example-format.component";
 import { ComponentInfo } from "../../component-info.model";
 import {
@@ -21,6 +21,9 @@ import { ViewerType } from "@kadaster/ggc-models";
 import { Components } from "../../components.enum";
 import { Themes } from "../../themes.enum";
 import { Tags } from "../../tags.enum";
+import { forkJoin } from "rxjs";
+import type { LivecodesConfigFactory } from "../../example-format/livecodes/livecodes.component";
+import { createDatasetTreeTemplatesLivecodesConfig } from "./example-dataset-tree-templates.livecodes";
 
 @Component({
   selector: "ggc-home-example-dataset-tree-templates",
@@ -58,6 +61,9 @@ export class ExampleDatasetTreeTemplatesComponent
   mapIndex = "example-dataset-tree-templates";
   mapConfig: Webservice[];
   datasetTreeConfig: Theme[];
+  protected readonly livecodesConfigFactory = signal<
+    LivecodesConfigFactory | undefined
+  >(undefined);
   protected resolution: number | undefined;
   protected dataset: any;
   private readonly mapEventsService = inject(GgcMapEventsService);
@@ -69,20 +75,30 @@ export class ExampleDatasetTreeTemplatesComponent
   private readonly datasetTypeCache = new Map<string, string>();
 
   ngOnInit() {
-    this.httpClient
-      .get(
+    forkJoin([
+      this.httpClient.get<Webservice[]>(
         "code/examples/example-dataset-tree/example-dataset-tree-templates/kaartconfig.json"
-      )
-      .subscribe((data) => {
-        this.mapConfig = data as Webservice[];
-      });
-    this.httpClient
-      .get(
+      ),
+      this.httpClient.get<Theme[]>(
         "code/examples/example-dataset-tree/example-dataset-tree-templates/treeconfig.json"
       )
-      .subscribe((data) => {
-        this.datasetTreeConfig = data as Theme[];
-      });
+    ]).subscribe(([mapConfig, datasetTreeConfig]) => {
+      this.mapConfig = mapConfig;
+      this.datasetTreeConfig = datasetTreeConfig;
+      const mapConfigSource = JSON.stringify(mapConfig, null, 2);
+      const datasetTreeConfigSource = JSON.stringify(
+        datasetTreeConfig,
+        null,
+        2
+      );
+      this.livecodesConfigFactory.set((exampleHtml) =>
+        createDatasetTreeTemplatesLivecodesConfig(
+          exampleHtml,
+          mapConfigSource,
+          datasetTreeConfigSource
+        )
+      );
+    });
     this.mapEventsService
       .getZoomendObservableForMap(this.mapIndex)
       .subscribe(() => {

@@ -1,4 +1,4 @@
-import { Component, ViewEncapsulation } from "@angular/core";
+import { Component, computed, ViewEncapsulation } from "@angular/core";
 import { ComponentInfo } from "../../component-info.model";
 import { Components } from "../../components.enum";
 import { Themes } from "../../themes.enum";
@@ -13,6 +13,8 @@ import {
 import { ExampleFormatComponent } from "../../example-format/example-format.component";
 import { httpResource } from "@angular/common/http";
 import { Tags } from "../../tags.enum";
+import type { LivecodesConfigFactory } from "../../example-format/livecodes/livecodes.component";
+import { create3dBasicLivecodesConfig } from "./example-3d-basic.livecodes";
 
 @Component({
   selector: "ggc-home-example-3d-basic",
@@ -57,6 +59,19 @@ export class Example3dBasicComponent {
   protected readonly webServicesResource = httpResource<Webservice[]>(
     () => this.kaartConfig
   );
+
+  protected readonly livecodesConfigFactory = computed<
+    LivecodesConfigFactory | undefined
+  >(() => {
+    const webServicesResource = this.webServicesResource;
+    if (!webServicesResource.hasValue()) {
+      return undefined;
+    }
+
+    const mapConfig = JSON.stringify(webServicesResource.value(), null, 2);
+    return (exampleHtml) =>
+      create3dBasicLivecodesConfig(exampleHtml, mapConfig);
+  });
 
   protected toggleHideLogo() {
     this.hideLogo = !this.hideLogo;

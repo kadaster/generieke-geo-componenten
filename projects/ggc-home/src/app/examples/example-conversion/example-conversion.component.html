@@ -2,6 +2,7 @@
   [pathModule]="urlComponentModule"
   [title]="componentInfo.title"
   [urlTSDocs]="tsDocsUrl"
+  [livecodesConfig]="livecodesConfigFactory"
 >
   @if (componentInfo.tags && componentInfo.tags?.length > 0) {
     <div page-labels>
@@ -23,8 +24,8 @@
   </div>
 
   <div page-functionality>
+    <!-- DOCS:START functionality -->
     <div class="row">
-      <!-- DOCS:START functionality -->
       <div class="col-xl-3 col-lg-4 col-md-5 col-sm-6">
         <b>Uploaden</b>
         <form>
@@ -80,7 +81,7 @@
           ></ggc-map>
         </div>
       </div>
-      <!-- DOCS:END functionality -->
     </div>
+    <!-- DOCS:END functionality -->
   </div>
 </ggc-home-example-format>

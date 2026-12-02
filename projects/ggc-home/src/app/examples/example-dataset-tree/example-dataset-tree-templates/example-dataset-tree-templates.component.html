@@ -5,6 +5,7 @@
   pathKaartConfig="example-dataset-tree/example-dataset-tree-templates/kaartconfig.json"
   pathExtraConfig="example-dataset-tree/example-dataset-tree-templates/treeconfig.json"
   [urlTSDocs]="tsDocsUrl"
+  [livecodesConfig]="livecodesConfigFactory()"
 >
   @if (componentInfo.tags && componentInfo.tags?.length > 0) {
     <div page-labels>
@@ -105,12 +106,12 @@
           </ggc-dataset-tree>
         </div>
       </div>
-      <!-- DOCS:END functionality -->
       <div class="col-xl-9 col-lg-8 col-md-7 col-sm-6">
         <div class="map-container">
           <ggc-map [mapIndex]="mapIndex" [webServices]="mapConfig"></ggc-map>
         </div>
       </div>
+      <!-- DOCS:END functionality -->
     </div>
     <p></p>
   </div>

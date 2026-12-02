@@ -16,6 +16,10 @@ import {
   MapComponentDrawTypes,
   MapComponentEventTypes
 } from "@kadaster/ggc-models";
+// DOCS-SKIP:START
+import type { LivecodesConfigFactory } from "../example-format/livecodes/livecodes.component";
+import { createConversionLivecodesConfig } from "./example-conversion.livecodes";
+// DOCS-SKIP:END
 
 @Component({
   selector: "ggc-home-example-conversion",
@@ -38,6 +42,9 @@ export class ExampleConversionComponent
   } as ComponentInfo;
   urlComponentModule = "example-conversion/example-conversion.component.ts";
   tsDocsUrl = `${document.baseURI}tsdocs/classes/ggc-conversion_src_public-api.GgcConversionService.html`;
+  protected readonly livecodesConfigFactory: LivecodesConfigFactory = (
+    exampleHtml
+  ) => createConversionLivecodesConfig(exampleHtml, document.baseURI);
   // DOCS-SKIP:END
   mapConfig: Webservice[];
   protected readonly mapComponentDrawTypes = MapComponentDrawTypes;
