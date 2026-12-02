@@ -58,6 +58,7 @@ describe("MapComponent(no-testbed), processEvent", () => {
     mapEventsServiceSpy = {
       emitSingleclickEventForMap: vi.fn(),
       emitZoomendEventForMap: vi.fn(),
+      emitMoveendEventForMap: vi.fn(),
       destroyEventsForMap: vi.fn()
     } as MockedObject<CoreMapEventsService>;
 
@@ -134,6 +135,35 @@ describe("MapComponent(no-testbed), processEvent", () => {
       mapEventsServiceSpy.emitSingleclickEventForMap
     ).not.toHaveBeenCalled();
     expect(mapEventsServiceSpy.emitZoomendEventForMap).toHaveBeenCalled();
+    expect(mapEventsServiceSpy.emitMoveendEventForMap).not.toHaveBeenCalled();
+  });
+
+  it('should receive a moveEnd event when "moveend" occurs without a resolution change', () => {
+    const mapViewState = {} as MapViewState;
+    vi.spyOn(mapComponent, "getLocationFromMapEvent").mockReturnValue(
+      mapViewState
+    );
+    const events: MapComponentEvent[] = [];
+    const moveEndEvent: MapEvent = {
+      type: "moveend",
+      map: {} as OlMap
+    } as MapEvent;
+    mapComponent.events.subscribe((result: MapComponentEvent) => {
+      events.push(result);
+    });
+
+    mapComponent.processEvent(moveEndEvent);
+
+    expect(events).toHaveLength(2);
+    expect(events[0].type).toBe(MapComponentEventTypes.ZOOMENDLOCATION);
+    expect(events[1].type).toBe(MapComponentEventTypes.MOVEEND);
+    expect(events[1].mapIndex).toBe(DEFAULT_MAPINDEX);
+    expect(events[1].value).toBe(mapViewState);
+    expect(mapEventsServiceSpy.emitZoomendEventForMap).not.toHaveBeenCalled();
+    expect(mapEventsServiceSpy.emitMoveendEventForMap).toHaveBeenCalledWith(
+      moveEndEvent,
+      DEFAULT_MAPINDEX
+    );
   });
 
   it("getLocationFromMapEvent, should return a MapViewState object", () => {

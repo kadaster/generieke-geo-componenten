@@ -2,6 +2,7 @@ import { TestBed } from "@angular/core/testing";
 import MapBrowserEvent from "ol/MapBrowserEvent";
 import MapEvent from "ol/MapEvent";
 import { CoreMapEventsService } from "./core-map-events.service";
+import { GgcMapEventsService } from "./ggc-map-events.service";
 import { provideZonelessChangeDetection } from "@angular/core";
 
 describe("MapEventsService", () => {
@@ -141,6 +142,57 @@ describe("MapEventsService", () => {
       service.destroyZoomendForMap(mapIndex);
 
       expect(service["zoomendMap"].size).toBe(0);
+    });
+
+    describe("Moveend", () => {
+      it("should deliver move events only to subscribers of the matching map", () => {
+        const event = { type: "moveend" } as MapEvent;
+        const receivedEvents: MapEvent[] = [];
+        const otherMapEvents: MapEvent[] = [];
+        const subscription = service
+          .getMoveendObservableForMap("map")
+          .subscribe((mapEvent) => receivedEvents.push(mapEvent));
+        const otherSubscription = service
+          .getMoveendObservableForMap("other-map")
+          .subscribe((mapEvent) => otherMapEvents.push(mapEvent));
+
+        service.emitMoveendEventForMap(event, "map");
+
+        expect(receivedEvents).toEqual([event]);
+        expect(otherMapEvents).toEqual([]);
+        subscription.unsubscribe();
+        otherSubscription.unsubscribe();
+      });
+
+      it("should replay the latest move event through the public service", () => {
+        const mapEventsService = TestBed.inject(GgcMapEventsService);
+        const firstEvent = { type: "first" } as MapEvent;
+        const latestEvent = { type: "moveend" } as MapEvent;
+        service.emitMoveendEventForMap(firstEvent, "map");
+        service.emitMoveendEventForMap(latestEvent, "map");
+        const receivedEvents: MapEvent[] = [];
+        const subscription = mapEventsService
+          .getMoveendObservableForMap("map")
+          .subscribe((mapEvent) => receivedEvents.push(mapEvent));
+
+        expect(receivedEvents).toEqual([latestEvent]);
+        subscription.unsubscribe();
+      });
+
+      it("should clear the move event when the map events are destroyed", () => {
+        const event = { type: "moveend" } as MapEvent;
+        service.emitMoveendEventForMap(event, "map");
+        service.destroyEventsForMap("map");
+        const receivedEvents: MapEvent[] = [];
+        const subscription = service
+          .getMoveendObservableForMap("map")
+          .subscribe((mapEvent) => receivedEvents.push(mapEvent));
+
+        expect(receivedEvents).toEqual([]);
+        service.emitMoveendEventForMap(event, "map");
+        expect(receivedEvents).toEqual([event]);
+        subscription.unsubscribe();
+      });
     });
   });
 });

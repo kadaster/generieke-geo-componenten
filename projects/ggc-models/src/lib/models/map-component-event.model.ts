@@ -14,6 +14,8 @@ export enum MapComponentEventTypes {
   ZOOMEND = "zoomEnd",
   /** Zoomactie naar een specifieke locatie is beëindigd */
   ZOOMENDLOCATION = "zoomEndLocation",
+  /** Kaart is verplaatst zonder dat er is ingezoomd of uitgezoomd */
+  MOVEEND = "moveEnd",
   /** Enkelvoudige klik op de kaart */
   SINGLECLICK = "singleClick",
   /** WMS capabilities zijn opgehaald */

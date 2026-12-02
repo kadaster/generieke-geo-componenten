@@ -26,4 +26,20 @@ export class GgcMapEventsService {
   getZoomendObservableForMap(mapName: string): Observable<MapEvent> {
     return this.coreMapEventsService.getZoomendObservableForMap(mapName);
   }
+
+  /**
+   * Geeft een observable voor het einde van een kaartbeweging zonder zoom.
+   * De laatste gebeurtenis wordt opnieuw uitgezonden bij een nieuw abonnement.
+   *
+   * @param mapName Index van de kaart
+   * @returns Observable met het OpenLayers {@link MapEvent}
+   */
+  getMoveendObservableForMap(mapName: string): Observable<MapEvent> {
+    return this.coreMapEventsService.getMoveendObservableForMap(mapName);
+  }
+
+  /** @deprecated Gebruik {@link getMoveendObservableForMap}. */
+  getMovendObservableForMap(mapName: string): Observable<MapEvent> {
+    return this.getMoveendObservableForMap(mapName);
+  }
 }

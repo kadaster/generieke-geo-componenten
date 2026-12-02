@@ -18,9 +18,14 @@ export class CoreMapEventsService {
     () => new ReplaySubject<MapEvent>(1)
   );
 
+  private moveendMap = new ObservableMapWrapper<string, MapEvent>(
+    () => new ReplaySubject<MapEvent>(1)
+  );
+
   destroyEventsForMap(mapIndex: string): void {
     this.destroySingleclickForMap(mapIndex);
     this.destroyZoomendForMap(mapIndex);
+    this.destroyMoveendForMap(mapIndex);
   }
 
   // should only be called from map.component.ts
@@ -49,6 +54,19 @@ export class CoreMapEventsService {
 
   destroyZoomendForMap(mapIndex: string): void {
     this.zoomendMap.delete(mapIndex);
+  }
+
+  // should only be called from map.component.ts
+  emitMoveendEventForMap(evt: MapEvent, mapIndex: string): void {
+    this.moveendMap.getOrCreateSubject(mapIndex).next(evt);
+  }
+
+  getMoveendObservableForMap(mapIndex: string): Observable<MapEvent> {
+    return this.moveendMap.getOrCreateObservable(mapIndex);
+  }
+
+  destroyMoveendForMap(mapIndex: string): void {
+    this.moveendMap.delete(mapIndex);
   }
 
   getLoadingObservableForMap(mapIndex: string): Observable<boolean> {

@@ -131,7 +131,7 @@ export class GgcMapComponent implements AfterViewInit, OnDestroy {
    * Emit o.a.:
    * - MAPINITIALIZED
    * - SINGLECLICK
-   * - ZOOMEND / ZOOMENDLOCATION
+   * - MOVEEND / ZOOMEND / ZOOMENDLOCATION
    * - LOADING
    */
   readonly events = output<MapComponentEvent>();
@@ -255,6 +255,20 @@ export class GgcMapComponent implements AfterViewInit, OnDestroy {
           );
           this.lastChangeResolutionEvent = undefined;
           this.mapEventsService.emitZoomendEventForMap(
+            mapEvent as MapEvent,
+            this.mapIndex()
+          );
+        } else {
+          this.events.emit(
+            new MapComponentEvent(
+              MapComponentEventTypes.MOVEEND,
+              this.mapIndex(),
+              "De kaart is verplaatst zonder dat er is ingezoomd of uitgezoomd.",
+              undefined,
+              mapViewState
+            )
+          );
+          this.mapEventsService.emitMoveendEventForMap(
             mapEvent as MapEvent,
             this.mapIndex()
           );
