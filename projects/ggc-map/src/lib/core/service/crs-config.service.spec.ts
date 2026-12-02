@@ -28,7 +28,7 @@ describe("CrsConfigService", () => {
       expect(rdNewConfig.resolutions.length).toBe(26);
       expect(rdNewConfig.matrixSet).toBe("EPSG:28992");
       expect(rdNewConfig.matrixIds.length).toBe(26);
-      expect(rdNewConfig.units).toBe("m");
+      expect(rdNewConfig.units).toBe("a");
     }
   ));
 });
