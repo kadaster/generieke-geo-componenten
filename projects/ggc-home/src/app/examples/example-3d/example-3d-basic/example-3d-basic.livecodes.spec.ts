@@ -17,8 +17,21 @@ describe("create3dBasicLivecodesConfig", () => {
     expect(config.stylesheets).toContain(
       "https://cdn.jsdelivr.net/npm/cesium@1.134.0/Build/Cesium/Widgets/widgets.css"
     );
-    expect(config.script?.content).toContain(
-      'buildModuleUrl.setBaseUrl(\n  "https://cdn.jsdelivr.net/npm/cesium@1.134.0/Build/Cesium/"\n)'
+    expect(config.script?.hiddenContent).toContain(
+      'buildModuleUrl.setBaseUrl("https://cdn.jsdelivr.net/npm/cesium@1.134.0/Build/Cesium/")'
+    );
+    expect(config.script?.content).not.toContain("buildModuleUrl");
+  });
+
+  it("should start Angular after the visible editor code without showing the startup code", () => {
+    const config = create3dBasicLivecodesConfig("", "[]");
+
+    expect(config.script?.content).not.toMatch(
+      /bootstrapApplication|provideHttpClient|@angular\/compiler/
+    );
+    expect(config.script?.hiddenContent).toContain(
+      "{{__livecodes_editor_content__}}\n\n" +
+        "bootstrapApplication(App, { providers: [provideHttpClient()] })"
     );
   });
 

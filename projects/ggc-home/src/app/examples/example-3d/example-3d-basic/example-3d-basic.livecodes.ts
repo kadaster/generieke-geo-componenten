@@ -47,11 +47,18 @@ ggc-map-3d-viewer { display: block; height: 100%; }
     ],
     script: {
       language: "typescript",
-      content: `import "@angular/compiler";
-import { Component } from "@angular/core";
+      hiddenContent: `import "@angular/compiler";
 import { provideHttpClient } from "@angular/common/http";
 import { bootstrapApplication } from "@angular/platform-browser";
 import { buildModuleUrl } from "@cesium/engine";
+
+buildModuleUrl.setBaseUrl("https://cdn.jsdelivr.net/npm/cesium@${cesiumVersion}/Build/Cesium/");
+
+{{__livecodes_editor_content__}}
+
+bootstrapApplication(App, { providers: [provideHttpClient()] })
+  .catch(console.error);`,
+      content: `import { Component } from "@angular/core";
 import {
   cameraOptionsTorentjeDenHaag,
   GgcControlsComponent,
@@ -60,10 +67,6 @@ import {
   type ViewerOptions,
   type Webservice
 } from "@kadaster/ggc-map-3d";
-
-buildModuleUrl.setBaseUrl(
-  "https://cdn.jsdelivr.net/npm/cesium@${cesiumVersion}/Build/Cesium/"
-);
 
 @Component({
   selector: "app",
@@ -90,10 +93,7 @@ class App {
   protected toggleHideLogo(): void {
     this.hideLogo = !this.hideLogo;
   }
-}
-
-bootstrapApplication(App, { providers: [provideHttpClient()] })
-  .catch(console.error);`
+}`
     },
     activeEditor: "script",
     customSettings: {

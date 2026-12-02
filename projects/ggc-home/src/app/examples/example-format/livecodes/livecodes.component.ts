@@ -17,7 +17,19 @@ export type LivecodesConfigFactory = (exampleHtml: string) => Partial<Config>;
     @if (failed()) {
       <p role="alert">LiveCodes kon niet worden geladen.</p>
     }
-    <div #container></div>
+    <div #container class="playground" data-default-styles="false"></div>
+  `,
+  styles: `
+    .playground {
+      box-sizing: border-box;
+      height: calc(100dvh - 6rem);
+      min-height: 40rem;
+      overflow: hidden;
+      resize: vertical;
+      border: 1px solid black;
+      border-radius: 8px;
+      background: white;
+    }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush
 })
