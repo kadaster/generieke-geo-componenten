@@ -36,7 +36,8 @@
             "layers": [
               { "layerId": "landsgrens" },
               { "layerId": "provincies" },
-              { "layerId": "gemeenten" }
+              { "layerId": "gemeenten" },
+              { "layerId": "bagVector" }
             ]
           }
         ]

@@ -6,6 +6,20 @@ vervolgens de applicatie met 'ng serve -o'.
 In angular.json is de optie "vendorSourceMap" toegevoegd, zodat bij het starten van de applicatie ook de sourceMap van
 de ggc worden toegevoegd en deze code te debuggen is.
 
+### Qwen lokaal gebruiken
+
+Voor het Qwen-voorbeeld is een lokale ontwikkelproxy nodig. Stel in PowerShell een
+gatewaytoken in en start GGC Home met de proxy:
+
+```powershell
+$env:QWEN_API_TOKEN = "<gatewaytoken>"
+npm start -- --project ggc-home --proxy-config proxy.qwen.cjs
+```
+
+De proxy voegt de token server-side toe en is alleen beschikbaar tijdens lokaal
+ontwikkelen. Voor een productieomgeving is een eigen backend of reverse proxy nodig.
+Start de ontwikkelserver opnieuw wanneer de token of proxyconfiguratie verandert.
+
 ## Lokaal aanpassingen van componenten testen
 
 Als je lokaal een aanpassing maakt aan een (of meerdere) component(en) en deze gemakkelijk wilt testen binnen een andere

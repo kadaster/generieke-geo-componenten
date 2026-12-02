@@ -109,7 +109,48 @@
             Verberg of toon hoogste niveau in de boom (theme)
           </label>
         </div>
+        <div>
+          <ggc-legend [collapsable]="true" [defaultExpanded]="false" [mapIndex]="mapIndex"></ggc-legend>
+        </div>
       </div>
     </div>
+
+    <section class="chat" aria-labelledby="qwen-chat-heading">
+      <h2 id="qwen-chat-heading">Chat met Qwen</h2>
+      <div role="log" aria-label="Gesprek met Qwen" aria-live="polite">
+        @for (message of chatMessages(); track message) {
+          <div class="chat-message">
+            <strong>{{ message.role === "user" ? "Vraag" : "Qwen" }}</strong>
+            <p>{{ message.content }}</p>
+          </div>
+        }
+      </div>
+      <p role="status">
+        @if (isSendingQuestion()) {
+          Antwoord ophalen...
+        }
+      </p>
+      @if (chatError()) {
+        <p role="alert">{{ chatError() }}</p>
+      }
+      <form (submit)="sendQuestion($event)">
+        <label for="qwen-question">Vraag</label>
+        <textarea
+          id="qwen-question"
+          rows="3"
+          [formField]="questionForm.question"
+        ></textarea>
+        <button
+          type="submit"
+          [disabled]="
+            isSendingQuestion() ||
+            questionForm().invalid() ||
+            !questionForm.question().value().trim()
+          "
+        >
+          Verstuur vraag
+        </button>
+      </form>
+    </section>
   </div>
 </ggc-home-example-format>

@@ -55,5 +55,20 @@
         "visible": true
       }
     ]
+  },
+  {
+    "type": "vector",
+    "url": "https://api.pdok.nl/kadaster/bag/ogc/v2/tiles/NetherlandsRDNewQuad/{z}/{y}/{x}?f=mvt",
+    "layers": [
+      {
+        "layerId": "bagVector",
+        "title": "BAG",
+        "style": "https://api.pdok.nl/kadaster/bag/ogc/v2/styles/bag_standaardvisualisatie__netherlandsrdnewquad?f=mapbox",
+        "maxResolution": 0.84,
+        "visible": false,
+        "enableOverzoom": true,
+        "getFeatureInfoOnSingleclick": true
+      }
+    ]
   }
 ]

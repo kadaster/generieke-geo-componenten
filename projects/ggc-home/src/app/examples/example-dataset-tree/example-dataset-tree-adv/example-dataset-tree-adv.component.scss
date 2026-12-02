@@ -1,3 +1,21 @@
 .dataset-tree-container {
   border: gray 1px solid;
 }
+
+.chat {
+  margin-top: 1.5rem;
+}
+
+.chat-message p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.chat form {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.chat button {
+  justify-self: start;
+}
