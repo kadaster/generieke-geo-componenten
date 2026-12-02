@@ -52,6 +52,9 @@ describe("QuickstartComponent", () => {
       const script = playground.setConfig.mock.lastCall?.[0].script.content;
       expect(script).not.toContain("templateUrl:");
       expect(script).not.toContain("styleUrl:");
+      if (example.step === 3) {
+        expect(script).toContain('"layerId": "brtAchtergrondkaartStandaard"');
+      }
     }
     expect(playground.run).toHaveBeenCalledTimes(examples.length);
   });

@@ -117,6 +117,7 @@ export class App {
       "type": "wmts",
       "layers": [
         {
+          "layerId": "brtAchtergrondkaartStandaard",
           "title": "BRT achtergrond kaart Standaard (WMTS)", // Weergavenaam (voor de eindgebruiker)
           "activeLegend": {
             "legendUrl": "https://service.pdok.nl/lv/bgt/wmts/v1_0/standaardvisualisatie/legend.png"
