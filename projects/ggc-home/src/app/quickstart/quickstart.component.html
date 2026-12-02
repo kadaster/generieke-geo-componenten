@@ -2,7 +2,6 @@
   <h1 class="nl-heading nl-heading--level-3 ggc-heading">
     Quick start met de Generieke Geo Componenten
   </h1>
-  <div id="container"></div>
   <p class="nl-paragraph ggc-paragraph">
     Deze quick start helpt je op weg om te beginnen met de Generieke Geo
     Componenten in een Angular applicatie.
@@ -163,6 +162,16 @@
       [highlight]="mapTypescript"
       language="ts"
     ></code></pre>
+    <p class="nl-paragraph ggc-paragraph">
+      Probeer dit ook hieronder: vervang in het TypeScript-tabblad de TODO in
+      <code>template</code> door de HTML hierboven. Voeg de import, de component
+      in <code>imports</code> en <code>webServices</code> toe op de aangegeven
+      plekken. Laat de bootstrap staan; die is nodig voor deze oefenomgeving.
+      Je hoeft het pakket hier niet te installeren.
+    </p>
+  }
+  <div id="container" [hidden]="currentStep !== 2"></div>
+  @if (currentStep === 2) {
     <p class="nl-paragraph ggc-paragraph">
       Je zou nu al een werkende kaart moeten zien die lijkt op de kaart
       hieronder! (De zoom-knoppen in het voorbeeld hebben een andere styling)

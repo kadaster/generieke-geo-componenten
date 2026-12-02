@@ -805,10 +805,22 @@ export class App {
           content: `import '@angular/compiler';
 import { provideHttpClient } from '@angular/common/http';
 import { bootstrapApplication } from '@angular/platform-browser';
-${this.mapTypescript.replace(
-  "templateUrl: './app.html',\n  styleUrl: './app.scss'",
-  `template: ${JSON.stringify(this.mapHtml)}`
-)}
+import { Component } from '@angular/core';
+// TODO: Voeg de import van GgcMapComponent en Webservice toe.
+
+@Component({
+  selector: 'app-root',
+  imports: [
+    // TODO: Voeg GgcMapComponent toe.
+  ],
+  template: \`
+    <!-- TODO: Plaats hier de HTML uit stap 2. -->
+  \`
+})
+export class App {
+  // TODO: Voeg webServices met de kaartlaag toe.
+}
+
 bootstrapApplication(App, { providers: [provideHttpClient()] })
   .catch((error) => console.error(error));`
         },
