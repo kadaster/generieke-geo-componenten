@@ -5,7 +5,7 @@ import { NgClass } from "@angular/common";
 import { GgcLegendComponent } from "@kadaster/ggc-legend";
 import { SessionStorageService } from "../service/session-storage.service";
 import { ActivatedRoute, Router } from "@angular/router";
-import { createPlayground, EmbedOptions, Playground } from "livecodes";
+import { createPlayground } from "livecodes";
 import {
   GgcSearchLocationComponent,
   SearchLocationOptions
@@ -796,8 +796,84 @@ export class App {
     });
 
     await createPlayground("#container", {
-      template: 'angular'
-      // embed options
+      template: "angular",
+      config: {
+        markup: { language: "html", content: "<app-root></app-root>" },
+        style: { language: "scss", content: "" },
+        script: {
+          language: "typescript",
+          content: `import '@angular/compiler';
+import { provideHttpClient } from '@angular/common/http';
+import { bootstrapApplication } from '@angular/platform-browser';
+${this.mapTypescript.replace(
+  "templateUrl: './app.html',\n  styleUrl: './app.scss'",
+  `template: ${JSON.stringify(this.mapHtml)}`
+)}
+bootstrapApplication(App, { providers: [provideHttpClient()] })
+  .catch((error) => console.error(error));`
+        },
+        imports: {
+          "@angular/compiler": "https://esm.sh/@angular/compiler@22.3.0",
+          "@angular/core": "https://esm.sh/@angular/core@22.3.0",
+          "@angular/common/http": "https://esm.sh/@angular/common@22.3.0/http",
+          "@angular/platform-browser":
+            "https://esm.sh/@angular/platform-browser@22.3.0",
+          "@kadaster/ggc-map":
+            "https://esm.sh/@kadaster/ggc-map@5.5.0?external=@angular/core,@angular/common,@angular/common/http,ol",
+          ol: "https://unpkg.com/ol@10.9.0/index.js",
+          "ol/": "https://unpkg.com/ol@10.9.0/",
+          // Resolve extensionless imports to the same modules as OpenLayers' internal imports.
+          ...Object.fromEntries(
+            [
+              "Feature",
+              "Map",
+              "Observable",
+              "View",
+              "control",
+              "control/MousePosition",
+              "events",
+              "events/condition",
+              "extent",
+              "format",
+              "format/GeoJSON",
+              "format/WKT",
+              "geom",
+              "geom/LineString",
+              "geom/Polygon",
+              "has",
+              "interaction",
+              "interaction/Draw",
+              "layer/Image",
+              "layer/Tile",
+              "layer/Vector",
+              "layer/VectorTile",
+              "proj",
+              "proj/Projection",
+              "source",
+              "source/Cluster",
+              "source/ImageWMS",
+              "source/Vector",
+              "source/VectorTile",
+              "source/WMTS",
+              "style",
+              "style/Circle",
+              "style/Fill",
+              "style/Stroke",
+              "style/Style",
+              "tilegrid/TileGrid",
+              "tilegrid/WMTS"
+            ].map((module) => [
+              `ol/${module}`,
+              `https://unpkg.com/ol@10.9.0/${module}.js`
+            ])
+          ),
+          rbush: "https://esm.sh/rbush@4",
+          earcut: "https://esm.sh/earcut@3",
+          geotiff: "https://esm.sh/geotiff@3",
+          pbf: "https://esm.sh/pbf@4.0.1",
+          zarrita: "https://esm.sh/zarrita@0.7"
+        }
+      }
     });
   }
 
