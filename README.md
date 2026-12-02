@@ -93,3 +93,5 @@ In de angular.json:
   }
 }
 ```
+
+trigger
