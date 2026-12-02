@@ -1001,7 +1001,7 @@ bootstrapApplication(App, { providers: [provideHttpClient()] })
     "@kadaster/ggc-dataset-tree":
       "https://esm.sh/@kadaster/ggc-dataset-tree@5.1.0?external=@angular/core,@angular/common,@kadaster/ggc-map,@kadaster/ggc-map-3d,@kadaster/ggc-models,bootstrap,popper.js",
     "@kadaster/ggc-toolbar":
-      "https://esm.sh/@kadaster/ggc-toolbar@5.0.0?external=@angular/core,@angular/common,@kadaster/ggc-models",
+      "https://esm.sh/@kadaster/ggc-toolbar@5.0.0?external=@angular/core,@angular/common,@kadaster/ggc-map,@kadaster/ggc-models",
     "@kadaster/ggc-map-3d":
       "https://esm.sh/@kadaster/ggc-map-3d@5.0.1?external=@angular/core,@angular/common,@kadaster/ggc-models,@cesium/engine,@cesium/widgets,jsonschema,url",
     "@cesium/engine":
