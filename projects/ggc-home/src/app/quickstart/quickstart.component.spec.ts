@@ -1,7 +1,7 @@
 import { TestBed } from "@angular/core/testing";
 import { ActivatedRoute, Router } from "@angular/router";
 import { GgcDrawService } from "@kadaster/ggc-map";
-import { of } from "rxjs";
+import { of, Subject } from "rxjs";
 import { vi } from "vitest";
 import { SessionStorageService } from "../service/session-storage.service";
 import { QuickstartComponent } from "./quickstart.component";
@@ -36,6 +36,60 @@ describe("QuickstartComponent", () => {
       "@kadaster/ggc-map"
     );
     expect(imports["@kadaster/ggc-map"]).toContain("@kadaster/ggc-map@5.5.0");
+  });
+
+  it("should configure Cesium outside the visible 3D exercise and clear it for other steps", async () => {
+    const queryParams = new Subject<{ step: number }>();
+    TestBed.configureTestingModule({
+      providers: [
+        { provide: ActivatedRoute, useValue: { queryParams } },
+        { provide: Router, useValue: {} },
+        { provide: GgcDrawService, useValue: {} },
+        { provide: SessionStorageService, useValue: {} }
+      ]
+    });
+    const playground = {
+      show: vi.fn().mockResolvedValue(undefined),
+      setConfig: vi.fn().mockResolvedValue(undefined),
+      run: vi.fn().mockResolvedValue(undefined)
+    };
+    createPlayground.mockResolvedValue(playground);
+    const component = TestBed.runInInjectionContext(
+      () => new QuickstartComponent()
+    );
+    await component.ngOnInit();
+
+    queryParams.next({ step: 8 });
+    await vi.waitFor(() =>
+      expect(playground.setConfig).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          script: expect.objectContaining({
+            content: expect.not.stringContaining("CESIUM_BASE_URL"),
+            hiddenContent: expect.stringContaining(
+              "https://cdnjs.cloudflare.com/ajax/libs/cesium/1.134.1/"
+            )
+          })
+        })
+      )
+    );
+    await component.vulVoorbeeldoplossingIn();
+    expect(playground.setConfig).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        script: expect.objectContaining({
+          content: expect.not.stringContaining("CESIUM_BASE_URL"),
+          hiddenContent: expect.stringContaining("CESIUM_BASE_URL")
+        })
+      })
+    );
+
+    queryParams.next({ step: 2 });
+    await vi.waitFor(() =>
+      expect(playground.setConfig).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          script: expect.objectContaining({ hiddenContent: "" })
+        })
+      )
+    );
   });
 
   it("should insert the corresponding inline template in every live solution", async () => {
@@ -73,12 +127,12 @@ describe("QuickstartComponent", () => {
 
       expect(playground.setConfig).toHaveBeenLastCalledWith(
         expect.objectContaining({
-          script: {
+          script: expect.objectContaining({
             language: "typescript",
             content: expect.stringContaining(
               `template: \`\n${example.html}\n\``
             )
-          }
+          })
         })
       );
       const script = playground.setConfig.mock.lastCall?.[0].script.content;
@@ -87,6 +141,7 @@ describe("QuickstartComponent", () => {
       if (example.step === 3) {
         expect(script).toContain('"layerId": "brtAchtergrondkaartStandaard"');
       }
+      expect(script).not.toContain("CESIUM_BASE_URL");
     }
     expect(playground.run).toHaveBeenCalledTimes(examples.length);
   });

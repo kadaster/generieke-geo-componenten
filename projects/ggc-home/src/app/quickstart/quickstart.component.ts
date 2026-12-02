@@ -1068,6 +1068,8 @@ bootstrapApplication(App, { providers: [provideHttpClient()] })
     )
   };
   private playgroundUpdateId = 0;
+  private readonly cesiumPlaygroundSetup =
+    "Object.assign(globalThis, { CESIUM_BASE_URL: 'https://cdnjs.cloudflare.com/ajax/libs/cesium/1.134.1/' });";
 
   private readonly sessionStorageService = inject(SessionStorageService);
   private readonly router = inject(Router);
@@ -1119,7 +1121,11 @@ bootstrapApplication(App, { providers: [provideHttpClient()] })
         activeEditor: "script",
         markup: { language: "html", content: exercise.markup },
         style: { language: "scss", content: exercise.style },
-        script: { language: "typescript", content: exercise.todoCode }
+        script: {
+          language: "typescript",
+          content: exercise.todoCode,
+          hiddenContent: step === 8 ? this.cesiumPlaygroundSetup : ""
+        }
       });
       if (updateId !== this.playgroundUpdateId) {
         return;
@@ -1161,7 +1167,9 @@ bootstrapApplication(App, { providers: [provideHttpClient()] })
         style: { language: "scss", content: this.getQuickstartSolutionStyle() },
         script: {
           language: "typescript",
-          content: exercise.solution
+          content: exercise.solution,
+          hiddenContent:
+            this.currentStep === 8 ? this.cesiumPlaygroundSetup : ""
         }
       });
       if (updateId !== this.playgroundUpdateId) {
