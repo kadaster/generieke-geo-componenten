@@ -1,5 +1,6 @@
-import { Component, DestroyRef, inject, OnInit } from "@angular/core";
+import { Component, DestroyRef, inject, OnInit, signal } from "@angular/core";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
+import { merge } from "rxjs";
 import {
   GgcLayerService,
   GgcMapComponent,
@@ -12,10 +13,19 @@ import { ComponentInfo } from "../../component-info.model";
 import { Components } from "../../components.enum";
 import { Themes } from "../../themes.enum";
 import { Tags } from "../../tags.enum";
+import VectorLayer from "ol/layer/Vector";
+import {
+  FeatureInfoCollection,
+  GgcFeatureInfoComponent
+} from "@kadaster/ggc-feature-info";
+import {
+  LayerChangedEvent,
+  LayerChangedEventTrigger
+} from "@kadaster/ggc-models";
 
 @Component({
   selector: "ggc-home-example-search-location",
-  imports: [GgcMapComponent, ExampleFormatComponent],
+  imports: [GgcMapComponent, ExampleFormatComponent, GgcFeatureInfoComponent],
   templateUrl: "./example-layer-geojson-ogc.component.html"
 })
 export class ExampleLayerGeojsonOgcComponent
@@ -41,16 +51,27 @@ export class ExampleLayerGeojsonOgcComponent
   protected mapConfig: Webservice[];
   protected mapIndex = "GeoJsonOgcExample";
 
+  protected readonly features = signal<FeatureInfoCollection | undefined>(
+    undefined
+  );
+
   private readonly mapService = inject(GgcMapService);
   private readonly layerService = inject(GgcLayerService);
   private readonly mapEventsService = inject(GgcMapEventsService);
   private readonly componentDestroyRef = inject(DestroyRef);
 
   ngOnInit() {
-    this.mapEventsService
-      .getMoveendObservableForMap(this.mapIndex)
+    merge(
+      this.mapEventsService.getMoveendObservableForMap(this.mapIndex),
+      this.mapEventsService.getZoomendObservableForMap(this.mapIndex)
+    )
       .pipe(takeUntilDestroyed(this.componentDestroyRef))
-      .subscribe(() => this.handleMapMoveEnd());
+      .subscribe(() => this.handleMapViewChange());
+
+    this.layerService
+      .getLayerChangedObservable()
+      .pipe(takeUntilDestroyed(this.componentDestroyRef))
+      .subscribe((event: LayerChangedEvent) => this.handleLayerChanged(event));
 
     this.httpClient
       .get(
@@ -62,10 +83,10 @@ export class ExampleLayerGeojsonOgcComponent
       });
   }
 
-  private handleMapMoveEnd(): void {
-    console.log("handle move ended");
+  private handleMapViewChange(): void {
     const map = this.mapService.getMap(this.mapIndex);
     const bbox = map.getView().calculateExtent(map.getSize()).join(",");
+
     this.layerService.setUrlParameters(
       [
         {
@@ -80,6 +101,32 @@ export class ExampleLayerGeojsonOgcComponent
       ],
       "buurten",
       this.mapIndex
+    );
+  }
+
+  private handleLayerChanged(event: LayerChangedEvent): void {
+    if (
+      event.mapIndex !== this.mapIndex ||
+      event.layerId !== "buurten" ||
+      event.eventTrigger !== LayerChangedEventTrigger.LAYER_LOADED
+    ) {
+      return;
+    }
+
+    const layer = this.layerService.getLayer("buurten", this.mapIndex);
+    if (!(layer instanceof VectorLayer)) {
+      this.features.set(undefined);
+      return;
+    }
+
+    const features = layer.getSource()?.getFeatures() ?? [];
+    this.features.set(
+      new FeatureInfoCollection(
+        "buurten",
+        features,
+        "CBS-buurten 2026",
+        "buurten"
+      )
     );
   }
 }

@@ -18,8 +18,7 @@
       {
         "layerId": "buurten",
         "title": "CBS-buurten 2026",
-        "zIndex": 20,
-        "minZoomLevel": 8
+        "zIndex": 20
       }
     ]
   }
