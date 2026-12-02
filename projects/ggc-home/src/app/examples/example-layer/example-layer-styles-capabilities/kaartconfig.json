@@ -2,6 +2,7 @@
   {
     "url": "https://service.pdok.nl/brt/achtergrondkaart/wmts/v2_0?",
     "type": "wmts",
+    "includeLayers": "standaard",
     "layers": [
       {
         "layerId": "brtAchtergrondkaartStandaard",
@@ -9,6 +10,12 @@
         "zIndex": -20
       }
     ]
+  },
+  {
+    "url": "https://service.pdok.nl/kadaster/bestuurlijkegebieden/wms/v1_0",
+    "type": "wms",
+    "requestCapabilities": true,
+    "includeLayers": ["gemeentegebied", "provinciegebied"]
   },
   {
     "type": "wms",

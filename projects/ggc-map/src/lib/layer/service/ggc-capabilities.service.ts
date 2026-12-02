@@ -206,13 +206,27 @@ export class GgcCapabilitiesService {
           return webService;
         }
 
-        webService.layers = serviceCapabilities.layers.map((layer) => ({
-          layerId: crypto.randomUUID(),
-          layerName: layer.name,
-          requestCapabilities: true,
-          visible: webService.visible ?? true,
-          zIndex: webService.zIndex
-        }));
+        const includeLayers =
+          "includeLayers" in webService ? webService.includeLayers : undefined;
+        const excludeLayers =
+          "excludeLayers" in webService ? webService.excludeLayers : undefined;
+        webService.layers = serviceCapabilities.layers
+          .filter((layer) => {
+            if (includeLayers?.length) {
+              return includeLayers.includes(layer.name);
+            }
+            if (excludeLayers?.length) {
+              return !excludeLayers.includes(layer.name);
+            }
+            return true;
+          })
+          .map((layer) => ({
+            layerId: crypto.randomUUID(),
+            layerName: layer.name,
+            requestCapabilities: true,
+            visible: webService.visible ?? true,
+            zIndex: webService.zIndex
+          }));
         return webService;
       })
     );

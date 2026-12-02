@@ -4,25 +4,25 @@ import {
   inject,
   Service
 } from "@angular/core";
-import { GgcGeojsonLayerComponent } from "../../layer/geojson-layer/ggc-geojson-layer.component";
-import { GeojsonLayerOptions } from "../../layer/model/geojson-layer.model";
-import { ImageLayerOptions } from "../../layer/model/image-layer.model";
-import { GgcImageLayerComponent } from "../../layer/image-layer/ggc-image-layer.component";
-import { VectorTileLayerOptions } from "../../layer/model/vector-tile-layer.model";
-import { GgcVectorTileLayerComponent } from "../../layer/vector-tile-layer/ggc-vector-tile-layer.component";
-import { WmsLayerOptions } from "../../layer/model/wms-layer.model";
-import { WmtsLayerOptions } from "../../layer/model/wmts-layer.model";
-import { GgcWmtsLayerComponent } from "../../layer/wmts-layer/ggc-wmts-layer.component";
-import { GgcWmsLayerComponent } from "../../layer/wms-layer/ggc-wms-layer.component";
+import { GgcGeojsonLayerComponent } from "../geojson-layer/ggc-geojson-layer.component";
+import { GeojsonLayerOptions } from "../model/geojson-layer.model";
+import { ImageLayerOptions } from "../model/image-layer.model";
+import { GgcImageLayerComponent } from "../image-layer/ggc-image-layer.component";
+import { VectorTileLayerOptions } from "../model/vector-tile-layer.model";
+import { GgcVectorTileLayerComponent } from "../vector-tile-layer/ggc-vector-tile-layer.component";
+import { WmsLayerOptions } from "../model/wms-layer.model";
+import { WmtsLayerOptions } from "../model/wmts-layer.model";
+import { GgcWmtsLayerComponent } from "../wmts-layer/ggc-wmts-layer.component";
+import { GgcWmsLayerComponent } from "../wms-layer/ggc-wms-layer.component";
 import {
   AbstractConfigurableLayerOptions,
   UrlParameter
-} from "../../layer/model/abstract-layer.model";
-import { GgcLayerBrtAchtergrondkaartComponent } from "../../layer/layer-brt-achtergrondkaart/ggc-layer-brt-achtergrondkaart.component";
-import { Webservice } from "../../layer/model/webservice.model";
+} from "../model/abstract-layer.model";
+import { GgcLayerBrtAchtergrondkaartComponent } from "../layer-brt-achtergrondkaart/ggc-layer-brt-achtergrondkaart.component";
+import { Webservice } from "../model/webservice.model";
 import BaseLayer from "ol/layer/Base";
 import Layer from "ol/layer/Layer";
-import { viewResolutionIsInLayerResolutionRange } from "../../layer/utils/viewResolutionIsInLayerResolutionRange";
+import { viewResolutionIsInLayerResolutionRange } from "../utils/viewResolutionIsInLayerResolutionRange";
 import { forkJoin, Observable, of, Subject } from "rxjs";
 import { catchError, map, take, tap } from "rxjs/operators";
 import {
@@ -35,10 +35,10 @@ import {
   Webservice2DType,
   Style,
   WebserviceInitialisedEvent
-} from "@kadaster/ggc-models";
-import { AbstractBaseLayer } from "../../layer/abstract-base-layer/abstract-base-layer.directive";
+} from "@kadaster/ggc-models/src/public-api";
+import { AbstractBaseLayer } from "../abstract-base-layer/abstract-base-layer.directive";
 import { CoreMapService } from "../../map/service/core-map.service";
-import { GgcCapabilitiesService } from "../../layer/service/ggc-capabilities.service";
+import { GgcCapabilitiesService } from "./ggc-capabilities.service";
 
 /**
  * Centrale service voor het beheren van kaartlagen binnen GGC.
@@ -243,29 +243,6 @@ export class GgcLayerService {
         layerId;
     });
     return layerId;
-  }
-
-  /**
-   * Voegt de laag toe met de component die bij het webservice‑type hoort.
-   */
-  private addLayerForWebserviceType(
-    layerOptions: AbstractConfigurableLayerOptions,
-    webserviceType: Webservice2DType
-  ): string | undefined {
-    switch (webserviceType) {
-      case Webservice2DType.GEOJSON:
-        return this.addGeojsonLayer(layerOptions);
-      case Webservice2DType.IMAGE:
-        return this.addImageLayer(layerOptions);
-      case Webservice2DType.VECTOR:
-        return this.addVectorTileLayer(layerOptions);
-      case Webservice2DType.WMS:
-        return this.addWmsLayer(layerOptions);
-      case Webservice2DType.WMTS:
-        return this.addWmtsLayer(layerOptions);
-      default:
-        return undefined;
-    }
   }
 
   /**
@@ -634,11 +611,35 @@ export class GgcLayerService {
   }
 
   /**
+   * Voegt de laag toe met de component die bij het webservice‑type hoort.
+   */
+  private addLayerForWebserviceType(
+    layerOptions: AbstractConfigurableLayerOptions,
+    webserviceType: Webservice2DType
+  ): string | undefined {
+    switch (webserviceType) {
+      case Webservice2DType.GEOJSON:
+        return this.addGeojsonLayer(layerOptions);
+      case Webservice2DType.IMAGE:
+        return this.addImageLayer(layerOptions);
+      case Webservice2DType.VECTOR:
+        return this.addVectorTileLayer(layerOptions);
+      case Webservice2DType.WMS:
+        return this.addWmsLayer(layerOptions);
+      case Webservice2DType.WMTS:
+        return this.addWmtsLayer(layerOptions);
+      default:
+        return undefined;
+    }
+  }
+
+  /**
    * Initialiseert lagen van één webservice en voegt deze toe aan de kaart
    */
   private loadWebservice(service: Webservice, mapIndex: string) {
     if (service.requestCapabilities) {
       this.initialiseService(service).subscribe((updatedService) => {
+        console.log("WEBSERVICE INITIALISED", updatedService);
         this.initialiseLayers(updatedService, mapIndex).subscribe(() => {
           const event: WebserviceInitialisedEvent = {
             mapIndex: mapIndex,

@@ -28,7 +28,18 @@ type WithoutLayers = {
   /** Verplicht `true` wanneer `layers` ontbreekt. */
   requestCapabilities: true;
   layers?: undefined;
-};
+} & (
+  | {
+      /** Alleen lagen met deze exacte `layerName`-waarden; een lege lijst beperkt niets. */
+      includeLayers?: string[];
+      excludeLayers?: never;
+    }
+  | {
+      includeLayers?: never;
+      /** Sluit lagen met deze exacte `layerName`-waarden uit; een lege lijst beperkt niets. */
+      excludeLayers?: string[];
+    }
+);
 
 /** @inline */
 type WithLayers = {
