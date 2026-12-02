@@ -2,6 +2,7 @@
   [title]="componentInfo.title"
   [pathModule]="urlComponentModule"
   [urlTSDocs]="tsDocsUrl"
+  [livecodesConfig]="createLegendZoomLivecodesConfig"
 >
   @if (componentInfo.tags && componentInfo.tags?.length > 0) {
     <div page-labels>
@@ -64,5 +65,3 @@
     </div>
   </div>
 </ggc-home-example-format>
-
-<div id="container"></div>

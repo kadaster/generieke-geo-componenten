@@ -306,5 +306,27 @@
         }
       </div>
     </div>
+    @if (livecodesConfig(); as createLivecodesConfig) {
+      @if (_pathCodeHtml(); as pathCodeHtml) {
+        @if (_pathKaartConfig(); as pathKaartConfig) {
+          @let exampleHtml =
+            pathCodeHtml
+              | codeFromUrl
+              | async
+              | extractDocsSectionPipe: "functionality" : "html";
+          @let kaartconfig = pathKaartConfig | codeFromUrl | async;
+          @if (exampleHtml && kaartconfig) {
+            <section>
+              <h2>LiveCodes</h2>
+              <ggc-home-livecodes
+                [exampleHtml]="exampleHtml"
+                [kaartconfig]="kaartconfig"
+                [createConfig]="createLivecodesConfig"
+              />
+            </section>
+          }
+        }
+      }
+    }
   </main>
 </div>

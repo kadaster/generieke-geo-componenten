@@ -16,6 +16,8 @@ import { ExtractDocsSectionPipePipe } from "../../pipes/extract-docs-section-pip
 import { tsdocsUrl } from "../../constants/urls";
 import { HttpClient } from "@angular/common/http";
 import { ExtractImportsPipe } from "../../pipes/extract-imports.pipe";
+import { LivecodesComponent } from "./livecodes/livecodes.component";
+import type { Config } from "livecodes";
 
 @Component({
   selector: "ggc-home-example-format",
@@ -26,7 +28,8 @@ import { ExtractImportsPipe } from "../../pipes/extract-imports.pipe";
     CodeFromUrlPipe,
     AsyncPipe,
     ExtractDocsSectionPipePipe,
-    ExtractImportsPipe
+    ExtractImportsPipe,
+    LivecodesComponent
   ],
   encapsulation: ViewEncapsulation.None
 })
@@ -39,6 +42,8 @@ export class ExampleFormatComponent {
   readonly pathKaartConfig = input<string>();
   readonly pathExtraConfig = input<string>();
   readonly pathModule = input<string>();
+  readonly livecodesConfig =
+    input<(exampleHtml: string, kaartconfig: string) => Partial<Config>>();
 
   protected readonly urlCodeTypescript = signal<string | undefined>(undefined);
   protected readonly urlCodeHtml = signal<string | undefined>(undefined);
