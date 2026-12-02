@@ -341,6 +341,7 @@ export class GgcGeojsonLayerComponent
     }
 
     this.loadId++;
+    this.vectorSource.clear();
     if (!this.isOgcApiUrl(sourceUrl)) {
       this.vectorSource.setUrl(
         this.appendUrlParameters(sourceUrl, geojsonLayerOptions?.urlParameters)

@@ -13,11 +13,11 @@
   },
   {
     "type": "geojson",
-    "url": "https://api.pdok.nl/lv/bgt/ogc/v1/collections/buurt/items",
+    "url": "https://api.pdok.nl/cbs/wijken-en-buurten-2026/ogc/v1/collections/buurten/items",
     "layers": [
       {
         "layerId": "buurten",
-        "title": "Buurten",
+        "title": "CBS-buurten 2026",
         "zIndex": 20,
         "minZoomLevel": 8
       }

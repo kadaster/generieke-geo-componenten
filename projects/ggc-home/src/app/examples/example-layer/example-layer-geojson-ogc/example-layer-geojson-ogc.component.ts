@@ -12,7 +12,6 @@ import { ComponentInfo } from "../../component-info.model";
 import { Components } from "../../components.enum";
 import { Themes } from "../../themes.enum";
 import { Tags } from "../../tags.enum";
-import MapEvent from "ol/MapEvent";
 
 @Component({
   selector: "ggc-home-example-search-location",
@@ -28,7 +27,7 @@ export class ExampleLayerGeojsonOgcComponent
     route: "/layer-geojson-ogc",
     title: "Kaartlaag toevoegen: OGC API - Features (GeoJSON)",
     introduction:
-      "Voeg een GeoJSON laag toe aan de kaart met OGC API - Features.",
+      "Voeg landelijke CBS-buurten toe aan de kaart met OGC API - Features.",
     components: [Components.GGC_MAP],
     theme: [Themes.KAARTLAGEN],
     tags: [Tags.LAYER, Tags.OGC_API],
@@ -51,7 +50,7 @@ export class ExampleLayerGeojsonOgcComponent
     this.mapEventsService
       .getMoveendObservableForMap(this.mapIndex)
       .pipe(takeUntilDestroyed(this.componentDestroyRef))
-      .subscribe((mapEvent) => this.handleMapMoveEnd(mapEvent));
+      .subscribe(() => this.handleMapMoveEnd());
 
     this.httpClient
       .get(
@@ -61,15 +60,12 @@ export class ExampleLayerGeojsonOgcComponent
         this.mapConfig = data as Webservice[];
         this.mapService.zoomToCoordinate([194195, 465885], this.mapIndex, 6);
       });
-    console.log(this.mapService.getMap().getView());
   }
 
-  private handleMapMoveEnd(mapEvent: MapEvent): void {
-    console.log("Kaart moveEnd event:", mapEvent);
-
+  private handleMapMoveEnd(): void {
+    console.log("handle move ended");
     const map = this.mapService.getMap(this.mapIndex);
     const bbox = map.getView().calculateExtent(map.getSize()).join(",");
-    console.log("bbox:", bbox);
     this.layerService.setUrlParameters(
       [
         {
