@@ -5,6 +5,7 @@ import { NgClass } from "@angular/common";
 import { GgcLegendComponent } from "@kadaster/ggc-legend";
 import { SessionStorageService } from "../service/session-storage.service";
 import { ActivatedRoute, Router } from "@angular/router";
+import { createPlayground, EmbedOptions, Playground } from "livecodes";
 import {
   GgcSearchLocationComponent,
   SearchLocationOptions
@@ -789,9 +790,14 @@ export class App {
   private readonly route = inject(ActivatedRoute);
   private readonly drawService = inject(GgcDrawService);
 
-  ngOnInit() {
+  async ngOnInit() {
     this.route.queryParams.subscribe((params) => {
       this.currentStep = +params["step"] || 1;
+    });
+
+    await createPlayground("#container", {
+      template: 'angular'
+      // embed options
     });
   }
 
