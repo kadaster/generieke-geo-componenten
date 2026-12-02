@@ -36,6 +36,14 @@
       </div>
     </section>
 
+    @let pathCodeHtml = _pathCodeHtml();
+    @let exampleHtml =
+      pathCodeHtml
+        ? (pathCodeHtml
+          | codeFromUrl
+          | async
+          | extractDocsSectionPipe: "functionality" : "html")
+        : "";
     <div class="row">
       <h2>Code</h2>
       <p>
@@ -194,14 +202,12 @@
                   ></span
                 ></a>
               </p>
-              @if (_pathCodeHtml()) {
+              @if (pathCodeHtml) {
                 <pre><code
-                  [highlight]="(_pathCodeHtml()! | codeFromUrl | async)
-              | extractDocsSectionPipe : 'functionality' : 'html'"
+                  [highlight]="exampleHtml"
                   language="html"
                 ></code></pre>
-              }
-              @if (!_pathCodeHtml()) {
+              } @else {
                 <pre><code language="html">
               <ng-content select="[page-html]"></ng-content>
             </code></pre>
@@ -306,27 +312,15 @@
         }
       </div>
     </div>
-    @if (livecodesConfig(); as createLivecodesConfig) {
-      @if (_pathCodeHtml(); as pathCodeHtml) {
-        @if (_pathKaartConfig(); as pathKaartConfig) {
-          @let exampleHtml =
-            pathCodeHtml
-              | codeFromUrl
-              | async
-              | extractDocsSectionPipe: "functionality" : "html";
-          @let kaartconfig = pathKaartConfig | codeFromUrl | async;
-          @if (exampleHtml && kaartconfig) {
-            <section>
-              <h2>LiveCodes</h2>
-              <ggc-home-livecodes
-                [exampleHtml]="exampleHtml"
-                [kaartconfig]="kaartconfig"
-                [createConfig]="createLivecodesConfig"
-              />
-            </section>
-          }
-        }
-      }
+    @let createLivecodesConfig = livecodesConfig();
+    @if (exampleHtml && createLivecodesConfig) {
+      <section>
+        <h2>LiveCodes</h2>
+        <ggc-home-livecodes
+          [exampleHtml]="exampleHtml"
+          [createConfig]="createLivecodesConfig"
+        />
+      </section>
     }
   </main>
 </div>

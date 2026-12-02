@@ -2,7 +2,7 @@
   [title]="componentInfo.title"
   [pathModule]="urlComponentModule"
   [urlTSDocs]="tsDocsUrl"
-  [livecodesConfig]="createLegendZoomLivecodesConfig"
+  [livecodesConfig]="livecodesConfigFactory()"
 >
   @if (componentInfo.tags && componentInfo.tags?.length > 0) {
     <div page-labels>

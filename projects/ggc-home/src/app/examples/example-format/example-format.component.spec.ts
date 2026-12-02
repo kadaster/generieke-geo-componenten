@@ -5,7 +5,13 @@ import {
   provideHttpClientTesting
 } from "@angular/common/http/testing";
 import { provideRouter } from "@angular/router";
+import { provideHighlightOptions } from "ngx-highlightjs";
+import { vi } from "vitest";
 import { ExampleFormatComponent } from "./example-format.component";
+
+vi.mock("livecodes", () => ({
+  createPlayground: vi.fn().mockResolvedValue({ destroy: vi.fn() })
+}));
 
 describe("ExampleFormatComponent", () => {
   let fixture: ComponentFixture<ExampleFormatComponent>;
@@ -17,11 +23,12 @@ describe("ExampleFormatComponent", () => {
       providers: [
         provideHttpClient(),
         provideHttpClientTesting(),
-        provideRouter([])
+        provideRouter([]),
+        provideHighlightOptions({
+          fullLibraryLoader: () => import("highlight.js")
+        })
       ]
-    })
-      .overrideComponent(ExampleFormatComponent, { set: { template: "" } })
-      .compileComponents();
+    }).compileComponents();
 
     fixture = TestBed.createComponent(ExampleFormatComponent);
     httpTestingController = TestBed.inject(HttpTestingController);
@@ -76,5 +83,45 @@ describe("ExampleFormatComponent", () => {
     requests.forEach((request) =>
       request.flush("", { headers: { "Content-Type": "text/plain" } })
     );
+  });
+
+  it("should reuse the HTML source for an opt-in LiveCodes preview without map configuration", async () => {
+    const examplePath = "code/examples/example/example.component";
+    const htmlPath = `${examplePath}.html`;
+    const createConfig = vi.fn().mockReturnValue({ title: "Voorbeeld" });
+    const exampleHtml = "<p>Voorbeeld zonder kaart</p>";
+    fixture.componentRef.setInput("pathModule", "example/example.component.ts");
+    await fixture.whenStable();
+
+    httpTestingController
+      .expectOne(`${examplePath}.scss`)
+      .flush(null, { status: 404, statusText: "Not Found" });
+    httpTestingController
+      .expectOne("code/examples/example/kaartconfig.json")
+      .flush(null, { status: 404, statusText: "Not Found" });
+    for (const request of httpTestingController.match(({ url }) =>
+      url.endsWith(`${examplePath}.ts`)
+    )) {
+      request.flush("");
+    }
+
+    httpTestingController
+      .expectOne(({ url }) => url.endsWith(htmlPath))
+      .flush(
+        `<!-- DOCS:START functionality -->${exampleHtml}<!-- DOCS:END functionality -->`
+      );
+    await fixture.whenStable();
+    expect(
+      fixture.nativeElement.querySelector("ggc-home-livecodes")
+    ).toBeNull();
+
+    fixture.componentRef.setInput("livecodesConfig", createConfig);
+    await fixture.whenStable();
+
+    expect(
+      fixture.nativeElement.querySelector("ggc-home-livecodes")
+    ).not.toBeNull();
+    expect(createConfig).toHaveBeenCalledExactlyOnceWith(exampleHtml);
+    httpTestingController.expectNone(({ url }) => url.endsWith(htmlPath));
   });
 });

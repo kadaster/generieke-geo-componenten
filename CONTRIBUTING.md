@@ -59,6 +59,8 @@ De generator doorloopt de volgende stappen:
 
 De generator maakt automatisch de HTML, TypeScript, en optionele SCSS bestanden aan, en update de routing en index-component. Je hoeft alleen nog de inhoud van het voorbeeld in te vullen en de afbeelding te vervangen.
 
+Het voorbeeld **Legenda weergeven** gebruikt LiveCodes als proef. De optionele invoer `livecodesConfig` van `ggc-home-example-format` krijgt een functie die van hetzelfde HTML-fragment als het HTML-tabblad een LiveCodes-configuratie maakt. Het voorbeeld levert eventuele extra gegevens, zoals een kaartconfiguratie, zelf aan. Zonder die functie blijft de pagina ongewijzigd.
+
 ### Code bijdragen
 
 Wil je code bijdragen? Volg dan onderstaand proces.

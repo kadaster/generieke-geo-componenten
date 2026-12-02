@@ -20,12 +20,11 @@ describe("LivecodesComponent", () => {
     const fixture = TestBed.createComponent(LivecodesComponent);
     const createConfig = vi.fn().mockReturnValue({ title: "Voorbeeld" });
     fixture.componentRef.setInput("exampleHtml", "<ggc-legend />");
-    fixture.componentRef.setInput("kaartconfig", "[]");
     fixture.componentRef.setInput("createConfig", createConfig);
 
     await fixture.whenStable();
 
-    expect(createConfig).toHaveBeenCalledWith("<ggc-legend />", "[]");
+    expect(createConfig).toHaveBeenCalledWith("<ggc-legend />");
     expect(createPlayground).toHaveBeenCalledWith(
       expect.any(HTMLElement),
       expect.objectContaining({ config: { title: "Voorbeeld" } })
@@ -42,7 +41,6 @@ describe("LivecodesComponent", () => {
       .mockImplementation(() => undefined);
     const fixture = TestBed.createComponent(LivecodesComponent);
     fixture.componentRef.setInput("exampleHtml", "<ggc-legend />");
-    fixture.componentRef.setInput("kaartconfig", "[]");
     fixture.componentRef.setInput("createConfig", () => ({}));
 
     await fixture.whenStable();
@@ -67,7 +65,6 @@ describe("LivecodesComponent", () => {
     );
     const fixture = TestBed.createComponent(LivecodesComponent);
     fixture.componentRef.setInput("exampleHtml", "<ggc-legend />");
-    fixture.componentRef.setInput("kaartconfig", "[]");
     fixture.componentRef.setInput("createConfig", () => ({}));
     await fixture.whenStable();
 

@@ -1,4 +1,4 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, OnInit, signal } from "@angular/core";
 import { ExampleFormatComponent } from "../../example-format/example-format.component";
 import { GgcMapComponent, Webservice } from "@kadaster/ggc-map";
 import { GgcLegendComponent } from "@kadaster/ggc-legend";
@@ -6,6 +6,7 @@ import { ComponentInfo } from "../../component-info.model";
 import { Components } from "../../components.enum";
 import { Themes } from "../../themes.enum";
 import { Tags } from "../../tags.enum";
+import type { LivecodesConfigFactory } from "../../example-format/livecodes/livecodes.component";
 import { createLegendZoomLivecodesConfig } from "./example-legend-zoom.livecodes";
 
 @Component({
@@ -18,6 +19,9 @@ export class ExampleLegendZoomComponent
   extends ExampleFormatComponent
   implements OnInit
 {
+  mapIndex = "example-legend-zoom";
+  mapConfig: Webservice[];
+
   // DOCS-SKIP:START
   readonly componentInfo: ComponentInfo = {
     route: "/legend-basic",
@@ -31,17 +35,23 @@ export class ExampleLegendZoomComponent
   };
   urlComponentModule =
     "example-legend/example-legend-zoom/example-legend-zoom.component.ts";
-  readonly createLegendZoomLivecodesConfig = createLegendZoomLivecodesConfig;
   tsDocsUrl = `${document.baseURI}tsdocs/classes/ggc-legend_src_public-api.GgcLegendComponent.html`;
+  protected readonly livecodesConfigFactory = signal<
+    LivecodesConfigFactory | undefined
+  >(undefined);
   // DOCS-SKIP:END
-  mapIndex = "example-legend-zoom";
-  mapConfig: Webservice[];
 
   ngOnInit() {
     this.httpClient
-      .get("code/examples/example-legend/example-legend-zoom/kaartconfig.json")
-      .subscribe((data) => {
-        this.mapConfig = data as Webservice[];
+      .get<Webservice[]>(
+        "code/examples/example-legend/example-legend-zoom/kaartconfig.json"
+      )
+      .subscribe((mapConfig) => {
+        this.mapConfig = mapConfig;
+        const kaartconfig = JSON.stringify(mapConfig, null, 2);
+        this.livecodesConfigFactory.set((exampleHtml) =>
+          createLegendZoomLivecodesConfig(exampleHtml, kaartconfig)
+        );
       });
   }
 }

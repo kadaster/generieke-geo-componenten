@@ -9,6 +9,8 @@ import {
 } from "@angular/core";
 import { createPlayground, type Config, type Playground } from "livecodes";
 
+export type LivecodesConfigFactory = (exampleHtml: string) => Partial<Config>;
+
 @Component({
   selector: "ggc-home-livecodes",
   template: `
@@ -21,11 +23,7 @@ import { createPlayground, type Config, type Playground } from "livecodes";
 })
 export class LivecodesComponent {
   readonly exampleHtml = input.required<string>();
-  readonly kaartconfig = input.required<string>();
-  readonly createConfig =
-    input.required<
-      (exampleHtml: string, kaartconfig: string) => Partial<Config>
-    >();
+  readonly createConfig = input.required<LivecodesConfigFactory>();
 
   protected readonly failed = signal(false);
   private readonly container =
@@ -33,10 +31,7 @@ export class LivecodesComponent {
 
   constructor() {
     afterRenderEffect((onCleanup) => {
-      const config = this.createConfig()(
-        this.exampleHtml(),
-        this.kaartconfig()
-      );
+      const config = this.createConfig()(this.exampleHtml());
       let disposed = false;
       let playground: Playground | undefined;
       this.failed.set(false);
