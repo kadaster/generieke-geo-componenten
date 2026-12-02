@@ -13,7 +13,8 @@
           class="ggc-dl-dataset"
           [class.ggc-dl-dataset-expanded]="!collapsable() || legend.expanded"
         >
-          @if (showLegendsName()) {            @if (collapsable()) {
+          @if (showLegendsName()) {
+            @if (collapsable()) {
               <button
                 class="ggc-dl-dataset-name"
                 [attr.aria-expanded]="legend.expanded || false"
