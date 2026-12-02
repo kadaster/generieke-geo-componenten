@@ -5,7 +5,7 @@ import { NgClass } from "@angular/common";
 import { GgcLegendComponent } from "@kadaster/ggc-legend";
 import { SessionStorageService } from "../service/session-storage.service";
 import { ActivatedRoute, Router } from "@angular/router";
-import { createPlayground } from "livecodes";
+import { createPlayground, type Playground } from "livecodes";
 import {
   GgcSearchLocationComponent,
   SearchLocationOptions
@@ -729,6 +729,8 @@ export class App {
 
   protected measureActive = false;
   protected drawActive = false;
+  protected playground: Playground | null = null;
+  protected playgroundMessage = "";
   protected readonly searchLocationOptions = {
     zoomToResult: true,
     markResult: true
@@ -785,6 +787,39 @@ export class App {
     }
   };
 
+  private readonly quickstartAnswer = `import '@angular/compiler';
+import { provideHttpClient } from '@angular/common/http';
+import { bootstrapApplication } from '@angular/platform-browser';
+import { Component } from '@angular/core';
+import { GgcMapComponent, Webservice } from '@kadaster/ggc-map';
+
+@Component({
+  selector: 'app-root',
+  imports: [GgcMapComponent],
+  template: \`
+    <div style="height: 100vh;">
+      <ggc-map [webServices]="webServices"></ggc-map>
+    </div>
+  \`
+})
+export class App {
+  protected readonly webServices: Webservice[] = [
+    {
+      url: 'https://service.pdok.nl/brt/achtergrondkaart/wmts/v2_0?',
+      type: 'wmts',
+      layers: [
+        {
+          layerName: 'standaard',
+          visible: true
+        }
+      ]
+    }
+  ];
+}
+
+bootstrapApplication(App, { providers: [provideHttpClient()] })
+  .catch((error) => console.error(error));`;
+
   private readonly sessionStorageService = inject(SessionStorageService);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
@@ -795,7 +830,7 @@ export class App {
       this.currentStep = +params["step"] || 1;
     });
 
-    await createPlayground("#container", {
+    this.playground = await createPlayground("#container", {
       template: "angular",
       config: {
         markup: { language: "html", content: "<app-root></app-root>" },
@@ -887,6 +922,34 @@ bootstrapApplication(App, { providers: [provideHttpClient()] })
         }
       }
     });
+  }
+
+  async vulVoorbeeldoplossingIn() {
+    const playground = this.playground;
+    if (!playground) {
+      this.playgroundMessage =
+        "De live editor is nog niet klaar. Probeer het zo opnieuw.";
+      return;
+    }
+
+    this.playgroundMessage = "Bezig met het laden van de voorbeeldoplossing...";
+    try {
+      await playground.show("script");
+      await playground.setConfig({
+        activeEditor: "script",
+        script: {
+          language: "typescript",
+          content: this.quickstartAnswer
+        }
+      });
+      await playground.run();
+      this.playgroundMessage =
+        "De voorbeeldoplossing is ingevuld en uitgevoerd.";
+    } catch (error) {
+      console.error("De voorbeeldoplossing kon niet worden geladen.", error);
+      this.playgroundMessage =
+        "De voorbeeldoplossing kon niet worden geladen. Probeer het opnieuw.";
+    }
   }
 
   goToMapLayerVoorbeelden() {

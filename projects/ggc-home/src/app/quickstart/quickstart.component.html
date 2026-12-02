@@ -169,6 +169,19 @@
       plekken. Laat de bootstrap staan; die is nodig voor deze oefenomgeving.
       Je hoeft het pakket hier niet te installeren.
     </p>
+    <p class="nl-paragraph ggc-paragraph">
+      Wil je de oplossing zien? Met de knop wordt de code in het
+      TypeScript-tabblad vervangen.
+    </p>
+    <button
+      type="button"
+      (click)="vulVoorbeeldoplossingIn()"
+    >
+      Vul de voorbeeldoplossing in
+    </button>
+    <p class="nl-paragraph ggc-paragraph" role="status" aria-live="polite">
+      {{ playgroundMessage }}
+    </p>
   }
   <div id="container" [hidden]="currentStep !== 2"></div>
   @if (currentStep === 2) {
