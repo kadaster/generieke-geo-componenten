@@ -6,6 +6,7 @@ import { ComponentInfo } from "../../component-info.model";
 import { Components } from "../../components.enum";
 import { Themes } from "../../themes.enum";
 import { Tags } from "../../tags.enum";
+import { createPlayground, type Config } from "livecodes";
 
 @Component({
   selector: "ggc-home-example-legend-zoom",
@@ -41,5 +42,55 @@ export class ExampleLegendZoomComponent
       .subscribe((data) => {
         this.mapConfig = data as Webservice[];
       });
+
+    const config = {
+      markup: {
+        language: "html",
+        content: "<app>Bezig met laden...</app>"
+      },
+      style: {
+        language: "css",
+        content: "body { color: blue; }"
+      },
+      script: {
+        language: "typescript",
+        content: `import "@angular/compiler";
+import { Component } from "@angular/core";
+import { provideHttpClient } from "@angular/common/http";
+import { bootstrapApplication } from "@angular/platform-browser";
+import { GgcLegendComponent } from "@kadaster/ggc-legend";
+
+@Component({
+  selector: "app",
+  imports: [GgcLegendComponent],
+  template: '<h1>Legenda</h1><ggc-legend [autoConnect]="false" [legends]="legends" />'
+})
+class App {
+  legends = [{
+    name: "Terugmeldingen",
+    expanded: true,
+    layerLegends: [{
+      layerId: "terugmeldingen",
+      layerEnabled: true,
+      legend: {
+        legendUrl: "https://service.pdok.nl/brt/terugmeldingen/wms/v1_0/legend/brtterugmeldingen/brtterugmeldingen:terugmeldingen.png"
+      }
+    }]
+  }];
+}
+
+bootstrapApplication(App, { providers: [provideHttpClient()] })
+  .catch(console.error);`
+      },
+      activeEditor: "script",
+      customSettings: {
+        typescript: { experimentalDecorators: true }
+      }
+    } satisfies Partial<Config>;
+
+    createPlayground("#container", {
+      template: "angular",
+      config
+    });
   }
 }
