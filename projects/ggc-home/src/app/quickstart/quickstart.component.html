@@ -162,28 +162,7 @@
       [highlight]="mapTypescript"
       language="ts"
     ></code></pre>
-    <p class="nl-paragraph ggc-paragraph">
-      Probeer dit ook hieronder: vervang in het TypeScript-tabblad de TODO in
-      <code>template</code> door de HTML hierboven. Voeg de import, de component
-      in <code>imports</code> en <code>webServices</code> toe op de aangegeven
-      plekken. Laat de bootstrap staan; die is nodig voor deze oefenomgeving.
-      Je hoeft het pakket hier niet te installeren.
-    </p>
-    <p class="nl-paragraph ggc-paragraph">
-      Wil je de oplossing zien? Met de knop wordt de code in het
-      TypeScript-tabblad vervangen.
-    </p>
-    <button
-      type="button"
-      (click)="vulVoorbeeldoplossingIn()"
-    >
-      Vul de voorbeeldoplossing in
-    </button>
-    <p class="nl-paragraph ggc-paragraph" role="status" aria-live="polite">
-      {{ playgroundMessage }}
-    </p>
   }
-  <div id="container" [hidden]="currentStep !== 2"></div>
   @if (currentStep === 2) {
     <p class="nl-paragraph ggc-paragraph">
       Je zou nu al een werkende kaart moeten zien die lijkt op de kaart
@@ -714,6 +693,29 @@
       en <a href="/example-index">voorbeelden</a> raadplegen.
     </p>
   }
+
+  @if (currentStep >= 2 && currentStep <= 8) {
+    <section aria-labelledby="quickstart-exercise-title">
+      <h3
+        id="quickstart-exercise-title"
+        class="nl-heading nl-heading--level-5 ggc-heading"
+      >
+        Zelf proberen met live code
+      </h3>
+      <p class="nl-paragraph ggc-paragraph">
+        Vul de TODO's in de code-editor in en voer de code uit. De oefening
+        hoort bij het quickstart-onderdeel dat nu openstaat. Met de knop wordt
+        de voorbeeldoplossing ingevuld en uitgevoerd.
+      </p>
+      <button type="button" (click)="vulVoorbeeldoplossingIn()">
+        Vul de voorbeeldoplossing in
+      </button>
+      <p class="nl-paragraph ggc-paragraph" role="status" aria-live="polite">
+        {{ playgroundMessage }}
+      </p>
+    </section>
+  }
+  <div id="container" [hidden]="currentStep < 2 || currentStep > 8"></div>
 
   @if (currentStep < 9) {
     <hr />

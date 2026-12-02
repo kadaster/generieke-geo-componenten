@@ -33,6 +33,13 @@ import {
   Webservice as Webservice3D
 } from "@kadaster/ggc-map-3d";
 
+interface QuickstartExercise {
+  markup: string;
+  style: string;
+  todoCode: string;
+  solution: string;
+}
+
 @Component({
   selector: "ggc-home-quickstart",
   imports: [
@@ -820,6 +827,247 @@ export class App {
 bootstrapApplication(App, { providers: [provideHttpClient()] })
   .catch((error) => console.error(error));`;
 
+  private readonly componentStyles = `@import url("https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css");
+@import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css");`;
+  private readonly cesiumStyles = `@import url("https://cdn.jsdelivr.net/npm/@cesium/widgets@13.2.1/Source/widgets.css");`;
+
+  private createTodoCode(todo: string, step: number): string {
+    return `import '@angular/compiler';
+import { provideHttpClient } from '@angular/common/http';
+import { bootstrapApplication } from '@angular/platform-browser';
+import { Component } from '@angular/core';
+// TODO: ${todo}
+
+@Component({
+  selector: 'app-root',
+  imports: [
+    // TODO: Voeg de benodigde componenten toe.
+  ],
+  template: \`
+    <!-- TODO: Plaats hier de HTML uit stap ${step}. -->
+  \`
+})
+export class App {
+  // TODO: Voeg de configuratie uit stap ${step} toe.
+}
+
+bootstrapApplication(App, { providers: [provideHttpClient()] })
+  .catch((error) => console.error(error));`;
+  }
+
+  private createRunnableCode(
+    componentCode: string,
+    componentHtml: string
+  ): string {
+    const inlineComponentCode = componentCode
+      .replace(
+        "templateUrl: './app.html'",
+        `template: \`\n${componentHtml}\n\``
+      )
+      .replace(/,\n {2}styleUrl: '\.\/app\.(?:scss|css)'/, "");
+
+    return `import '@angular/compiler';
+import { provideHttpClient } from '@angular/common/http';
+import { bootstrapApplication } from '@angular/platform-browser';
+
+${inlineComponentCode}
+
+bootstrapApplication(App, { providers: [provideHttpClient()] })
+  .catch((error) => console.error(error));`;
+  }
+
+  private getQuickstartExercise(step: number): QuickstartExercise | null {
+    const markup = "<app-root></app-root>";
+
+    switch (step) {
+      case 2:
+        return {
+          markup,
+          style: "",
+          todoCode: this.createTodoCode(
+            "Voeg de import van GgcMapComponent en Webservice toe.",
+            step
+          ),
+          solution: this.quickstartAnswer
+        };
+      case 3:
+        return {
+          markup,
+          style: "",
+          todoCode: this.createTodoCode(
+            "Importeer GgcMapComponent, Webservice en GgcLegendComponent.",
+            step
+          ),
+          solution: this.createRunnableCode(
+            this.legendTypescript,
+            this.legendHtml
+          )
+        };
+      case 4:
+        return {
+          markup,
+          style: this.componentStyles,
+          todoCode: this.createTodoCode(
+            "Importeer GgcMapComponent, Webservice, GgcSearchLocationComponent en SearchLocationOptions.",
+            step
+          ),
+          solution: this.createRunnableCode(
+            this.searchLocationTypescript,
+            this.searchLocationHtml
+          )
+        };
+      case 5:
+        return {
+          markup,
+          style: this.componentStyles,
+          todoCode: this.createTodoCode(
+            "Importeer GgcMapComponent, Webservice, GgcDatasetTreeComponent en Theme.",
+            step
+          ),
+          solution: this.createRunnableCode(
+            this.datasetTreeTypescript,
+            this.datasetTreeHtml
+          )
+        };
+      case 6:
+        return {
+          markup,
+          style: `${this.componentStyles}
+
+/* TODO: Voeg de SCSS voor de dataset-switcher uit stap 6 toe. */`,
+          todoCode: this.createTodoCode(
+            "Importeer GgcMapComponent, Webservice, GgcDatasetSwitcherComponent, Theme en DatasetSwitcherButton.",
+            step
+          ),
+          solution: this.createRunnableCode(
+            this.datasetSwitcherTypescript,
+            this.datasetSwitcherHtml
+          )
+        };
+      case 7:
+        return {
+          markup,
+          style: this.componentStyles,
+          todoCode: this.createTodoCode(
+            "Importeer de toolbar-componenten, GgcDrawService, DEFAULT_MAPINDEX en Webservice.",
+            step
+          ),
+          solution: this.createRunnableCode(
+            this.toolbarTypescript,
+            this.toolbarHtml
+          )
+        };
+      case 8:
+        return {
+          markup,
+          style: this.cesiumStyles,
+          todoCode: this.createTodoCode(
+            "Importeer GgcViewerComponent, Webservice, ViewerOptions, CameraOptions en cameraOptionsTorentjeDenHaag.",
+            step
+          ),
+          solution: this.createRunnableCode(
+            this.map3DTypescript,
+            this.map3DHtml
+          )
+        };
+      default:
+        return null;
+    }
+  }
+
+  private readonly playgroundImports: Record<string, string> = {
+    "@angular/compiler": "https://esm.sh/@angular/compiler@22.3.0",
+    "@angular/core": "https://esm.sh/@angular/core@22.3.0",
+    "@angular/core/rxjs-interop":
+      "https://esm.sh/@angular/core@22.3.0/rxjs-interop",
+    "@angular/common":
+      "https://esm.sh/@angular/common@22.3.0?external=@angular/core",
+    "@angular/common/http": "https://esm.sh/@angular/common@22.3.0/http",
+    "@angular/cdk":
+      "https://esm.sh/@angular/cdk@22.3.0?external=@angular/core,@angular/common",
+    "@angular/cdk/listbox":
+      "https://esm.sh/@angular/cdk@22.3.0/listbox?external=@angular/core,@angular/common",
+    "@angular/platform-browser":
+      "https://esm.sh/@angular/platform-browser@22.3.0",
+    "@kadaster/ggc-models":
+      "https://esm.sh/@kadaster/ggc-models@5.2.0?external=@angular/core,@angular/common",
+    "@kadaster/ggc-map":
+      "https://esm.sh/@kadaster/ggc-map@5.5.0?external=@angular/core,@angular/common,@angular/common/http,@kadaster/ggc-models,ol",
+    "@kadaster/ggc-legend":
+      "https://esm.sh/@kadaster/ggc-legend@5.0.1?external=@angular/core,@angular/common,@kadaster/ggc-map,@kadaster/ggc-map-3d,@kadaster/ggc-models",
+    "@kadaster/ggc-search-location":
+      "https://esm.sh/@kadaster/ggc-search-location@5.0.2?external=@angular/core,@angular/common,@angular/cdk,@kadaster/ggc-map,@kadaster/ggc-map-3d,@kadaster/ggc-models,ol,proj4",
+    "@kadaster/ggc-dataset-tree":
+      "https://esm.sh/@kadaster/ggc-dataset-tree@5.1.0?external=@angular/core,@angular/common,@kadaster/ggc-map,@kadaster/ggc-map-3d,@kadaster/ggc-models,bootstrap,popper.js",
+    "@kadaster/ggc-toolbar":
+      "https://esm.sh/@kadaster/ggc-toolbar@5.0.0?external=@angular/core,@angular/common,@kadaster/ggc-models",
+    "@kadaster/ggc-map-3d":
+      "https://esm.sh/@kadaster/ggc-map-3d@5.0.1?external=@angular/core,@angular/common,@kadaster/ggc-models,@cesium/engine,@cesium/widgets,jsonschema,url",
+    "@cesium/engine":
+      "https://esm.sh/@cesium/engine@21.0.1?external=@cesium/widgets",
+    "@cesium/widgets":
+      "https://esm.sh/@cesium/widgets@13.2.1?external=@cesium/engine",
+    jsonschema: "https://esm.sh/jsonschema@1.5.0",
+    url: "https://esm.sh/url@0.11.4",
+    bootstrap: "https://esm.sh/bootstrap@4.6.2?external=jquery,popper.js",
+    "popper.js": "https://esm.sh/popper.js@1.16.1",
+    jquery: "https://esm.sh/jquery@3.8.0",
+    proj4: "https://esm.sh/proj4@2.20.9",
+    rbush: "https://esm.sh/rbush@4",
+    earcut: "https://esm.sh/earcut@3",
+    geotiff: "https://esm.sh/geotiff@3",
+    pbf: "https://esm.sh/pbf@4.0.1",
+    zarrita: "https://esm.sh/zarrita@0.7",
+    ol: "https://unpkg.com/ol@10.9.0/index.js",
+    "ol/": "https://unpkg.com/ol@10.9.0/",
+    // Resolve extensionless imports to the same modules as OpenLayers' internal imports.
+    ...Object.fromEntries(
+      [
+        "Feature",
+        "Map",
+        "Observable",
+        "View",
+        "control",
+        "control/MousePosition",
+        "events",
+        "events/condition",
+        "extent",
+        "format",
+        "format/GeoJSON",
+        "format/WKT",
+        "geom",
+        "geom/LineString",
+        "geom/Polygon",
+        "has",
+        "interaction",
+        "interaction/Draw",
+        "layer/Image",
+        "layer/Tile",
+        "layer/Vector",
+        "layer/VectorTile",
+        "proj",
+        "proj/Projection",
+        "source",
+        "source/Cluster",
+        "source/ImageWMS",
+        "source/Vector",
+        "source/VectorTile",
+        "source/WMTS",
+        "style",
+        "style/Circle",
+        "style/Fill",
+        "style/Stroke",
+        "style/Style",
+        "tilegrid/TileGrid",
+        "tilegrid/WMTS"
+      ].map((module) => [
+        `ol/${module}`,
+        `https://unpkg.com/ol@10.9.0/${module}.js`
+      ])
+    )
+  };
+  private playgroundUpdateId = 0;
+
   private readonly sessionStorageService = inject(SessionStorageService);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
@@ -828,128 +1076,116 @@ bootstrapApplication(App, { providers: [provideHttpClient()] })
   async ngOnInit() {
     this.route.queryParams.subscribe((params) => {
       this.currentStep = +params["step"] || 1;
+      void this.loadQuickstartExercise(this.currentStep);
     });
+
+    const initialExercise = this.getQuickstartExercise(2);
+    if (!initialExercise) {
+      throw new Error("De kaart-oefening voor de live editor ontbreekt.");
+    }
 
     this.playground = await createPlayground("#container", {
       template: "angular",
       config: {
-        markup: { language: "html", content: "<app-root></app-root>" },
-        style: { language: "scss", content: "" },
+        markup: { language: "html", content: initialExercise.markup },
+        style: { language: "scss", content: initialExercise.style },
         script: {
           language: "typescript",
-          content: `import '@angular/compiler';
-import { provideHttpClient } from '@angular/common/http';
-import { bootstrapApplication } from '@angular/platform-browser';
-import { Component } from '@angular/core';
-// TODO: Voeg de import van GgcMapComponent en Webservice toe.
-
-@Component({
-  selector: 'app-root',
-  imports: [
-    // TODO: Voeg GgcMapComponent toe.
-  ],
-  template: \`
-    <!-- TODO: Plaats hier de HTML uit stap 2. -->
-  \`
-})
-export class App {
-  // TODO: Voeg webServices met de kaartlaag toe.
-}
-
-bootstrapApplication(App, { providers: [provideHttpClient()] })
-  .catch((error) => console.error(error));`
+          content: initialExercise.todoCode
         },
-        imports: {
-          "@angular/compiler": "https://esm.sh/@angular/compiler@22.3.0",
-          "@angular/core": "https://esm.sh/@angular/core@22.3.0",
-          "@angular/common/http": "https://esm.sh/@angular/common@22.3.0/http",
-          "@angular/platform-browser":
-            "https://esm.sh/@angular/platform-browser@22.3.0",
-          "@kadaster/ggc-map":
-            "https://esm.sh/@kadaster/ggc-map@5.5.0?external=@angular/core,@angular/common,@angular/common/http,ol",
-          ol: "https://unpkg.com/ol@10.9.0/index.js",
-          "ol/": "https://unpkg.com/ol@10.9.0/",
-          // Resolve extensionless imports to the same modules as OpenLayers' internal imports.
-          ...Object.fromEntries(
-            [
-              "Feature",
-              "Map",
-              "Observable",
-              "View",
-              "control",
-              "control/MousePosition",
-              "events",
-              "events/condition",
-              "extent",
-              "format",
-              "format/GeoJSON",
-              "format/WKT",
-              "geom",
-              "geom/LineString",
-              "geom/Polygon",
-              "has",
-              "interaction",
-              "interaction/Draw",
-              "layer/Image",
-              "layer/Tile",
-              "layer/Vector",
-              "layer/VectorTile",
-              "proj",
-              "proj/Projection",
-              "source",
-              "source/Cluster",
-              "source/ImageWMS",
-              "source/Vector",
-              "source/VectorTile",
-              "source/WMTS",
-              "style",
-              "style/Circle",
-              "style/Fill",
-              "style/Stroke",
-              "style/Style",
-              "tilegrid/TileGrid",
-              "tilegrid/WMTS"
-            ].map((module) => [
-              `ol/${module}`,
-              `https://unpkg.com/ol@10.9.0/${module}.js`
-            ])
-          ),
-          rbush: "https://esm.sh/rbush@4",
-          earcut: "https://esm.sh/earcut@3",
-          geotiff: "https://esm.sh/geotiff@3",
-          pbf: "https://esm.sh/pbf@4.0.1",
-          zarrita: "https://esm.sh/zarrita@0.7"
-        }
+        imports: this.playgroundImports
       }
     });
+    await this.loadQuickstartExercise(this.currentStep);
+  }
+
+  private async loadQuickstartExercise(step: number) {
+    const exercise = this.getQuickstartExercise(step);
+    const playground = this.playground;
+    if (!exercise || !playground) {
+      return;
+    }
+
+    const updateId = ++this.playgroundUpdateId;
+    this.playgroundMessage = "De oefening wordt geladen...";
+    try {
+      await playground.show("script");
+      if (updateId !== this.playgroundUpdateId) {
+        return;
+      }
+
+      await playground.setConfig({
+        activeEditor: "script",
+        markup: { language: "html", content: exercise.markup },
+        style: { language: "scss", content: exercise.style },
+        script: { language: "typescript", content: exercise.todoCode }
+      });
+      if (updateId !== this.playgroundUpdateId) {
+        return;
+      }
+
+      await playground.run();
+      if (updateId === this.playgroundUpdateId) {
+        this.playgroundMessage = "";
+      }
+    } catch (error) {
+      console.error("De live code-oefening kon niet worden geladen.", error);
+      if (updateId === this.playgroundUpdateId) {
+        this.playgroundMessage =
+          "De live code-oefening kon niet worden geladen. Probeer het opnieuw.";
+      }
+    }
   }
 
   async vulVoorbeeldoplossingIn() {
     const playground = this.playground;
-    if (!playground) {
+    const exercise = this.getQuickstartExercise(this.currentStep);
+    if (!playground || !exercise) {
       this.playgroundMessage =
         "De live editor is nog niet klaar. Probeer het zo opnieuw.";
       return;
     }
 
+    const updateId = ++this.playgroundUpdateId;
     this.playgroundMessage = "Bezig met het laden van de voorbeeldoplossing...";
     try {
       await playground.show("script");
+      if (updateId !== this.playgroundUpdateId) {
+        return;
+      }
+
       await playground.setConfig({
         activeEditor: "script",
+        markup: { language: "html", content: exercise.markup },
+        style: { language: "scss", content: this.getQuickstartSolutionStyle() },
         script: {
           language: "typescript",
-          content: this.quickstartAnswer
+          content: exercise.solution
         }
       });
+      if (updateId !== this.playgroundUpdateId) {
+        return;
+      }
+
       await playground.run();
-      this.playgroundMessage =
-        "De voorbeeldoplossing is ingevuld en uitgevoerd.";
+      if (updateId === this.playgroundUpdateId) {
+        this.playgroundMessage =
+          "De voorbeeldoplossing is ingevuld en uitgevoerd.";
+      }
     } catch (error) {
       console.error("De voorbeeldoplossing kon niet worden geladen.", error);
-      this.playgroundMessage =
-        "De voorbeeldoplossing kon niet worden geladen. Probeer het opnieuw.";
+      if (updateId === this.playgroundUpdateId) {
+        this.playgroundMessage =
+          "De voorbeeldoplossing kon niet worden geladen. Probeer het opnieuw.";
+      }
     }
+  }
+
+  private getQuickstartSolutionStyle(): string {
+    if (this.currentStep === 6) {
+      return `${this.componentStyles}\n\n${this.datasetSwitcherScss}`;
+    }
+    return this.getQuickstartExercise(this.currentStep)?.style ?? "";
   }
 
   goToMapLayerVoorbeelden() {
