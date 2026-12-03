@@ -575,7 +575,7 @@ export class GgcLayerService {
    *
    * @param urlParameters - De volledige nieuwe lijst met queryparameters.
    * @param layerId - De identifier van de laag.
-   * @param mapIndex - De kaart waarop de laag staat.
+   * @param mapIndex - De kaart waarop de laag staat; standaard DEFAULT_MAPINDEX.
    */
   setUrlParameters(
     urlParameters: UrlParameter[],
@@ -598,9 +598,9 @@ export class GgcLayerService {
    *
    * @param features - De toe te voegen OpenLayers-features.
    * @param layerId - De identifier van de laag.
-   * @param mapIndex - De kaart waarop de laag staat;
+   * @param mapIndex - De kaart waarop de laag staat; standaard DEFAULT_MAPINDEX.
    * */
-  addFeaturesToLayer(
+  addFeaturesToGeoJsonLayer(
     features: Feature[],
     layerId: string,
     mapIndex: string = DEFAULT_MAPINDEX
@@ -619,15 +619,17 @@ export class GgcLayerService {
    * @param layerId - De identifier van de laag.
    * @param mapIndex - De kaart waarop de laag staat; standaard DEFAULT_MAPINDEX.
    */
-  setFeaturesInLayer(
+  resetFeaturesInGeoJsonLayer(
     features: Feature[],
     layerId: string,
     mapIndex: string = DEFAULT_MAPINDEX
   ): void {
     if (this.getTypeOfLayer(layerId, mapIndex) === Webservice2DType.GEOJSON) {
       const layer = this.getLayer(layerId, mapIndex) as VectorLayer;
-      layer.getSource()!.clear();
-      layer.getSource()!.addFeatures(features);
+      if (layer && layer.getSource()) {
+        layer.getSource()!.clear();
+        layer.getSource()!.addFeatures(features);
+      }
     }
   }
 

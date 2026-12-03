@@ -528,7 +528,7 @@ describe("LayerService", () => {
     it("should add features without removing existing features on the selected map", () => {
       const newFeature = new Feature();
 
-      service.addFeaturesToLayer([newFeature], "perceel", MAP_INDEX);
+      service.addFeaturesToGeoJsonLayer([newFeature], "perceel", MAP_INDEX);
 
       expect(otherVectorSource.getFeatures()).toHaveLength(2);
       expect(otherVectorSource.getFeatures()).toEqual(
@@ -544,7 +544,7 @@ describe("LayerService", () => {
     it("should add features to the default map when no map index is supplied", () => {
       const newFeature = new Feature();
 
-      service.addFeaturesToLayer([newFeature], "perceel");
+      service.addFeaturesToGeoJsonLayer([newFeature], "perceel");
 
       expect(defaultVectorSource.getFeatures()).toHaveLength(2);
       expect(defaultVectorSource.getFeatures()).toEqual(
@@ -560,7 +560,7 @@ describe("LayerService", () => {
     it("should replace features on the default map when no map index is supplied", () => {
       const newFeature = new Feature();
 
-      service.setFeaturesInLayer([newFeature], "perceel");
+      service.resetFeaturesInGeoJsonLayer([newFeature], "perceel");
 
       expect(defaultVectorSource.getFeatures()).toEqual([newFeature]);
       expect(otherVectorSource.getFeatures()).toEqual([otherFeature]);
@@ -571,7 +571,7 @@ describe("LayerService", () => {
     });
 
     it("should remove all features when replacing them with an empty list", () => {
-      service.setFeaturesInLayer([], "perceel", MAP_INDEX);
+      service.resetFeaturesInGeoJsonLayer([], "perceel", MAP_INDEX);
 
       expect(otherVectorSource.getFeatures()).toEqual([]);
       expect(defaultVectorSource.getFeatures()).toEqual([defaultFeature]);
@@ -581,13 +581,22 @@ describe("LayerService", () => {
       );
     });
 
+    it("should remove all features when replacing them with an empty list when no map index is supplied", () => {
+      service.resetFeaturesInGeoJsonLayer([], "perceel");
+      expect(defaultVectorSource.getFeatures()).toHaveLength(0);
+      expect(coreMapServiceSpy.getLayer).toHaveBeenCalledWith(
+        "perceel",
+        DEFAULT_MAPINDEX
+      );
+    });
+
     it.each(["wms", "unknown"])(
       "should leave layers unchanged when %s is not a configured GeoJSON layer",
       (layerId) => {
         const newFeature = new Feature();
 
-        service.addFeaturesToLayer([newFeature], layerId);
-        service.setFeaturesInLayer([newFeature], layerId);
+        service.addFeaturesToGeoJsonLayer([newFeature], layerId);
+        service.resetFeaturesInGeoJsonLayer([newFeature], layerId);
 
         expect(coreMapServiceSpy.getLayer).not.toHaveBeenCalled();
         expect(defaultVectorSource.getFeatures()).toEqual([defaultFeature]);

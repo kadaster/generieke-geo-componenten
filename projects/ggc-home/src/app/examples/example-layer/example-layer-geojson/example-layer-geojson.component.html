@@ -27,23 +27,9 @@
 
   <div page-functionality>
     <!-- DOCS:START functionality -->
-    <div class="row">
-      <div class="col-xl-8 col-md-8 col-sm-12">
-        <div class="map-container">
-          <ggc-map [webServices]="mapConfig"></ggc-map>
-        </div>
-      </div>
-
-      <!-- DOCS:END functionality -->
-      <div class="col-xl-4 col-md-4 col-sm-12">
-        <div class="row options-toggle">
-          <label class="switch">
-            <input (change)="goToPage('/layer-geojson-adv')" type="checkbox" />
-            <span class="slider round"></span>
-            Extra opties
-          </label>
-        </div>
-      </div>
+    <div class="map-container">
+      <ggc-map [webServices]="mapConfig"></ggc-map>
     </div>
+    <!-- DOCS:END functionality -->
   </div>
 </ggc-home-example-format>

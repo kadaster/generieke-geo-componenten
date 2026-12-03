@@ -65,7 +65,7 @@ import { ExampleLayerStylesVectorTileComponent } from "../example-layer/example-
 import { ExampleCapabilitiesLayerOptionsComponent } from "../example-map/example-capabilities-layer-options/example-capabilities-layer-options.component";
 import { ExampleLayerStylesCapabilitiesComponent } from "../example-layer/example-layer-styles-capabilities/example-layer-styles-capabilities.component";
 import { ExampleLayerStylesCapabilitiesVectorTileComponent } from "../example-layer/example-layer-styles-capabilities-vector-tile/example-layer-styles-capabilities-vector-tile.component";
-import { ExampleLayerGeojsonComponentAdv } from "../example-layer/example-layer-geojson-adv/example-layer-geojson-adv.component";
+import { ExampleLayerGeojsonFeaturesComponent } from "../example-layer/example-layer-geojson-features/example-layer-geojson-features.component";
 // PLOP:IMPORT
 
 interface GroupedCards {
@@ -158,7 +158,7 @@ export class ExampleIndexComponent {
     new ExampleLayerStylesCapabilitiesVectorTileComponent().componentInfo,
     new ExampleMapExtraOverzichtComponent().componentInfo,
     new ExampleMapDriedExtraOverzichtComponent().componentInfo,
-    new ExampleLayerGeojsonComponentAdv().componentInfo
+    new ExampleLayerGeojsonFeaturesComponent().componentInfo
   ];
 
   private readonly sessionStorageService = inject(SessionStorageService);
