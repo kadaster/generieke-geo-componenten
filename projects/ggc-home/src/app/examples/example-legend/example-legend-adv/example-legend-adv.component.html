@@ -38,6 +38,7 @@
         <code>alwaysEnableLegends</code>
       </li>
       <li>Eigen styling voor iconen voor in-/uitklappen</li>
+      <li>Een eigen template voor namen van niet-inklapbare legenda's</li>
     </ul>
     <p>
       De achtergrondkaart is in dit voorbeeld vervangen door de OGC API tiles
@@ -76,7 +77,7 @@
         </div>
         <br />
         <div class="legend-container">
-          <b>Legenda</b>
+          <h2 class="fs-6 fw-bold">Legenda</h2>
           <ggc-legend
             [alwaysEnableLegends]="alwaysEnableLegends()"
             [collapsable]="collapsable"
@@ -84,10 +85,15 @@
             [emptyLegendMessage]="emptyLegendMessage"
             [iconCollapsed]="iconCollapsed"
             [iconExpanded]="iconExpanded"
+            [legendNameTemplate]="legendName"
             [mapIndex]="mapIndex"
             [showEmptyLegendMessage]="showEmptyLegendMessage"
             [showLegendsName]="showLegendsName"
-          ></ggc-legend>
+          >
+            <ng-template #legendName let-legend="legend">
+              <h3 class="fs-6 fw-bold">{{ legend.name }}</h3>
+            </ng-template>
+          </ggc-legend>
         </div>
       </div>
       <div class="col-xl-7 col-md-5 col-sm-12">
