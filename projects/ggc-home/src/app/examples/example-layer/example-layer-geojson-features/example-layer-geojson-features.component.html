@@ -1,0 +1,68 @@
+<ggc-home-example-format
+  [extraConfigLabel]="`GeoJson Overijssel (json)`"
+  [pathExtraConfig]="'example-layer/example-layer-geojson-features/overijssel.json'"
+  [pathModule]="urlComponentModule"
+  [title]="componentInfo.title"
+  [urlTSDocs]="tsDocsUrl"
+>
+  @if (componentInfo.tags && componentInfo.tags?.length > 0) {
+    <div page-labels>
+      @for (tag of componentInfo.tags; track tag) {
+        <span class="badge rounded-pill tag-technical mx-1">{{
+          tag.toLocaleLowerCase()
+        }}</span>
+      }
+    </div>
+  }
+  <div page-introduction>
+    <p>
+      {{ componentInfo.introduction }}
+    </p>
+    <p>
+      In dit voorbeeld is de provincie Gelderland als laag toegevoegd aan de
+      kaart. Deze kaartlaag wordt als JSON-format aangeboden aan ggc-map.
+    </p>
+    <p>
+      Met <code>addFeaturesToLayer</code> kunnen features aan de kaart worden
+      toegevoegd. Met <code>setFeaturesInLayer</code> kunnen alle features
+      worden verwijderd door een lege lijst mee te geven.
+    </p>
+  </div>
+
+  <div page-functionality>
+    <!-- DOCS:START functionality -->
+    <div class="row">
+      <div class="col-xl-8 col-md-8 col-sm-12">
+        <div class="map-container">
+          <ggc-map [mapIndex]="mapIndex" [webServices]="mapConfig"></ggc-map>
+        </div>
+      </div>
+      <!-- DOCS:END functionality -->
+      <div class="col-xl-4 col-md-4 col-sm-12">
+        <div class="row">
+          <button
+            (click)="addOverijssel()"
+            class="btn btn-primary mb-3"
+            type="button"
+          >
+            Overijssel toevoegen
+          </button>
+          <button
+            (click)="addGelderland()"
+            class="btn btn-primary mb-3"
+            type="button"
+          >
+            Gelderland toevoegen
+          </button>
+          <button
+            (click)="removeAllFeatures()"
+            class="btn btn-primary mb-3"
+            type="button"
+          >
+            Alle features verwijderen
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</ggc-home-example-format>

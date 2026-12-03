@@ -19,7 +19,9 @@ import {
 } from "@kadaster/ggc-models";
 import { createWmtsCapabilitiesMock } from "../../layer/service/mock/wmts-capabilities.mock";
 import { GgcCapabilitiesService } from "../../layer/service/ggc-capabilities.service";
+import Feature from "ol/Feature";
 import VectorLayer from "ol/layer/Vector";
+import VectorSource from "ol/source/Vector";
 import { Webservice } from "../../layer/model/webservice.model";
 import { AbstractConfigurableLayerOptions } from "../../layer/model/abstract-layer.model";
 
@@ -474,6 +476,134 @@ describe("LayerService", () => {
         expect.objectContaining({ urlParameters })
       );
     });
+  });
+
+  describe("layer features", () => {
+    let defaultVectorSource: VectorSource;
+    let otherVectorSource: VectorSource;
+    let defaultFeature: Feature;
+    let otherFeature: Feature;
+
+    beforeEach(() => {
+      defaultFeature = new Feature();
+      otherFeature = new Feature();
+      defaultVectorSource = new VectorSource({ features: [defaultFeature] });
+      otherVectorSource = new VectorSource({ features: [otherFeature] });
+      const defaultVectorLayer = new VectorLayer({
+        source: defaultVectorSource
+      });
+      const otherVectorLayer = new VectorLayer({ source: otherVectorSource });
+      const geojsonWebservice: Webservice = {
+        type: Webservice2DType.GEOJSON,
+        url: "https://example.test/data.geojson",
+        layers: [{ layerId: "perceel", visible: false }]
+      };
+      const wmsWebservice: Webservice = {
+        type: Webservice2DType.WMS,
+        url: "https://example.test/wms",
+        layers: [{ layerId: "wms", visible: false }]
+      };
+      service.loadWebservices(
+        [geojsonWebservice, wmsWebservice],
+        DEFAULT_MAPINDEX
+      );
+      service.loadWebservices(
+        [
+          {
+            type: Webservice2DType.GEOJSON,
+            url: "https://example.test/other.geojson",
+            layers: [{ layerId: "perceel", visible: false }]
+          }
+        ],
+        MAP_INDEX
+      );
+      coreMapServiceSpy.getLayer.mockImplementation((layerId, mapIndex) => {
+        if (layerId !== "perceel") {
+          return undefined;
+        }
+        return mapIndex === MAP_INDEX ? otherVectorLayer : defaultVectorLayer;
+      });
+      coreMapServiceSpy.getLayer.mockClear();
+    });
+
+    it("should add features without removing existing features on the selected map", () => {
+      const newFeature = new Feature();
+
+      service.addFeaturesToGeoJsonLayer([newFeature], "perceel", MAP_INDEX);
+
+      expect(otherVectorSource.getFeatures()).toHaveLength(2);
+      expect(otherVectorSource.getFeatures()).toEqual(
+        expect.arrayContaining([otherFeature, newFeature])
+      );
+      expect(defaultVectorSource.getFeatures()).toEqual([defaultFeature]);
+      expect(coreMapServiceSpy.getLayer).toHaveBeenCalledWith(
+        "perceel",
+        MAP_INDEX
+      );
+    });
+
+    it("should add features to the default map when no map index is supplied", () => {
+      const newFeature = new Feature();
+
+      service.addFeaturesToGeoJsonLayer([newFeature], "perceel");
+
+      expect(defaultVectorSource.getFeatures()).toHaveLength(2);
+      expect(defaultVectorSource.getFeatures()).toEqual(
+        expect.arrayContaining([defaultFeature, newFeature])
+      );
+      expect(otherVectorSource.getFeatures()).toEqual([otherFeature]);
+      expect(coreMapServiceSpy.getLayer).toHaveBeenCalledWith(
+        "perceel",
+        DEFAULT_MAPINDEX
+      );
+    });
+
+    it("should replace features on the default map when no map index is supplied", () => {
+      const newFeature = new Feature();
+
+      service.resetFeaturesInGeoJsonLayer([newFeature], "perceel");
+
+      expect(defaultVectorSource.getFeatures()).toEqual([newFeature]);
+      expect(otherVectorSource.getFeatures()).toEqual([otherFeature]);
+      expect(coreMapServiceSpy.getLayer).toHaveBeenCalledWith(
+        "perceel",
+        DEFAULT_MAPINDEX
+      );
+    });
+
+    it("should remove all features when replacing them with an empty list", () => {
+      service.resetFeaturesInGeoJsonLayer([], "perceel", MAP_INDEX);
+
+      expect(otherVectorSource.getFeatures()).toEqual([]);
+      expect(defaultVectorSource.getFeatures()).toEqual([defaultFeature]);
+      expect(coreMapServiceSpy.getLayer).toHaveBeenCalledWith(
+        "perceel",
+        MAP_INDEX
+      );
+    });
+
+    it("should remove all features when replacing them with an empty list when no map index is supplied", () => {
+      service.resetFeaturesInGeoJsonLayer([], "perceel");
+      expect(defaultVectorSource.getFeatures()).toHaveLength(0);
+      expect(coreMapServiceSpy.getLayer).toHaveBeenCalledWith(
+        "perceel",
+        DEFAULT_MAPINDEX
+      );
+    });
+
+    it.each(["wms", "unknown"])(
+      "should leave layers unchanged when %s is not a configured GeoJSON layer",
+      (layerId) => {
+        const newFeature = new Feature();
+
+        service.addFeaturesToGeoJsonLayer([newFeature], layerId);
+        service.resetFeaturesInGeoJsonLayer([newFeature], layerId);
+
+        expect(coreMapServiceSpy.getLayer).not.toHaveBeenCalled();
+        expect(defaultVectorSource.getFeatures()).toEqual([defaultFeature]);
+        expect(otherVectorSource.getFeatures()).toEqual([otherFeature]);
+      }
+    );
   });
 
   describe("loadWebservices", () => {
