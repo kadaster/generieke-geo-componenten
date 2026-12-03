@@ -35,7 +35,7 @@ import {
   Webservice2DType,
   Style,
   WebserviceInitialisedEvent
-} from "@kadaster/ggc-models/src/public-api";
+} from "@kadaster/ggc-models";
 import { AbstractBaseLayer } from "../abstract-base-layer/abstract-base-layer.directive";
 import { CoreMapService } from "../../map/service/core-map.service";
 import { GgcCapabilitiesService } from "./ggc-capabilities.service";
