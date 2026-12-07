@@ -6,8 +6,9 @@ import {
   Webservice
 } from "@kadaster/ggc-map";
 import { LayerChangedEventTrigger } from "@kadaster/ggc-models";
+import { FeatureCollection } from "geojson";
 import GeoJSON from "ol/format/GeoJSON";
-import * as overijssel from "./overijssel.json";
+import { Subject, takeUntil } from "rxjs";
 import * as gelderland from "./gelderland.json";
 import { ExampleFormatComponent } from "../../example-format/example-format.component";
 import { ComponentInfo } from "../../component-info.model";
@@ -46,6 +47,7 @@ export class ExampleLayerGeojsonFeaturesComponent
 
   private readonly layerService = inject(GgcLayerService);
   private readonly layerDestroyRef = inject(DestroyRef);
+  private readonly removeFeatures = new Subject<void>();
   private readonly geoJsonFormat = new GeoJSON({
     dataProjection: "EPSG:28992",
     featureProjection: "EPSG:28992"
@@ -79,12 +81,22 @@ export class ExampleLayerGeojsonFeaturesComponent
   }
 
   protected addOverijssel() {
-    const features = this.geoJsonFormat.readFeatures(overijssel);
-    this.layerService.addFeaturesToGeoJsonLayer(
-      features,
-      "provincies",
-      this.mapIndex
-    );
+    this.httpClient
+      .get<FeatureCollection>(
+        "https://api.pdok.nl/kadaster/brk-bestuurlijke-gebieden/ogc/v1/collections/provinciegebied/items?crs=http%3A%2F%2Fwww.opengis.net%2Fdef%2Fcrs%2FEPSG%2F0%2F28992&limit=10&naam=Overijssel&f=json"
+      )
+      .pipe(
+        takeUntil(this.removeFeatures),
+        takeUntilDestroyed(this.layerDestroyRef)
+      )
+      .subscribe((geoJson) => {
+        const features = this.geoJsonFormat.readFeatures(geoJson);
+        this.layerService.addFeaturesToGeoJsonLayer(
+          features,
+          "provincies",
+          this.mapIndex
+        );
+      });
   }
 
   protected addGelderland() {
@@ -97,6 +109,7 @@ export class ExampleLayerGeojsonFeaturesComponent
   }
 
   protected removeAllFeatures() {
+    this.removeFeatures.next();
     this.layerService.resetFeaturesInGeoJsonLayer(
       [],
       "provincies",
