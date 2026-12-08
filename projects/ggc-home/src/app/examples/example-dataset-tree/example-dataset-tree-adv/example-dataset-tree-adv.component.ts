@@ -172,37 +172,45 @@ export class ExampleDatasetTreeAdvComponent
             ...messages,
             { role: "assistant", content: answer.text ?? "" }
           ]);
-          if (answer.layerId !== undefined && answer.layerId !== null) {
+          if (answer.layerIds !== undefined && answer.layerIds !== null) {
             this.layerService.setVisibilityLayers(
-              [answer.layerId],
+              answer.layerIds,
+              false,
+              this.mapIndex
+            );
+            this.layerService.setVisibilityLayers(
+              answer.layerIds,
               true,
               this.mapIndex
             );
 
             const currentResolution = zoomlevelToResolution(this.zoomlevel);
-            const layerConfig = this.layerService.getLayerConfig(
-              answer.layerId,
-              this.mapIndex
-            );
-            if (layerConfig) {
-              const minResolution = layerConfig.minResolution ?? 0;
-              const maxResolution = layerConfig.maxResolution ?? Infinity;
 
-              if (
-                (currentResolution < minResolution ||
-                  currentResolution > maxResolution) &&
-                !answer.location
-              ) {
-                const targetZoomLevel = resolutionToZoomlevel(
-                  Math.max(
-                    minResolution,
-                    Math.min(maxResolution, currentResolution)
-                  )
-                );
-                this.mapService
-                  .getMap(this.mapIndex)
-                  .getView()
-                  .setZoom(targetZoomLevel + 0.1); // add a small offset to ensure the zoom level is within the desired range
+            for (const layerId in answer.layerIds) {
+              const layerConfig = this.layerService.getLayerConfig(
+                layerId,
+                this.mapIndex
+              );
+              if (layerConfig) {
+                const minResolution = layerConfig.minResolution ?? 0;
+                const maxResolution = layerConfig.maxResolution ?? Infinity;
+
+                if (
+                  (currentResolution < minResolution ||
+                    currentResolution > maxResolution) &&
+                  !answer.location
+                ) {
+                  const targetZoomLevel = resolutionToZoomlevel(
+                    Math.max(
+                      minResolution,
+                      Math.min(maxResolution, currentResolution)
+                    )
+                  );
+                  this.mapService
+                    .getMap(this.mapIndex)
+                    .getView()
+                    .setZoom(targetZoomLevel + 0.1); // add a small offset to ensure the zoom level is within the desired range
+                }
               }
             }
 

@@ -20,7 +20,7 @@ interface LayerContext {
 }
 
 export interface QwenResponse {
-  layerId?: string | null;
+  layerIds: string[] | null;
   text?: string | null;
   location?: string | null;
 }
@@ -40,7 +40,7 @@ export class QwenService {
   private readonly httpClient = inject(HttpClient);
   private readonly endpoint = "http://127.0.0.1:8000/ask";
   private readonly system =
-    'Zoek de juiste layerId voor de vraag van de gebruiker. Gebruik de meegegeven url als bron waar je de bijbehorende data vandaan kan halen. Antwoord uitsluitend met geldige JSON in dit formaat: {"layerId": string, "text": string, "location": string}. Zet in layerId het layerId dat het beste past. Anders is het null. Zet het tekstuele antwoord in text. Ik wil layerId niet genoemd hebben in het antwoord, dit is een technische term waar de gebruiker niet veel aan heeft. Gebruik in plaats daarvan de meegegeven title. Binnen locatie wil ik een zoekterm voor bijvoorbeeld gemeente, adres, postcode, perceel of plaats als deze relevant is voor de opgegeven zoekterm. Mocht deze er niet zijn, dan null returnen.';
+    'Zoek de juiste layerIds voor de vraag van de gebruiker. Gebruik de meegegeven url als bron waar je de bijbehorende data vandaan kan halen. Antwoord uitsluitend met geldige JSON in dit formaat: {"layerIds": string[], "text": string, "location": string}. Zet in layerIds de layerIds die het beste passen, maar stuur maximaal 5 layerIds terug. Graag in volgorde van zichtbaarheid, waarbij de eerste layerId in de lijst de laag is die onderop hoort te liggen. Dus achtergrondlagen graag als eerst in de lijst, daarna grote vlakken en aan het eind van de lijst lijnen of open figuren. Anders is het null. Zet het tekstuele antwoord in text. Ik wil layerId niet genoemd hebben in het antwoord, dit is een technische term waar de gebruiker niet veel aan heeft. Gebruik in plaats daarvan de meegegeven title. Binnen locatie wil ik een zoekterm voor bijvoorbeeld gemeente, adres, postcode, perceel of plaats als deze relevant is voor de opgegeven zoekterm. Adressen, steden en provincies mogen gecombineerd worden in een location met spaties. Graag voorrang geven op specifiekere locaties, zoals een adres eerder kiezen dan een woonplaats. Mocht deze er niet zijn, dan null returnen.';
 
   private context: LayerContext[] = [];
 
