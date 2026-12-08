@@ -250,6 +250,81 @@ describe("GgcSearchLocationComponent", () => {
     });
   });
 
+  describe("Accessibility: suggestion labels", () => {
+    it("should reference the type only when it is rendered", async () => {
+      const response: PdokLocationApiSearchResponse = {
+        numberReturned: 2,
+        links: [],
+        timestamp: "",
+        type: "FeatureCollection",
+        features: [
+          {
+            id: "1",
+            type: "Feature",
+            bbox: [],
+            geometry: {},
+            properties: {
+              collection_geometry_type: "point",
+              collection_id: "adres",
+              collection_version: 1,
+              display_name: "Utrecht",
+              highlight: "Utrecht",
+              href: [],
+              score: 1
+            }
+          },
+          {
+            id: "2",
+            type: "Feature",
+            bbox: [],
+            geometry: {},
+            properties: {
+              collection_geometry_type: "point",
+              collection_id: "",
+              collection_version: 1,
+              display_name: "Amsterdam",
+              highlight: "Amsterdam",
+              href: [],
+              score: 1
+            }
+          }
+        ]
+      };
+      await fixture.whenStable();
+      component.processSuggestionsResult(response);
+      await fixture.whenStable();
+
+      const root: HTMLElement = fixture.nativeElement;
+      const list = root.querySelector<HTMLUListElement>("ul[role='listbox']");
+      expect(list).not.toBeNull();
+      const listId = list?.id;
+      const suggestions = root.querySelectorAll<HTMLLIElement>(
+        "ul[role='listbox'] li[role='option']"
+      );
+      expect(suggestions).toHaveLength(2);
+      expect(suggestions[0].getAttribute("aria-labelledby")).toBe(
+        `${listId}-label-0 ${listId}-type-0`
+      );
+      expect(suggestions[0].querySelector(".collectionType")?.id).toBe(
+        `${listId}-type-0`
+      );
+      expect(suggestions[1].getAttribute("aria-labelledby")).toBe(
+        `${listId}-label-1`
+      );
+      expect(suggestions[1].querySelector(".collectionType")).toBeNull();
+
+      fixture.componentRef.setInput("searchLocationOptions", {
+        hideCollectionId: true
+      });
+      await fixture.whenStable();
+
+      expect(suggestions[0].getAttribute("aria-labelledby")).toBe(
+        `${listId}-label-0`
+      );
+      expect(suggestions[0].querySelector(".collectionType")).toBeNull();
+    });
+  });
+
   describe("Kaart Interactie (Zoom & Mark)", () => {
     it("moet zoomToExtent aanroepen als een resultaat een bbox heeft", async () => {
       const featureWithBbox = { ...mockFeature, bbox: [1, 2, 3, 4] } as any;
