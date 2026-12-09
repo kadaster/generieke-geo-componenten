@@ -896,7 +896,7 @@ describe("LayerService", () => {
         );
         expect(addLayerSpy).toHaveBeenCalledTimes(1);
         expect(
-          service.getLayerConfig("layer1", MAP_INDEX)?.requestCapabilities
+          service.getLayerConfig("layer1", MAP_INDEX)?.useCapabilities
         ).toBe(true);
       });
 
@@ -985,8 +985,8 @@ describe("LayerService", () => {
           serviceId: "service",
           requestCapabilities: true,
           layers: [
-            { layerId: "first", requestCapabilities: true },
-            { layerId: "second", requestCapabilities: true }
+            { layerId: "first", useCapabilities: true },
+            { layerId: "second", useCapabilities: true }
           ]
         };
 
@@ -1071,7 +1071,7 @@ describe("LayerService", () => {
                 {
                   layerId: "layer",
                   visible: false,
-                  requestCapabilities: true
+                  useCapabilities: true
                 }
               ]
             }

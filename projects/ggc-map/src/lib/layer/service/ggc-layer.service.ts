@@ -203,6 +203,12 @@ export class GgcLayerService {
     layerOptions: AbstractConfigurableLayerOptions,
     webserviceType: Webservice2DType
   ): string | undefined {
+    console.log(
+      "Adding layer with options:",
+      layerOptions,
+      "and webserviceType:",
+      webserviceType
+    );
     if (
       layerOptions.persistent === true &&
       layerOptions.layerId &&
@@ -227,10 +233,11 @@ export class GgcLayerService {
       }
     }
 
-    if (layerOptions.requestCapabilities === true) {
+    if (layerOptions.useCapabilities === true) {
       layerOptions.layerId ??= crypto.randomUUID();
     }
     let layerId = layerOptions.layerId;
+    console.log("Adding layer:", layerOptions.layerId);
     this.applyCapabilitiesOnLayerOptions(
       layerOptions,
       webserviceType
@@ -552,6 +559,14 @@ export class GgcLayerService {
 
   getStyles(layerId: string, mapIndex: string = DEFAULT_MAPINDEX): Style[] {
     const layerConfig = this.getLayerConfig(layerId, mapIndex);
+    console.log(
+      "getStyles for layerId:",
+      layerId,
+      "mapIndex:",
+      mapIndex,
+      "layerConfig:",
+      layerConfig
+    );
     return layerConfig?.styles ?? [];
   }
 
@@ -733,7 +748,8 @@ export class GgcLayerService {
     layerOptions: AbstractConfigurableLayerOptions,
     layerType: Webservice2DType
   ): Observable<AbstractConfigurableLayerOptions> {
-    if (layerOptions.requestCapabilities !== true) {
+    console.log("applyCapabilitiesOnLayerOptions", layerOptions);
+    if (layerOptions.useCapabilities !== true) {
       return of(layerOptions);
     }
     return this.capabilitiesService

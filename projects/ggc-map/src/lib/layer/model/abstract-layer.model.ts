@@ -149,7 +149,7 @@ export interface AbstractConfigurableLayerOptions extends AbstractBaseLayerOptio
    * Na het succesvol ophalen van de capabilities wordt deze waarde op false gezet, zodat de
    * capabilities niet opnieuw worden opgehaald. Default false.
    */
-  requestCapabilities?: boolean;
+  useCapabilities?: boolean;
 }
 
 /**

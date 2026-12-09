@@ -2,7 +2,6 @@
   {
     "url": "https://service.pdok.nl/brt/achtergrondkaart/wmts/v2_0?",
     "type": "wmts",
-    "includeLayers": "standaard",
     "layers": [
       {
         "layerId": "brtAchtergrondkaartStandaard",
@@ -12,14 +11,14 @@
     ]
   },
   {
-    "url": "https://service.pdok.nl/kadaster/bestuurlijkegebieden/wms/v1_0",
-    "type": "wms",
-    "requestCapabilities": true,
-    "includeLayers": ["gemeentegebied", "provinciegebied"]
-  },
-  {
     "type": "wms",
     "url": "https://service.pdok.nl/rvo/habitatrichtlijn-verspreiding-soorten/wms/v1_0",
-    "requestCapabilities": true
+    "layers": [
+      {
+        "useCapabilities": true,
+        "layerId": "habitatrichtlijn-verspreiding-soorten",
+        "layerName": "Habitatrichtijnverspreidingsoorten"
+      }
+    ]
   }
 ]

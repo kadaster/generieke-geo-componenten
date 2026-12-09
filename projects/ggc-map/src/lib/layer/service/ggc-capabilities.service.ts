@@ -144,6 +144,7 @@ export class GgcCapabilitiesService {
     layerOptions: T,
     layerType: Webservice2DType
   ): Observable<T> {
+    console.log("mapCapabilitiesOnLayerOptions", layerOptions, layerType);
     const serviceType = this.getServiceType(layerType);
     if (!serviceType || !layerOptions.url) {
       return of(layerOptions);
@@ -160,6 +161,7 @@ export class GgcCapabilitiesService {
         if (!capabilitiesServiceLayer) {
           return layerOptions;
         }
+        console.log("capabilitiesServiceLayer", capabilitiesServiceLayer);
 
         // If overzoom is enabled for vector tile layers, we do not set minResolution from capabilities, as it would prevent overzooming.
         const overZoomEnabled =
@@ -194,6 +196,7 @@ export class GgcCapabilitiesService {
     webService: Webservice,
     layerType: Webservice2DType
   ): Observable<Webservice> {
+    console.log("mapCapabilitiesOnWebservice", webService, layerType);
     const serviceType = this.getServiceType(layerType);
     if (!serviceType || !webService.url) {
       return of(webService);
@@ -205,7 +208,7 @@ export class GgcCapabilitiesService {
         if (!serviceCapabilities) {
           return webService;
         }
-
+        console.log("serviceCapabilities", serviceCapabilities);
         const includeLayers =
           "includeLayers" in webService ? webService.includeLayers : undefined;
         const excludeLayers =
@@ -213,10 +216,10 @@ export class GgcCapabilitiesService {
         webService.layers = serviceCapabilities.layers
           .filter((layer) => {
             if (includeLayers?.length) {
-              return includeLayers.includes(layer.name);
+              return includeLayers.includes(layer.name.toLowerCase());
             }
             if (excludeLayers?.length) {
-              return !excludeLayers.includes(layer.name);
+              return !excludeLayers.includes(layer.name.toLowerCase());
             }
             return true;
           })
