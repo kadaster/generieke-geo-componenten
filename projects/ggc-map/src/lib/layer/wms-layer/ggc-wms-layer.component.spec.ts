@@ -494,6 +494,24 @@ describe("WmsLayerComponent", () => {
     expect(params).toEqual({});
   });
 
+  it.each([true, false])(
+    "should only request feature info on a single click when the layer is visible (visible: %s)",
+    (visible) => {
+      const event = { coordinate } as MapBrowserEvent;
+      vi.spyOn(component["olLayer"], "isVisible").mockReturnValue(visible);
+      const getFeatureInfoSpy = vi
+        .spyOn(component, "getFeatureInfo")
+        .mockImplementation(() => undefined);
+
+      component["handleSingleClick"](event);
+
+      expect(getFeatureInfoSpy).toHaveBeenCalledTimes(visible ? 1 : 0);
+      if (visible) {
+        expect(getFeatureInfoSpy).toHaveBeenCalledWith(event);
+      }
+    }
+  );
+
   it("when getFeatureInfoOnSingleclick is true, add singleclick listener to map", () => {
     const mapEventsServicespy = vi.spyOn(
       mapEventsService,

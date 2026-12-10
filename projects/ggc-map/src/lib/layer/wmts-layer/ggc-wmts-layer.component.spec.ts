@@ -245,6 +245,28 @@ describe("WmtsLayerComponent", () => {
       }
     } as OlMap;
 
+    it.each([true, false])(
+      "should only request feature info on a single click when the layer is visible (visible: %s)",
+      (visible) => {
+        capabilitiesService.getCapabilities.mockReturnValue(
+          of(createWmtsCapabilitiesMock("my-layer"))
+        );
+        component.options.set({ layer: "my-layer" });
+        component.ngOnInit();
+        vi.spyOn(component["olLayer"], "isVisible").mockReturnValue(visible);
+        const getFeatureInfoSpy = vi
+          .spyOn(component, "getFeatureInfo")
+          .mockImplementation(() => undefined);
+
+        component["handleSingleClick"](evt);
+
+        expect(getFeatureInfoSpy).toHaveBeenCalledTimes(visible ? 1 : 0);
+        if (visible) {
+          expect(getFeatureInfoSpy).toHaveBeenCalledWith(evt);
+        }
+      }
+    );
+
     it(
       "when getFeatureInfo is called and the mapresolution is not within the range of the min/max resolution of the wms layer, " +
         "an event with an empty array will be emitted",
