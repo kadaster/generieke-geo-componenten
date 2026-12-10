@@ -165,7 +165,13 @@
               [attr.id]="elementIds().suggestionListId + '-' + idx"
               [attr.aria-live]="idx === 0 ? 'polite' : 'off'"
               [attr.aria-labelledby]="
-                elementIds().suggestionListId + '-label-' + idx
+                elementIds().suggestionListId +
+                '-label-' +
+                idx +
+                (searchLocationOptions()?.hideCollectionId !== true &&
+                suggestion.properties?.collection_id
+                  ? ' ' + elementIds().suggestionListId + '-type-' + idx
+                  : '')
               "
               (keydown)="onListKeydown($event)"
               (keyup)="onListKeyup($event)"
@@ -179,7 +185,8 @@
                 searchLocationOptions()?.hideCollectionId !== true &&
                 suggestion.properties?.collection_id
               ) {
-                <span class="collectionType">{{
+                <span class="collectionType" [attr.id]="elementIds().suggestionListId + '-type-' + idx"
+                >{{
                   collectionIdTranslations().has(
                     suggestion.properties.collection_id
                   )

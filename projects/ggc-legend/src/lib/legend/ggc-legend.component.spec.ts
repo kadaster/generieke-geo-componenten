@@ -10,7 +10,11 @@ import {
   LegendItem,
   MapboxStyle
 } from "../legend-mapbox/model/legend-mapbox.model";
-import { provideZonelessChangeDetection } from "@angular/core";
+import {
+  Component,
+  provideZonelessChangeDetection,
+  signal
+} from "@angular/core";
 import { Polygon } from "ol/geom";
 import { vi } from "vitest";
 vi.mock("ol/geom/Polygon", () => ({
@@ -24,6 +28,65 @@ vi.mock("ol/geom/Polygon", () => ({
       ]
     ])
 }));
+
+@Component({
+  imports: [GgcLegendComponent],
+  template: `
+    <ggc-legend
+      [autoConnect]="false"
+      [alwaysEnableLegends]="true"
+      [legends]="legends"
+      [collapsable]="collapsable()"
+      [showLegendsName]="showLegendsName()"
+      [legendNameTemplate]="legendName"
+    >
+      <ng-template #legendName let-legend="legend">
+        <h3>{{ legend.name }}</h3>
+      </ng-template>
+    </ggc-legend>
+  `
+})
+class LegendNameTemplateHostComponent {
+  legends: Legend[] = [{ name: "Eerste" }, { name: "Tweede" }];
+  collapsable = signal(false);
+  showLegendsName = signal(true);
+}
+
+describe("GgcLegendComponent name template", () => {
+  it("should render each legend in the supplied template and preserve name controls", async () => {
+    TestBed.configureTestingModule({
+      providers: [provideZonelessChangeDetection()]
+    });
+    const fixture = TestBed.createComponent(LegendNameTemplateHostComponent);
+    await fixture.whenStable();
+
+    const element: HTMLElement = fixture.nativeElement;
+    expect(
+      Array.from(element.querySelectorAll("h3"), (heading) =>
+        heading.textContent.trim()
+      )
+    ).toEqual(["Eerste", "Tweede"]);
+
+    fixture.componentInstance.showLegendsName.set(false);
+    await fixture.whenStable();
+    expect(element.querySelector("h3")).toBeNull();
+
+    fixture.componentInstance.showLegendsName.set(true);
+    fixture.componentInstance.collapsable.set(true);
+    await fixture.whenStable();
+    expect(element.querySelector("h3")).toBeNull();
+    const button = element.querySelector("button");
+    expect(button?.textContent?.trim()).toBe("Eerste");
+    expect(button?.getAttribute("aria-expanded")).toBe("false");
+    button?.click();
+    await fixture.whenStable();
+    expect(button?.getAttribute("aria-expanded")).toBe("true");
+
+    fixture.componentInstance.collapsable.set(false);
+    await fixture.whenStable();
+    expect(element.querySelectorAll("h3")).toHaveLength(2);
+  });
+});
 
 describe("DatasetLegendComponent", () => {
   let component: GgcLegendComponent;
