@@ -11,6 +11,7 @@
     <li
       class="nl-paragraph ggc-paragraph"
       [ngClass]="currentStep === 1 ? 'selected' : ''"
+      [aria-current]="currentStep === 1 ? 'step' : null"
     >
       <button (click)="navigeerNaarHoofdstuk(1)">
         Inleiding en gewenste ervaring
@@ -19,6 +20,7 @@
     <li
       class="nl-paragraph ggc-paragraph"
       [ngClass]="currentStep === 2 ? 'selected' : ''"
+      [aria-current]="currentStep === 2 ? 'step' : null"
     >
       <button (click)="navigeerNaarHoofdstuk(2)">
         Kaart tonen met <code>ggc-map</code>
@@ -27,6 +29,7 @@
     <li
       class="nl-paragraph ggc-paragraph"
       [ngClass]="currentStep === 3 ? 'selected' : ''"
+      [aria-current]="currentStep === 3 ? 'step' : null"
     >
       <button (click)="navigeerNaarHoofdstuk(3)">
         Legenda tonen met <code>ggc-legend</code>
@@ -35,6 +38,7 @@
     <li
       class="nl-paragraph ggc-paragraph"
       [ngClass]="currentStep === 4 ? 'selected' : ''"
+      [aria-current]="currentStep === 4 ? 'step' : null"
     >
       <button (click)="navigeerNaarHoofdstuk(4)">
         Locatie zoeken met <code>ggc-search-location</code>
@@ -43,6 +47,7 @@
     <li
       class="nl-paragraph ggc-paragraph"
       [ngClass]="currentStep === 5 ? 'selected' : ''"
+      [aria-current]="currentStep === 5 ? 'step' : null"
     >
       <button (click)="navigeerNaarHoofdstuk(5)">
         Kaartlagen aan-/uitzetten met <code>ggc-dataset-tree</code>
@@ -51,6 +56,7 @@
     <li
       class="nl-paragraph ggc-paragraph"
       [ngClass]="currentStep === 6 ? 'selected' : ''"
+      [aria-current]="currentStep === 6 ? 'step' : null"
     >
       <button (click)="navigeerNaarHoofdstuk(6)">
         Kaartlagen wisselen met <code>ggc-dataset-switcher</code>
@@ -59,6 +65,7 @@
     <li
       class="nl-paragraph ggc-paragraph"
       [ngClass]="currentStep === 7 ? 'selected' : ''"
+      [aria-current]="currentStep === 7 ? 'step' : null"
     >
       <button (click)="navigeerNaarHoofdstuk(7)">
         Toolbar maken met <code>ggc-toolbar</code>
@@ -67,6 +74,7 @@
     <li
       class="nl-paragraph ggc-paragraph"
       [ngClass]="currentStep === 8 ? 'selected' : ''"
+      [aria-current]="currentStep === 8 ? 'step' : null"
     >
       <button (click)="navigeerNaarHoofdstuk(8)">
         3D kaart tonen met <code>ggc-map-3d</code>
@@ -75,6 +83,7 @@
     <li
       class="nl-paragraph ggc-paragraph"
       [ngClass]="currentStep === 9 ? 'selected' : ''"
+      [aria-current]="currentStep === 9 ? 'step' : null"
     >
       <button (click)="navigeerNaarHoofdstuk(9)">Afronding</button>
     </li>
