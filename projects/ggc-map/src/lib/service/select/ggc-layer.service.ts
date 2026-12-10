@@ -23,8 +23,8 @@ import { Webservice } from "../../layer/model/webservice.model";
 import BaseLayer from "ol/layer/Base";
 import Layer from "ol/layer/Layer";
 import { viewResolutionIsInLayerResolutionRange } from "../../layer/utils/viewResolutionIsInLayerResolutionRange";
-import { Observable, of, Subject } from "rxjs";
-import { catchError, map } from "rxjs/operators";
+import { forkJoin, Observable, of, Subject } from "rxjs";
+import { catchError, map, take, tap } from "rxjs/operators";
 import {
   DEFAULT_MAPINDEX,
   LayerChangedEvent,
@@ -33,7 +33,8 @@ import {
   LegendAddedEvent,
   LegendRemovedEvent,
   Webservice2DType,
-  Style
+  Style,
+  WebserviceInitialisedEvent
 } from "@kadaster/ggc-models";
 import { AbstractBaseLayer } from "../../layer/abstract-base-layer/abstract-base-layer.directive";
 import { CoreMapService } from "../../map/service/core-map.service";
@@ -67,7 +68,13 @@ export class GgcLayerService {
     new Subject();
   private readonly legendRemovedSubject: Subject<LegendRemovedEvent> =
     new Subject();
+  private readonly webserviceInitialisedSubject: Subject<WebserviceInitialisedEvent> =
+    new Subject();
   private readonly mapConfigurations: Map<string, Webservice[]> = new Map();
+  private readonly initialisedWebservices = new Map<
+    string,
+    WebserviceInitialisedEvent[]
+  >();
 
   private readonly mapLayerComponents: Map<string, AbstractBaseLayer<any>> =
     new Map();
@@ -114,6 +121,18 @@ export class GgcLayerService {
     return this.legendRemovedSubject.asObservable();
   }
 
+  getWebserviceInitialisedObservable(): Observable<WebserviceInitialisedEvent> {
+    return this.webserviceInitialisedSubject.asObservable();
+  }
+
+  /** Geeft de initialisatie-events van de huidige kaartconfiguratie terug. */
+  getInitialisedWebservices(mapIndex: string): WebserviceInitialisedEvent[] {
+    return (this.initialisedWebservices.get(mapIndex) ?? []).map((event) => ({
+      ...event,
+      layerIds: [...event.layerIds]
+    }));
+  }
+
   /**
    * Geeft alle actieve legenda‑items terug voor de opgegeven kaart.
    */
@@ -121,7 +140,7 @@ export class GgcLayerService {
     const result: LayerLegend[] = [];
     const services = this.mapConfigurations.get(mapIndex) ?? [];
     services.forEach((service) => {
-      service.layers.forEach((layer) => {
+      (service.layers ?? []).forEach((layer) => {
         const layerId = layer.layerId;
         if (layerId && this.isVisible(layerId, mapIndex)) {
           result.push(this.buildLayerLegend(layerId, mapIndex));
@@ -138,6 +157,7 @@ export class GgcLayerService {
   loadWebservices(services: Webservice[], mapIndex: string) {
     this.removeCurrentLayers(mapIndex);
     this.mapConfigurations.set(mapIndex, services);
+    this.initialisedWebservices.set(mapIndex, []);
     for (const service of services) {
       this.loadWebservice(service, mapIndex);
     }
@@ -494,7 +514,7 @@ export class GgcLayerService {
     mapIndex: string
   ): Webservice2DType | undefined {
     return this.mapConfigurations.get(mapIndex)?.find((service) => {
-      return service.layers.some((layer) => {
+      return service.layers?.some((layer) => {
         return layer.layerId === layerId;
       });
     })?.type;
@@ -529,7 +549,7 @@ export class GgcLayerService {
     return this.mapConfigurations
       .get(mapIndex)
       ?.flatMap((service) => service.layers)
-      .find((layer) => layer.layerId === layerId);
+      .find((layer) => layer?.layerId === layerId);
   }
 
   getStyles(layerId: string, mapIndex: string = DEFAULT_MAPINDEX): Style[] {
@@ -660,15 +680,54 @@ export class GgcLayerService {
    * Initialiseert lagen van één webservice en voegt deze toe aan de kaart
    */
   private loadWebservice(service: Webservice, mapIndex: string) {
-    service.layers = service.layers.map((layerOptions) => ({
+    if (service.requestCapabilities) {
+      this.initialiseService(service).subscribe((updatedService) => {
+        this.initialiseLayers(updatedService, mapIndex).subscribe(() => {
+          const event: WebserviceInitialisedEvent = {
+            mapIndex: mapIndex,
+            layerIds: (updatedService.layers ?? []).map(
+              (layer) => layer.layerId || ""
+            ),
+            serviceId: updatedService.serviceId
+          };
+          if (this.mapConfigurations.get(mapIndex)?.includes(service)) {
+            this.initialisedWebservices.get(mapIndex)?.push({
+              ...event,
+              layerIds: [...event.layerIds]
+            });
+          }
+          this.webserviceInitialisedSubject.next(event);
+        });
+      });
+    } else {
+      this.initialiseLayers(service, mapIndex).subscribe();
+    }
+  }
+
+  private initialiseLayers(service: Webservice, mapIndex: string) {
+    service.layers = service.layers?.map((layerOptions) => ({
       ...layerOptions,
       url: service.url,
       customHeaders: service.customHeaders,
       mapIndex: mapIndex
     }));
-    for (const layerOptions of service.layers) {
-      this.initialiseLayer(layerOptions, service.type, mapIndex);
-    }
+    const layerInitialisations = service.layers?.map((layerOptions) =>
+      this.initialiseLayer(layerOptions, service.type, mapIndex)
+    );
+    return layerInitialisations?.length
+      ? forkJoin(layerInitialisations)
+      : of([]);
+  }
+
+  private initialiseService(service: Webservice) {
+    return this.capabilitiesService
+      .mapCapabilitiesOnWebservice(service, service.type)
+      .pipe(
+        map((updatedService) => {
+          return updatedService;
+        }),
+        catchError(() => of(service))
+      );
   }
 
   /**
@@ -681,8 +740,9 @@ export class GgcLayerService {
     layerType: Webservice2DType,
     mapIndex: string = DEFAULT_MAPINDEX
   ) {
-    this.applyCapabilitiesOnLayerOptions(layerOptions, layerType).subscribe(
-      () => {
+    return this.applyCapabilitiesOnLayerOptions(layerOptions, layerType).pipe(
+      take(1),
+      tap(() => {
         const updatedLayerOptions = this.setLayerOptionsDefaults(layerOptions);
 
         this.updateMapConfigLayer(
@@ -702,7 +762,7 @@ export class GgcLayerService {
         if (updatedLayerOptions.visible || updatedLayerOptions.persistent) {
           this.addLayer(updatedLayerOptions, layerType);
         }
-      }
+      })
     );
   }
 
@@ -760,7 +820,7 @@ export class GgcLayerService {
     const matchingLayer = this.mapConfigurations
       .get(mapIndex)
       ?.flatMap((service) => service.layers)
-      .find((layer) => layer.layerId === targetLayerId);
+      .find((layer) => layer?.layerId === targetLayerId);
 
     if (!matchingLayer) {
       return undefined;
@@ -774,7 +834,7 @@ export class GgcLayerService {
     const configuration = this.mapConfigurations.get(mapIndex);
     if (configuration) {
       configuration.forEach((service) => {
-        service.layers.forEach((layer) => {
+        (service.layers ?? []).forEach((layer) => {
           if (layer.layerId) {
             this.removeLayer(mapIndex, layer.layerId);
           }
@@ -847,7 +907,7 @@ export class GgcLayerService {
     mapIndex: string
   ): string | undefined {
     return this.mapConfigurations.get(mapIndex)?.find((service) => {
-      return service.layers.some((layer) => {
+      return service.layers?.some((layer) => {
         return layer.layerId === layerId;
       });
     })?.title;

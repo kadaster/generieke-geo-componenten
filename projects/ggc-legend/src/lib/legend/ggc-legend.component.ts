@@ -7,7 +7,8 @@ import {
   input,
   OnInit,
   output,
-  signal
+  signal,
+  TemplateRef
 } from "@angular/core";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { Legend } from "../model/legend.model";
@@ -131,6 +132,13 @@ export class GgcLegendComponent implements OnInit {
    * Geeft aan of de namen van de legenda-items getoond moeten worden.
    */
   showLegendsName = input(true);
+
+  /**
+   * Optionele template voor de naam van een niet-inklapbare legenda heading.
+   * Zonder template wordt de naam in een span getoond. Bij inklapbare
+   * legenda's blijft de naam een knop.
+   */
+  readonly legendNameTemplate = input<TemplateRef<{ legend: Legend }>>();
 
   /**
    * Geeft aan of een melding moet worden getoond wanneer er geen legenda beschikbaar is.

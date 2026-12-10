@@ -30,6 +30,10 @@
                 ></span>
                 {{ legend.name }}
               </button>
+            } @else if (legendNameTemplate(); as nameTemplate) {
+              <ng-container
+                *ngTemplateOutlet="nameTemplate; context: { legend }"
+              ></ng-container>
             } @else {
               <span class="ggc-dl-dataset-name">
                 {{ legend.name }}
