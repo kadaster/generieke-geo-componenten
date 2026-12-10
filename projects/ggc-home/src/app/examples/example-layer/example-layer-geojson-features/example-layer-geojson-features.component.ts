@@ -1,11 +1,10 @@
-import { Component, DestroyRef, inject, OnInit, signal } from "@angular/core";
+import { Component, DestroyRef, inject, OnInit } from "@angular/core";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import {
   GgcLayerService,
   GgcMapComponent,
   Webservice
 } from "@kadaster/ggc-map";
-import { LayerChangedEventTrigger } from "@kadaster/ggc-models";
 import { FeatureCollection } from "geojson";
 import GeoJSON from "ol/format/GeoJSON";
 import { Subject, takeUntil } from "rxjs";
