@@ -71,6 +71,7 @@ import { ExampleMapExtraOverzichtComponent } from "./examples/example-map/exampl
 import { ExampleMapDriedExtraOverzichtComponent } from "./examples/example-map/example-map-dried-extra-overzicht/example-map-dried-extra-overzicht.component";
 import { ExampleLayerStylesCapabilitiesComponent } from "./examples/example-layer/example-layer-styles-capabilities/example-layer-styles-capabilities.component";
 import { ExampleLayerStylesCapabilitiesVectorTileComponent } from "./examples/example-layer/example-layer-styles-capabilities-vector-tile/example-layer-styles-capabilities-vector-tile.component";
+import { ExampleLayerGeojsonFeaturesComponent } from "./examples/example-layer/example-layer-geojson-features/example-layer-geojson-features.component";
 // PLOP:IMPORTROUTE
 
 export const routes: Routes = [
@@ -471,6 +472,12 @@ export const routes: Routes = [
     title: "Capabilities kaartlagen | GGC-Home",
     component: ExampleCapabilitiesLayerOptionsComponent,
     data: { label: "capabilities-layer-options" }
+  },
+  {
+    path: "layer-geojson-features",
+    title: "GeoJSON features | GGC-Home",
+    component: ExampleLayerGeojsonFeaturesComponent,
+    data: { label: "layer-geojson-features" }
   },
   // PLOP:ROUTE
   {

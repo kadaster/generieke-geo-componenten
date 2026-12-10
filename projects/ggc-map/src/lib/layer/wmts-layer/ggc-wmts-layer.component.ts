@@ -20,6 +20,7 @@ import {
   MapComponentEventTypes
 } from "@kadaster/ggc-models";
 import { GgcCapabilitiesService } from "../service/ggc-capabilities.service";
+import Layer from "ol/layer/Layer";
 
 /**
  * Door `<ggc-wmts-layer></ggc-wmts-layer>` op te nemen in de HTML kunnen WMTS-kaarten
@@ -269,6 +270,8 @@ export class GgcWmtsLayerComponent
   }
 
   protected handleSingleClick(event: MapBrowserEvent) {
-    this.getFeatureInfo(event);
+    if ((this.olLayer as Layer).isVisible()) {
+      this.getFeatureInfo(event);
+    }
   }
 }
