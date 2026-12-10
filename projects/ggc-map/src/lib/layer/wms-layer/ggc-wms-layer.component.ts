@@ -24,6 +24,7 @@ import {
   MapComponentEvent,
   MapComponentEventTypes
 } from "@kadaster/ggc-models";
+import Layer from "ol/layer/Layer";
 
 /**
  * Door `<ggc-wms-layer></ggc-wms-layer>` op te nemen in de HTML kunnen WMS-kaarten
@@ -264,7 +265,9 @@ export class GgcWmsLayerComponent
   }
 
   protected handleSingleClick(event: MapBrowserEvent) {
-    this.getFeatureInfo(event);
+    if ((this.olLayer as Layer).isVisible()) {
+      this.getFeatureInfo(event);
+    }
   }
 
   /** Werkt de lokale sourceOptions.params bij op basis van de WMS-bron. */
