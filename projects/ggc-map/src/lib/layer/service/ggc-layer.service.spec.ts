@@ -1054,6 +1054,104 @@ describe("LayerService", () => {
         ).toEqual({ legendUrl: "contrast-legend" });
       });
 
+      it.each([
+        {
+          description: "select the first remaining style",
+          activeStyle: undefined,
+          expectedActiveStyle: "contrast",
+          expectedLegend: { legendUrl: "contrast-legend" }
+        },
+        {
+          description:
+            "preserve an explicitly configured excluded active style",
+          activeStyle: "default",
+          expectedActiveStyle: "default",
+          expectedLegend: undefined
+        }
+      ])(
+        "should $description after filtering capabilities styles",
+        ({ activeStyle, expectedActiveStyle, expectedLegend }) => {
+          vi.spyOn(
+            capabilitiesService,
+            "getServiceFromCapabilities"
+          ).mockReturnValue(
+            of({
+              url: "http://test-url",
+              type: "WMS",
+              layers: [
+                {
+                  name: "laag",
+                  title: "Laag",
+                  styles: [
+                    { name: "default", legendURL: "default-legend" },
+                    { name: "contrast", legendURL: "contrast-legend" }
+                  ]
+                }
+              ]
+            })
+          );
+          vi.spyOn(service, "addLayer").mockReturnValue("layer1");
+          const webservice: Webservice = {
+            url: "http://test-url",
+            type: Webservice2DType.WMS,
+            layers: [
+              {
+                layerId: "layer1",
+                layerName: "laag",
+                useCapabilities: true,
+                excludeStyles: ["default"],
+                activeStyle
+              }
+            ]
+          };
+
+          service.loadWebservices([webservice], MAP_INDEX);
+
+          expect(service.getStyles("layer1", MAP_INDEX)).toEqual([
+            {
+              name: "contrast",
+              title: "contrast",
+              legend: { legendUrl: "contrast-legend" }
+            }
+          ]);
+          expect(service.getLayerConfig("layer1", MAP_INDEX)).toEqual(
+            expect.objectContaining({
+              activeStyle: expectedActiveStyle,
+              activeLegend: expectedLegend,
+              useCapabilities: false
+            })
+          );
+        }
+      );
+
+      it("should not apply filters or fetch styles when useCapabilities is false", () => {
+        const mapCapabilitiesSpy = vi.spyOn(
+          capabilitiesService,
+          "mapCapabilitiesOnLayerOptions"
+        );
+        vi.spyOn(service, "addLayer").mockReturnValue("layer1");
+        const webservice: Webservice = {
+          url: "http://test-url",
+          type: Webservice2DType.WMS,
+          layers: [
+            {
+              layerId: "layer1",
+              styles: defaultStyles,
+              excludeStyles: ["default"],
+              useCapabilities: false
+            }
+          ]
+        };
+
+        service.loadWebservices([webservice], MAP_INDEX);
+
+        expect(mapCapabilitiesSpy).not.toHaveBeenCalled();
+        expect(service.getStyles("layer1", MAP_INDEX)).toEqual(defaultStyles);
+        expect(service.getLayerConfig("layer1", MAP_INDEX)?.activeStyle).toBe(
+          "default"
+        );
+      });
+
       it("should retain initialised webservice events for the current map configuration", () => {
         const capabilitiesService = TestBed.inject(GgcCapabilitiesService);
         vi.spyOn(

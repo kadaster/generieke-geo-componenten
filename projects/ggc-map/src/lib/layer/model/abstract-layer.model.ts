@@ -135,8 +135,24 @@ export interface AbstractConfigurableLayerOptions extends AbstractBaseLayerOptio
   styles?: Style[];
 
   /**
+   * Optioneel: alleen styles met deze exacte, hoofdlettergevoelige namen uit de
+   * capabilities opnemen bij gebruik van useCapabilities. Een lege lijst beperkt
+   * niets. Heeft voorrang op excludeStyles wanneer beide lijsten niet leeg zijn.
+   * Werkt alleen wanneer styles niet expliciet is ingesteld.
+   */
+  includeStyles?: string[];
+
+  /**
+   * Optioneel: styles met deze exacte, hoofdlettergevoelige namen uit de
+   * capabilities uitsluiten bij gebruik van useCapabilities. Een lege lijst
+   * beperkt niets. Werkt alleen wanneer styles niet expliciet is ingesteld.
+   */
+  excludeStyles?: string[];
+
+  /**
    * Optioneel: De name van de actieve style van deze laag. In styles moet ook een style aanwezig zijn met deze name.
    * Als activeStyle niet is ingesteld, dan wordt de eerste style in styles gebruikt als actieve style.
+   * Een expliciet ingestelde activeStyle wordt niet aangepast door includeStyles of excludeStyles.
    * Dit wordt momenteel alleen gesupport voor WMS, WMTS en vector tile layers.
    */
   activeStyle?: string;

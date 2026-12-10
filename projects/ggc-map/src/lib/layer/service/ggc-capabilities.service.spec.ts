@@ -12,6 +12,7 @@ import { Webservice2DType } from "@kadaster/ggc-models";
 import { WmsLayerOptions } from "../model/wms-layer.model";
 import { WmtsLayerOptions } from "../model/wmts-layer.model";
 import { VectorTileLayerOptions } from "../model/vector-tile-layer.model";
+import { AbstractConfigurableLayerOptions } from "../model/abstract-layer.model";
 
 describe("GgcCapabilitiesService", () => {
   let service: GgcCapabilitiesService;
@@ -491,6 +492,139 @@ describe("GgcCapabilitiesService", () => {
     );
 
     describe("styles", () => {
+      it.each([
+        {
+          description: "include exact names in capabilities order",
+          filter: { includeStyles: ["Water", "roads", "missing"] },
+          expectedNames: ["roads", "Water"]
+        },
+        {
+          description: "exclude exact names",
+          filter: { excludeStyles: ["roads", "missing"] },
+          expectedNames: ["roads:detail", "Water"]
+        },
+        {
+          description: "match names case-sensitively",
+          filter: { includeStyles: ["water", "ROADS"] },
+          expectedNames: []
+        },
+        {
+          description: "leave unmatched exclusions unchanged",
+          filter: { excludeStyles: ["water", "ROADS"] },
+          expectedNames: ["roads", "roads:detail", "Water"]
+        },
+        {
+          description: "keep all styles without filters",
+          filter: {},
+          expectedNames: ["roads", "roads:detail", "Water"]
+        },
+        {
+          description: "keep all styles with an empty include filter",
+          filter: { includeStyles: [] },
+          expectedNames: ["roads", "roads:detail", "Water"]
+        },
+        {
+          description: "keep all styles with an empty exclude filter",
+          filter: { excludeStyles: [] },
+          expectedNames: ["roads", "roads:detail", "Water"]
+        },
+        {
+          description: "prefer a non-empty include filter",
+          filter: { includeStyles: ["roads"], excludeStyles: ["roads"] },
+          expectedNames: ["roads"]
+        },
+        {
+          description: "use exclusions when the include filter is empty",
+          filter: { includeStyles: [], excludeStyles: ["roads"] },
+          expectedNames: ["roads:detail", "Water"]
+        },
+        {
+          description: "return no styles when all are excluded",
+          filter: { excludeStyles: ["roads", "roads:detail", "Water"] },
+          expectedNames: []
+        }
+      ])("should $description", async ({ filter, expectedNames }) => {
+        vi.spyOn(service, "getServiceFromCapabilities").mockReturnValue(
+          of({
+            url: baseUrl,
+            type: "WMS",
+            layers: [
+              {
+                name: "laag",
+                title: "Laag",
+                styles: ["roads", "roads:detail", "Water"].map((name) => ({
+                  name,
+                  legendURL: `${baseUrl}/${name}`
+                }))
+              }
+            ]
+          })
+        );
+        const wmsLayerOptions: WmsLayerOptions = {
+          url: baseUrl,
+          layerName: "laag",
+          ...filter
+        };
+
+        const result = await firstValueFrom(
+          service.mapCapabilitiesOnLayerOptions(
+            wmsLayerOptions,
+            Webservice2DType.WMS
+          )
+        );
+
+        expect(result.styles).toEqual(
+          expectedNames.map((name) => ({
+            name,
+            title: name,
+            legend: { legendUrl: `${baseUrl}/${name}` }
+          }))
+        );
+      });
+
+      it.each([
+        Webservice2DType.WMS,
+        Webservice2DType.WMTS,
+        Webservice2DType.VECTOR
+      ])("should filter capabilities styles for %s", async (layerType) => {
+        vi.spyOn(service, "getServiceFromCapabilities").mockReturnValue(
+          of({
+            url: baseUrl,
+            type: layerType,
+            layers: [
+              {
+                name: "laag",
+                title: "Laag",
+                styles: [
+                  { name: "first", legendURL: `${baseUrl}/first` },
+                  { name: "second", legendURL: `${baseUrl}/second` }
+                ]
+              }
+            ]
+          })
+        );
+        const layerOptions: AbstractConfigurableLayerOptions = {
+          url: baseUrl,
+          layerName: "laag",
+          includeStyles: ["second"]
+        };
+
+        const result = await firstValueFrom(
+          service.mapCapabilitiesOnLayerOptions(layerOptions, layerType)
+        );
+
+        expect(result.styles).toEqual([
+          {
+            name: "second",
+            title: "second",
+            legend:
+              layerType === Webservice2DType.VECTOR
+                ? { name: "second", url: `${baseUrl}/second` }
+                : { legendUrl: `${baseUrl}/second` }
+          }
+        ]);
+      });
+
       it("WMS: mapt de styles inclusief titel en legenda uit de capabilities", async () => {
         wmsWmtsSvcSpy.getServiceCapabilitiesWMS.mockReturnValue(
           of({
@@ -556,7 +690,9 @@ describe("GgcCapabilitiesService", () => {
         const wmsLayerOptions: WmsLayerOptions = {
           url: baseUrl,
           layers: "laag",
-          styles: [{ name: "eigen-style" }]
+          styles: [{ name: "eigen-style" }],
+          includeStyles: ["uit-capabilities"],
+          excludeStyles: ["eigen-style"]
         };
 
         const result = await firstValueFrom(
@@ -666,7 +802,8 @@ describe("GgcCapabilitiesService", () => {
         );
         const wmsLayerOptions: WmsLayerOptions = {
           url: baseUrl,
-          layers: "laag"
+          layers: "laag",
+          includeStyles: ["ontbreekt"]
         };
 
         const result = await firstValueFrom(
