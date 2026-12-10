@@ -28,8 +28,9 @@ export class ExampleLayerGeojsonFeaturesComponent
   // DOCS-SKIP:START
   readonly componentInfo: ComponentInfo = {
     route: "/layer-geojson-features",
-    title: "Toevoegen en verwijderen Features: JSON-format (GeoJSON)",
-    introduction: "Toevoegen en verwijderen van features aan een GeoJSON-laag.",
+    title: "Features toevoegen en verwijderen: JSON-format (GeoJSON)",
+    introduction:
+      "Voeg features toe aan of verwijder features uit een GeoJSON-laag.",
     components: [Components.GGC_MAP],
     theme: [Themes.KAARTLAGEN],
     tags: [Tags.LAYER, Tags.OGC_API],
