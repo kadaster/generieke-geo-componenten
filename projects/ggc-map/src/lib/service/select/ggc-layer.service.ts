@@ -619,7 +619,7 @@ export class GgcLayerService {
    * @param layerId - De identifier van de laag.
    * @param mapIndex - De kaart waarop de laag staat; standaard DEFAULT_MAPINDEX.
    */
-  resetFeaturesInGeoJsonLayer(
+  setFeaturesInGeoJsonLayer(
     features: Feature[],
     layerId: string,
     mapIndex: string = DEFAULT_MAPINDEX

@@ -43,8 +43,6 @@ export class ExampleLayerGeojsonFeaturesComponent
 
   protected mapConfig: Webservice[];
   protected readonly mapIndex = "example-layer-geojson-features";
-  protected readonly layerReady = signal(false);
-
   private readonly layerService = inject(GgcLayerService);
   private readonly layerDestroyRef = inject(DestroyRef);
   private readonly removeFeatures = new Subject<void>();
@@ -52,25 +50,8 @@ export class ExampleLayerGeojsonFeaturesComponent
     dataProjection: "EPSG:28992",
     featureProjection: "EPSG:28992"
   });
+  private readonly featureLayerId = "provincies";
   ngOnInit() {
-    this.layerService
-      .getLayerChangedObservable()
-      .pipe(takeUntilDestroyed(this.layerDestroyRef))
-      .subscribe((event) => {
-        if (
-          event.mapIndex === this.mapIndex &&
-          event.layerId === "Provincies"
-        ) {
-          if (event.eventTrigger === LayerChangedEventTrigger.LAYER_ADDED) {
-            this.layerReady.set(true);
-          } else if (
-            event.eventTrigger === LayerChangedEventTrigger.LAYER_REMOVED
-          ) {
-            this.layerReady.set(false);
-          }
-        }
-      });
-
     this.httpClient
       .get(
         "code/examples/example-layer/example-layer-geojson-features/kaartconfig.json"
@@ -93,7 +74,7 @@ export class ExampleLayerGeojsonFeaturesComponent
         const features = this.geoJsonFormat.readFeatures(geoJson);
         this.layerService.addFeaturesToGeoJsonLayer(
           features,
-          "provincies",
+          this.featureLayerId,
           this.mapIndex
         );
       });
@@ -103,16 +84,16 @@ export class ExampleLayerGeojsonFeaturesComponent
     const features = this.geoJsonFormat.readFeatures(gelderland);
     this.layerService.addFeaturesToGeoJsonLayer(
       features,
-      "provincies",
+      this.featureLayerId,
       this.mapIndex
     );
   }
 
   protected removeAllFeatures() {
     this.removeFeatures.next();
-    this.layerService.resetFeaturesInGeoJsonLayer(
+    this.layerService.setFeaturesInGeoJsonLayer(
       [],
-      "provincies",
+      this.featureLayerId,
       this.mapIndex
     );
   }

@@ -1,6 +1,6 @@
 <ggc-home-example-format
-  [extraConfigLabel]="`GeoJson Overijssel (json)`"
-  [pathExtraConfig]="'example-layer/example-layer-geojson-features/overijssel.json'"
+  [extraConfigLabel]="`GeoJson Gelderland (json)`"
+  [pathExtraConfig]="'example-layer/example-layer-geojson-features/gelderland.json'"
   [pathModule]="urlComponentModule"
   [title]="componentInfo.title"
   [urlTSDocs]="tsDocsUrl"
@@ -23,9 +23,10 @@
       kaart. Deze kaartlaag wordt als JSON-format aangeboden aan ggc-map.
     </p>
     <p>
-      Met <code>addFeaturesToLayer</code> kunnen features aan de kaart worden
-      toegevoegd. Met <code>setFeaturesInLayer</code> kunnen alle features
-      worden verwijderd door een lege lijst mee te geven.
+      Met <code>addFeaturesToGeoJsonLayer</code> kunnen features aan de kaart
+      worden toegevoegd. Met <code>setFeaturesInGeoJsonLayer</code> worden alle
+      features in een laag overschreven. Door een lege lijst mee te geven worden alle
+      features verwijderd.
     </p>
   </div>
 
@@ -37,7 +38,6 @@
           <ggc-map [mapIndex]="mapIndex" [webServices]="mapConfig"></ggc-map>
         </div>
       </div>
-      <!-- DOCS:END functionality -->
       <div class="col-xl-4 col-md-4 col-sm-12">
         <div class="row">
           <button
@@ -64,5 +64,6 @@
         </div>
       </div>
     </div>
+    <!-- DOCS:END functionality -->
   </div>
 </ggc-home-example-format>
