@@ -210,6 +210,10 @@ export class CoreSelectionService {
         select.getFeatures().push(feature);
       }
       this.emitSelectionUpdatedEvent(selectIndex, select.getFeatures());
+      const mapIndex = this.getMapIndexFromSelectIndex(selectIndex);
+      if (mapIndex) {
+        this.updateSelectionLayer(select.getFeatures(), mapIndex, selectIndex);
+      }
     }
   }
 

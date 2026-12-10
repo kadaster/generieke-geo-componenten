@@ -39,6 +39,8 @@ import {
 import { AbstractBaseLayer } from "../../layer/abstract-base-layer/abstract-base-layer.directive";
 import { CoreMapService } from "../../map/service/core-map.service";
 import { GgcCapabilitiesService } from "../../layer/service/ggc-capabilities.service";
+import Feature from "ol/Feature";
+import VectorLayer from "ol/layer/Vector";
 
 /**
  * Centrale service voor het beheren van kaartlagen binnen GGC.
@@ -243,29 +245,6 @@ export class GgcLayerService {
         layerId;
     });
     return layerId;
-  }
-
-  /**
-   * Voegt de laag toe met de component die bij het webservice‑type hoort.
-   */
-  private addLayerForWebserviceType(
-    layerOptions: AbstractConfigurableLayerOptions,
-    webserviceType: Webservice2DType
-  ): string | undefined {
-    switch (webserviceType) {
-      case Webservice2DType.GEOJSON:
-        return this.addGeojsonLayer(layerOptions);
-      case Webservice2DType.IMAGE:
-        return this.addImageLayer(layerOptions);
-      case Webservice2DType.VECTOR:
-        return this.addVectorTileLayer(layerOptions);
-      case Webservice2DType.WMS:
-        return this.addWmsLayer(layerOptions);
-      case Webservice2DType.WMTS:
-        return this.addWmtsLayer(layerOptions);
-      default:
-        return undefined;
-    }
   }
 
   /**
@@ -616,7 +595,7 @@ export class GgcLayerService {
    *
    * @param urlParameters - De volledige nieuwe lijst met queryparameters.
    * @param layerId - De identifier van de laag.
-   * @param mapIndex - De kaart waarop de laag staat.
+   * @param mapIndex - De kaart waarop de laag staat; standaard DEFAULT_MAPINDEX.
    */
   setUrlParameters(
     urlParameters: UrlParameter[],
@@ -630,6 +609,70 @@ export class GgcLayerService {
         urlParameters
       };
       this.updateMapConfigLayer(geojsonLayerOptions, layerId, mapIndex);
+    }
+  }
+
+  /**
+   * Voegt features toe aan een bestaande GeoJSON-laag.
+   * Voor andere laagtypen gebeurt er niets.
+   *
+   * @param features - De toe te voegen OpenLayers-features.
+   * @param layerId - De identifier van de laag.
+   * @param mapIndex - De kaart waarop de laag staat; standaard DEFAULT_MAPINDEX.
+   * */
+  addFeaturesToGeoJsonLayer(
+    features: Feature[],
+    layerId: string,
+    mapIndex: string = DEFAULT_MAPINDEX
+  ): void {
+    if (this.getTypeOfLayer(layerId, mapIndex) === Webservice2DType.GEOJSON) {
+      const layer = this.getLayer(layerId, mapIndex) as VectorLayer;
+      layer.getSource()!.addFeatures(features);
+    }
+  }
+
+  /**
+   * Overschrijft de features van een laag.
+   * Hiermee kan je dus ook alle features verwijderen met bv een lege lijst
+   *
+   * @param features - De nieuwe lijst met OpenLayers-features of lege lijst.
+   * @param layerId - De identifier van de laag.
+   * @param mapIndex - De kaart waarop de laag staat; standaard DEFAULT_MAPINDEX.
+   */
+  setFeaturesInGeoJsonLayer(
+    features: Feature[],
+    layerId: string,
+    mapIndex: string = DEFAULT_MAPINDEX
+  ): void {
+    if (this.getTypeOfLayer(layerId, mapIndex) === Webservice2DType.GEOJSON) {
+      const layer = this.getLayer(layerId, mapIndex) as VectorLayer;
+      if (layer && layer.getSource()) {
+        layer.getSource()!.clear();
+        layer.getSource()!.addFeatures(features);
+      }
+    }
+  }
+
+  /**
+   * Voegt de laag toe met de component die bij het webservice‑type hoort.
+   */
+  private addLayerForWebserviceType(
+    layerOptions: AbstractConfigurableLayerOptions,
+    webserviceType: Webservice2DType
+  ): string | undefined {
+    switch (webserviceType) {
+      case Webservice2DType.GEOJSON:
+        return this.addGeojsonLayer(layerOptions);
+      case Webservice2DType.IMAGE:
+        return this.addImageLayer(layerOptions);
+      case Webservice2DType.VECTOR:
+        return this.addVectorTileLayer(layerOptions);
+      case Webservice2DType.WMS:
+        return this.addWmsLayer(layerOptions);
+      case Webservice2DType.WMTS:
+        return this.addWmtsLayer(layerOptions);
+      default:
+        return undefined;
     }
   }
 

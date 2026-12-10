@@ -11,7 +11,6 @@ import { of } from "rxjs";
 import {
   FeatureCollectionForCoordinate,
   GGC_FEATURE_LAYERID,
-  MapComponentEvent,
   MapComponentEventTypes
 } from "@kadaster/ggc-models";
 
@@ -216,7 +215,7 @@ describe("CoreSelectionService", () => {
     service.clearSelection(MAP_INDEX);
   });
 
-  it("setSelection should select provided features", () => {
+  it("setSelection should select provided features and assign the layer id", () => {
     const mockSelect = new MockSelect();
     vi.spyOn(service as any, "getActiveSelectInteraction").mockReturnValue({
       select: mockSelect as unknown as Select
@@ -225,12 +224,14 @@ describe("CoreSelectionService", () => {
     const feature1 = new Feature();
     const feature2 = new Feature();
 
-    service.setSelection([feature1, feature2], MAP_INDEX, "");
+    service.setSelection([feature1, feature2], MAP_INDEX, LAYER_ID);
 
     const selection = service.getCurrentSelection(MAP_INDEX);
-    expect(selection.length).toBe(2);
+    expect(selection).toHaveLength(2);
     expect(selection).toContain(feature1);
     expect(selection).toContain(feature2);
+    expect(feature1.get(GGC_FEATURE_LAYERID)).toBe(LAYER_ID);
+    expect(feature2.get(GGC_FEATURE_LAYERID)).toBe(LAYER_ID);
   });
 
   it("should stop only selections associated with the destroyed map", () => {
