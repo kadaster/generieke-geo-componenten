@@ -18,11 +18,10 @@
       {{ componentInfo.introduction }}
     </p>
     <p>
-      Dit voorbeeld haalt automatisch de styles, inclusief hun titel en legenda, op uit de OGC API van de service. In de
-      kaartconfiguratie is alleen <code>requestCapabilities</code> op
-      <code>true</code> gezet; er zijn geen <code>styles</code> en
-      <code>activeStyle</code> opgenomen. De eerste style uit de capabilities
-      wordt de actieve style.
+      Dit voorbeeld haalt automatisch de styles, inclusief hun titel en legenda,
+      op uit de OGC API van de service. De kaartconfiguratie bevat geen lagen.
+      De lagen worden opgehaald uit de capabilities. Voor deze lagen staat
+      <code>useCapabilities</code> aan. De eerste style wordt de actieve style.
     </p>
     <p>
       Van een OGC API-service neemt GGC alleen de tiles en styles in het
@@ -31,7 +30,7 @@
     <p>
       De opgehaalde styles zijn alleen zichtbaar op de beschikbare zoomniveaus.
       De zoomniveaus waarop de service de tiles aanbiedt, worden ook automatisch
-      uit de capabilities gehaald door <code>requestCapabilities</code>. Zoom je
+      uit de capabilities gehaald met <code>useCapabilities</code>. Zoom je
       verder in of uit dan dat bereik, dan verdwijnt de kaartlaag automatisch.
     </p>
     <p>

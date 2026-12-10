@@ -144,7 +144,6 @@ export class GgcCapabilitiesService {
     layerOptions: T,
     layerType: Webservice2DType
   ): Observable<T> {
-    console.log("mapCapabilitiesOnLayerOptions", layerOptions, layerType);
     const serviceType = this.getServiceType(layerType);
     if (!serviceType || !layerOptions.url) {
       return of(layerOptions);
@@ -161,8 +160,6 @@ export class GgcCapabilitiesService {
         if (!capabilitiesServiceLayer) {
           return layerOptions;
         }
-        console.log("capabilitiesServiceLayer", capabilitiesServiceLayer);
-
         // If overzoom is enabled for vector tile layers, we do not set minResolution from capabilities, as it would prevent overzooming.
         const overZoomEnabled =
           (layerOptions as VectorTileLayerOptions).enableOverzoom ?? false;
@@ -196,7 +193,6 @@ export class GgcCapabilitiesService {
     webService: Webservice,
     layerType: Webservice2DType
   ): Observable<Webservice> {
-    console.log("mapCapabilitiesOnWebservice", webService, layerType);
     const serviceType = this.getServiceType(layerType);
     if (!serviceType || !webService.url) {
       return of(webService);
@@ -208,7 +204,6 @@ export class GgcCapabilitiesService {
         if (!serviceCapabilities) {
           return webService;
         }
-        console.log("serviceCapabilities", serviceCapabilities);
         const includeLayers =
           "includeLayers" in webService ? webService.includeLayers : undefined;
         const excludeLayers =
@@ -226,7 +221,7 @@ export class GgcCapabilitiesService {
           .map((layer) => ({
             layerId: crypto.randomUUID(),
             layerName: layer.name,
-            requestCapabilities: true,
+            useCapabilities: true,
             visible: webService.visible ?? true,
             zIndex: webService.zIndex
           }));

@@ -25,8 +25,6 @@ interface WebserviceBase {
 
 /** @inline */
 type WithoutLayers = {
-  /** Verplicht `true` wanneer `layers` ontbreekt. */
-  requestCapabilities: true;
   layers?: undefined;
 } & (
   | {
@@ -43,8 +41,6 @@ type WithoutLayers = {
 
 /** @inline */
 type WithLayers = {
-  requestCapabilities?: boolean;
-
   /** Kaartlagen die van de service opgehaald worden */
   layers: AbstractConfigurableLayerOptions[];
 };

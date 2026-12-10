@@ -196,7 +196,7 @@ export class GgcLayerService {
 
   /**
    * Voegt een laag toe aan de kaart op basis van het webservice‑type.
-   * Wanneer requestCapabilities true is, worden de layerOptions eerst aangevuld
+   * Wanneer useCapabilities true is, worden de layerOptions eerst aangevuld
    * vanuit de capabilities en wordt de laag pas daarna toegevoegd. De layerId
    * wordt dan direct teruggegeven en gegenereerd als deze ontbreekt.
    */
@@ -204,12 +204,6 @@ export class GgcLayerService {
     layerOptions: AbstractConfigurableLayerOptions,
     webserviceType: Webservice2DType
   ): string | undefined {
-    console.log(
-      "Adding layer with options:",
-      layerOptions,
-      "and webserviceType:",
-      webserviceType
-    );
     if (
       layerOptions.persistent === true &&
       layerOptions.layerId &&
@@ -238,7 +232,6 @@ export class GgcLayerService {
       layerOptions.layerId ??= crypto.randomUUID();
     }
     let layerId = layerOptions.layerId;
-    console.log("Adding layer:", layerOptions.layerId);
     this.applyCapabilitiesOnLayerOptions(
       layerOptions,
       webserviceType
@@ -560,14 +553,6 @@ export class GgcLayerService {
 
   getStyles(layerId: string, mapIndex: string = DEFAULT_MAPINDEX): Style[] {
     const layerConfig = this.getLayerConfig(layerId, mapIndex);
-    console.log(
-      "getStyles for layerId:",
-      layerId,
-      "mapIndex:",
-      mapIndex,
-      "layerConfig:",
-      layerConfig
-    );
     return layerConfig?.styles ?? [];
   }
 
@@ -694,29 +679,36 @@ export class GgcLayerService {
    * Initialiseert lagen van één webservice en voegt deze toe aan de kaart
    */
   private loadWebservice(service: Webservice, mapIndex: string) {
-    if (service.requestCapabilities) {
+    if (!service.layers?.length) {
       this.initialiseService(service).subscribe((updatedService) => {
-        console.log("WEBSERVICE INITIALISED", updatedService);
-        this.initialiseLayers(updatedService, mapIndex).subscribe(() => {
-          const event: WebserviceInitialisedEvent = {
-            mapIndex: mapIndex,
-            layerIds: (updatedService.layers ?? []).map(
-              (layer) => layer.layerId || ""
-            ),
-            serviceId: updatedService.serviceId
-          };
-          if (this.mapConfigurations.get(mapIndex)?.includes(service)) {
-            this.initialisedWebservices.get(mapIndex)?.push({
-              ...event,
-              layerIds: [...event.layerIds]
-            });
-          }
-          this.webserviceInitialisedSubject.next(event);
-        });
+        this.initialiseAndEmitWebservice(updatedService, service, mapIndex);
       });
     } else {
-      this.initialiseLayers(service, mapIndex).subscribe();
+      this.initialiseAndEmitWebservice(service, service, mapIndex);
     }
+  }
+
+  private initialiseAndEmitWebservice(
+    updatedService: Webservice,
+    configuredService: Webservice,
+    mapIndex: string
+  ): void {
+    this.initialiseLayers(updatedService, mapIndex).subscribe(() => {
+      const event: WebserviceInitialisedEvent = {
+        mapIndex: mapIndex,
+        layerIds: (updatedService.layers ?? []).map(
+          (layer) => layer.layerId || ""
+        ),
+        serviceId: updatedService.serviceId
+      };
+      if (this.mapConfigurations.get(mapIndex)?.includes(configuredService)) {
+        this.initialisedWebservices.get(mapIndex)?.push({
+          ...event,
+          layerIds: [...event.layerIds]
+        });
+      }
+      this.webserviceInitialisedSubject.next(event);
+    });
   }
 
   private initialiseLayers(service: Webservice, mapIndex: string) {
@@ -746,7 +738,7 @@ export class GgcLayerService {
   }
 
   /**
-   * Initialiseert een laag. Wanneer requestCapabilities true is, worden eerst de
+   * Initialiseert een laag. Wanneer useCapabilities true is, worden eerst de
    * layerOptions aangevuld vanuit de capabilities. De layerOptions worden in-place
    * bijgewerkt, zodat de kaartconfiguratie naar hetzelfde object blijft verwijzen.
    */
@@ -782,15 +774,14 @@ export class GgcLayerService {
   }
 
   /**
-   * Vult de layerOptions aan vanuit de capabilities wanneer requestCapabilities true is
-   * en zet requestCapabilities daarna op false. Bij een fout wordt doorgegaan met de
+   * Vult de layerOptions aan vanuit de capabilities wanneer useCapabilities true is
+   * en zet useCapabilities daarna op false. Bij een fout wordt doorgegaan met de
    * ongewijzigde layerOptions, zodat een volgende load het opnieuw probeert.
    */
   private applyCapabilitiesOnLayerOptions(
     layerOptions: AbstractConfigurableLayerOptions,
     layerType: Webservice2DType
   ): Observable<AbstractConfigurableLayerOptions> {
-    console.log("applyCapabilitiesOnLayerOptions", layerOptions);
     if (layerOptions.useCapabilities !== true) {
       return of(layerOptions);
     }
@@ -799,7 +790,7 @@ export class GgcLayerService {
       .pipe(
         map((capabilitiesLayerOptions) =>
           Object.assign(layerOptions, capabilitiesLayerOptions, {
-            requestCapabilities: false
+            useCapabilities: false
           })
         ),
         catchError(() => of(layerOptions))

@@ -26,7 +26,7 @@ export interface AbstractBaseLayerOptions {
 
   /**
    * Optioneel: de weergavenaam van de kaartlaag.
-   * Kan worden opgehaald via de capabilities service, zie requestCapabilities.
+   * Kan worden opgehaald via de capabilities service, zie useCapabilities.
    */
   title?: string;
 
@@ -58,14 +58,14 @@ export interface AbstractConfigurableLayerOptions extends AbstractBaseLayerOptio
   /**
    * Optioneel: Instellen van de minimale resolutie waarbij de kaartlaag zichtbaar is
    * en er op de beschikbare featureInfo kan worden geklikt.
-   * Kan worden opgehaald via de capabilities service, zie requestCapabilities.
+   * Kan worden opgehaald via de capabilities service, zie useCapabilities.
    */
   minResolution?: number;
 
   /**
    * Optioneel: Instellen van de maximale resolutie waarbij de kaartlaag zichtbaar is
    * en er op de beschikbare featureInfo kan worden geklikt.
-   * Kan worden opgehaald via de capabilities service, zie requestCapabilities.
+   * Kan worden opgehaald via de capabilities service, zie useCapabilities.
    */
   maxResolution?: number;
 
@@ -130,7 +130,7 @@ export interface AbstractConfigurableLayerOptions extends AbstractBaseLayerOptio
 
   /**
    * Optioneel: De mogelijke styles van deze laag. Dit wordt momenteel alleen gesupport voor WMS, WMTS en vector tile layers.
-   * Kan worden opgehaald via de capabilities service, zie requestCapabilities.
+   * Kan worden opgehaald via de capabilities service, zie useCapabilities.
    */
   styles?: Style[];
 

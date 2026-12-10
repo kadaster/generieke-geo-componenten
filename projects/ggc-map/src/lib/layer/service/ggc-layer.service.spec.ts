@@ -294,11 +294,11 @@ describe("LayerService", () => {
       expect(layerConfig.activeLegend).toEqual({ legendUrl: "default-legend" });
     });
 
-    it("should request capabilities when adding a layer directly with requestCapabilities true", () => {
+    it("should request capabilities when adding a layer directly with useCapabilities true", () => {
       const layerConfig: any = {
         mapIndex: MAP_INDEX,
         layerId: "layer1",
-        requestCapabilities: true
+        useCapabilities: true
       };
       const mapCapabilitiesSpy = vi
         .spyOn(
@@ -745,7 +745,7 @@ describe("LayerService", () => {
       );
     });
 
-    describe("requestCapabilities", () => {
+    describe("layers loaded from capabilities", () => {
       let capabilitiesService: GgcCapabilitiesService;
 
       beforeEach(() => {
@@ -756,7 +756,6 @@ describe("LayerService", () => {
         type WebserviceWithBothFilters = {
           url: string;
           type: Webservice2DType;
-          requestCapabilities: true;
           includeLayers: string[];
           excludeLayers: string[];
         };
@@ -833,7 +832,6 @@ describe("LayerService", () => {
           url: "url",
           type: Webservice2DType.WMS,
           serviceId: "service",
-          requestCapabilities: true,
           ...filter
         };
 
@@ -882,7 +880,6 @@ describe("LayerService", () => {
         const webservice: Webservice = {
           url: "url",
           type: Webservice2DType.WMS,
-          requestCapabilities: true,
           includeLayers: ["roads"]
         };
 
@@ -914,7 +911,6 @@ describe("LayerService", () => {
           url: "url",
           type: Webservice2DType.WMS,
           serviceId: "service",
-          requestCapabilities: true,
           includeLayers: ["roads"]
         };
 
@@ -928,25 +924,19 @@ describe("LayerService", () => {
         });
       });
 
-      it.each([undefined, false])(
-        "should not request capabilities when requestCapabilities is %s",
-        (requestCapabilities) => {
-          const mapCapabilitiesSpy = vi.spyOn(
-            capabilitiesService,
-            "mapCapabilitiesOnLayerOptions"
-          );
-          vi.spyOn(service, "addLayer").mockReturnValue("layer1");
+      it("should not request capabilities for a webservice with existing layers", () => {
+        const mapCapabilitiesSpy = vi.spyOn(
+          capabilitiesService,
+          "mapCapabilitiesOnWebservice"
+        );
+        vi.spyOn(service, "addLayer").mockReturnValue("layer1");
 
-          service.loadWebservices(
-            [createWebservice({ requestCapabilities }) as any],
-            MAP_INDEX
-          );
+        service.loadWebservices([createWebservice()], MAP_INDEX);
 
-          expect(mapCapabilitiesSpy).not.toHaveBeenCalled();
-        }
-      );
+        expect(mapCapabilitiesSpy).not.toHaveBeenCalled();
+      });
 
-      it("should fill the layer config from the capabilities and set requestCapabilities to false", () => {
+      it("should fill the layer config from the capabilities and set useCapabilities to false", () => {
         const mapCapabilitiesSpy = vi
           .spyOn(capabilitiesService, "mapCapabilitiesOnLayerOptions")
           .mockImplementation((layerOptions) =>
@@ -962,7 +952,7 @@ describe("LayerService", () => {
           .mockReturnValue("layer1");
 
         service.loadWebservices(
-          [createWebservice({ requestCapabilities: true }) as any],
+          [createWebservice({ useCapabilities: true })],
           MAP_INDEX
         );
 
@@ -979,7 +969,7 @@ describe("LayerService", () => {
             title: "Capabilities title",
             minResolution: 1,
             maxResolution: 100,
-            requestCapabilities: false,
+            useCapabilities: false,
             visible: true
           })
         );
@@ -995,7 +985,7 @@ describe("LayerService", () => {
           .mockImplementation((layerOptions) => of(layerOptions));
         vi.spyOn(service, "addLayer").mockReturnValue("layer1");
         service.loadWebservices(
-          [createWebservice({ requestCapabilities: true }) as any],
+          [createWebservice({ useCapabilities: true })],
           MAP_INDEX
         );
 
@@ -1004,7 +994,7 @@ describe("LayerService", () => {
         expect(mapCapabilitiesSpy).toHaveBeenCalledTimes(1);
       });
 
-      it("should initialise the layer and keep requestCapabilities true when requesting the capabilities fails", () => {
+      it("should initialise the layer and keep useCapabilities true when requesting the capabilities fails", () => {
         vi.spyOn(
           capabilitiesService,
           "mapCapabilitiesOnLayerOptions"
@@ -1015,7 +1005,7 @@ describe("LayerService", () => {
         const emitSpy = vi.spyOn(service as any, "emitLayerChanged");
 
         service.loadWebservices(
-          [createWebservice({ requestCapabilities: true }) as any],
+          [createWebservice({ useCapabilities: true })],
           MAP_INDEX
         );
 
@@ -1042,7 +1032,7 @@ describe("LayerService", () => {
           [
             createWebservice({
               layerName: "laag",
-              requestCapabilities: true
+              useCapabilities: true
             }) as any
           ],
           MAP_INDEX
@@ -1074,7 +1064,6 @@ describe("LayerService", () => {
           url: "url",
           type: Webservice2DType.WMS,
           serviceId: "service",
-          requestCapabilities: true,
           layers: [{ layerId: "layer", visible: false }]
         };
         service.loadWebservices([webservice], MAP_INDEX);
@@ -1113,7 +1102,6 @@ describe("LayerService", () => {
           url: "url",
           type: Webservice2DType.WMS,
           serviceId: "service",
-          requestCapabilities: true,
           layers: [
             { layerId: "first", useCapabilities: true },
             { layerId: "second", useCapabilities: true }
@@ -1145,10 +1133,9 @@ describe("LayerService", () => {
       });
 
       it("should emit the webservice event when there are no layers", () => {
-        vi.spyOn(
-          capabilitiesService,
-          "mapCapabilitiesOnWebservice"
-        ).mockImplementation((webservice) => of(webservice));
+        const mapCapabilitiesSpy = vi
+          .spyOn(capabilitiesService, "mapCapabilitiesOnWebservice")
+          .mockImplementation((webservice) => of(webservice));
         const onWebserviceInitialised = vi.fn();
         service
           .getWebserviceInitialisedObservable()
@@ -1160,13 +1147,16 @@ describe("LayerService", () => {
               url: "url",
               type: Webservice2DType.WMS,
               serviceId: "service",
-              requestCapabilities: true,
               layers: []
             }
           ],
           MAP_INDEX
         );
 
+        expect(mapCapabilitiesSpy).toHaveBeenCalledExactlyOnceWith(
+          expect.objectContaining({ url: "url" }),
+          Webservice2DType.WMS
+        );
         expect(onWebserviceInitialised).toHaveBeenCalledExactlyOnceWith({
           mapIndex: MAP_INDEX,
           serviceId: "service",
@@ -1196,7 +1186,6 @@ describe("LayerService", () => {
               url: "url",
               type: Webservice2DType.WMS,
               serviceId: "service",
-              requestCapabilities: true,
               layers: [
                 {
                   layerId: "layer",
@@ -1212,7 +1201,7 @@ describe("LayerService", () => {
 
         layerCapabilities.error(new Error("capabilities error"));
         expect(service.getLayerConfig("layer", MAP_INDEX)).toEqual(
-          expect.objectContaining({ requestCapabilities: true, visible: false })
+          expect.objectContaining({ useCapabilities: true, visible: false })
         );
         expect(onWebserviceInitialised).toHaveBeenCalledExactlyOnceWith({
           mapIndex: MAP_INDEX,
