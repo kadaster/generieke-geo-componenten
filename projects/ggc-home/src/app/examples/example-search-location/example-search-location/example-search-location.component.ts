@@ -23,7 +23,8 @@ import { Tags } from "../../tags.enum";
     GgcSearchLocationComponent,
     ExampleFormatComponent
   ],
-  templateUrl: "./example-search-location.component.html"
+  templateUrl: "./example-search-location.component.html",
+  styleUrl: "./example-search-location.component.scss"
 })
 export class ExampleSearchLocationComponent extends ExampleFormatComponent {
   // DOCS-SKIP:START

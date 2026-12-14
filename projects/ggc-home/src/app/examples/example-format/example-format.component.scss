@@ -102,6 +102,11 @@
   background-color: #f5f7fa;
   padding: 16px;
   overflow-x: auto;
+
+  a {
+    // Iets donkerder dan de default i.v.m. contrast/WCAG
+    color: #0f67eb;
+  }
 }
 
 .content {
@@ -136,6 +141,11 @@
   padding: 16px;
   overflow-x: auto;
   border-radius: 4px;
+
+  a {
+    // Iets donkerder dan de default i.v.m. contrast/WCAG
+    color: #0f67eb;
+  }
 }
 
 .callout:empty {
