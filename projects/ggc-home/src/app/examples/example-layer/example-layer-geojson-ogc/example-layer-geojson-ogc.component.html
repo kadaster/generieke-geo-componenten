@@ -1,6 +1,6 @@
 <ggc-home-example-format
-  [title]="componentInfo.title"
   [pathModule]="urlComponentModule"
+  [title]="componentInfo.title"
   [urlTSDocs]="tsDocsUrl"
 >
   @if (componentInfo.tags && componentInfo.tags?.length > 0) {
@@ -34,14 +34,19 @@
           <b>Feature Info</b>
           <br />
           <ggc-feature-info
-            [mapIndex]="mapIndex"
             [featureInfoCollection]="features()"
+            [mapIndex]="mapIndex"
           ></ggc-feature-info>
         </div>
       </div>
       <div class="col-xl-7 col-md-6 col-sm-5">
         <div class="map-container">
-          <ggc-map [webServices]="mapConfig" [mapIndex]="mapIndex" [minZoomlevel]="6" ]> </ggc-map>
+          <ggc-map
+            [mapIndex]="mapIndex"
+            [minZoomlevel]="6"
+            [webServices]="mapConfig"
+          >
+          </ggc-map>
         </div>
       </div>
       <!-- DOCS:END functionality -->

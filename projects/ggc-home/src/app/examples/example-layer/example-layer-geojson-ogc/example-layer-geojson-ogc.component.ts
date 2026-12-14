@@ -24,7 +24,7 @@ import {
 } from "@kadaster/ggc-models";
 
 @Component({
-  selector: "ggc-home-example-search-location",
+  selector: "ggc-home-example-layer-geojson-ogc",
   imports: [GgcMapComponent, ExampleFormatComponent, GgcFeatureInfoComponent],
   templateUrl: "./example-layer-geojson-ogc.component.html"
 })
@@ -79,7 +79,7 @@ export class ExampleLayerGeojsonOgcComponent
       )
       .subscribe((data) => {
         this.mapConfig = data as Webservice[];
-        this.mapService.zoomToCoordinate([194195, 465885], this.mapIndex, 6);
+        this.mapService.zoomToCoordinate([194195, 465885], this.mapIndex, 9);
       });
   }
 
