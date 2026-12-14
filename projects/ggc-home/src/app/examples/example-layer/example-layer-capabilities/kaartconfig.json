@@ -6,7 +6,8 @@
       {
         "layerId": "brtAchtergrondkaartStandaard",
         "title": "BRT achtergrond kaart Standaard (WMTS)",
-        "layerName": "standaard"
+        "layerName": "standaard",
+        "zIndex": -1
       }
     ]
   },
