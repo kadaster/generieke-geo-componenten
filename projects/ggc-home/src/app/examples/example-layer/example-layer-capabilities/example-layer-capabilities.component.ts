@@ -29,12 +29,12 @@ export class ExampleLayerCapabilitiesComponent
   // DOCS-SKIP:START
   readonly componentInfo: ComponentInfo = {
     route: "/layer-capabilities",
-    title: "Kaartlagen uit capabilities",
+    title: "Automatisch kaartlagen ophalen (WMS)",
     introduction:
       "Haal automatisch de kaartlagen op uit de capabilities van een WMS.",
     components: [Components.GGC_MAP],
     theme: [Themes.KAARTLAGEN],
-    tags: [Tags.LAYER],
+    tags: [Tags.LAYER, Tags.DATASET],
     imageLocation:
       "code/examples/example-layer/example-layer-capabilities/example-layer-capabilities.png"
   };
