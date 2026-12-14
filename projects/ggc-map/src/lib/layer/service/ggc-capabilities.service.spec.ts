@@ -226,6 +226,52 @@ describe("GgcCapabilitiesService", () => {
     });
   });
 
+  describe("mapCapabilitiesOnWebservice", () => {
+    beforeEach(() => {
+      vi.spyOn(service, "getServiceFromCapabilities").mockReturnValue(
+        of({
+          url: baseUrl,
+          type: "WMS",
+          layers: [
+            { name: "roads", title: "Roads", styles: [] },
+            { name: "water", title: "Water", styles: [] }
+          ]
+        })
+      );
+    });
+
+    it("should match includeLayers case-insensitively", async () => {
+      const webService = {
+        type: Webservice2DType.WMS,
+        url: baseUrl,
+        includeLayers: ["ROADS", "WaTeR"]
+      };
+
+      const result = await firstValueFrom(
+        service.mapCapabilitiesOnWebservice(webService, Webservice2DType.WMS)
+      );
+
+      expect(result.layers?.map((layer) => layer.layerName)).toEqual([
+        "roads",
+        "water"
+      ]);
+    });
+
+    it("should match excludeLayers case-insensitively", async () => {
+      const webService = {
+        type: Webservice2DType.WMS,
+        url: baseUrl,
+        excludeLayers: ["RoAdS"]
+      };
+
+      const result = await firstValueFrom(
+        service.mapCapabilitiesOnWebservice(webService, Webservice2DType.WMS)
+      );
+
+      expect(result.layers?.map((layer) => layer.layerName)).toEqual(["water"]);
+    });
+  });
+
   describe("mapCapabilitiesOnLayerOptions", () => {
     it("WMS: mapt title en resoluties van de laag met dezelfde name", async () => {
       const wmsMock: ServiceCapabilities = {

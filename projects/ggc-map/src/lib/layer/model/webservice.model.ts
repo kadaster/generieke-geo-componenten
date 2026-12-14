@@ -28,13 +28,13 @@ type WithoutLayers = {
   layers?: undefined;
 } & (
   | {
-      /** Alleen lagen met deze exacte `layerName`-waarden; een lege lijst beperkt niets. */
+      /** Alleen lagen met deze `layerName`-waarden (hoofdletterongevoelig); een lege lijst beperkt niets. */
       includeLayers?: string[];
       excludeLayers?: never;
     }
   | {
       includeLayers?: never;
-      /** Sluit lagen met deze exacte `layerName`-waarden uit; een lege lijst beperkt niets. */
+      /** Sluit lagen met deze `layerName`-waarden uit (hoofdletterongevoelig); een lege lijst beperkt niets. */
       excludeLayers?: string[];
     }
 );

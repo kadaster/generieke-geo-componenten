@@ -764,7 +764,7 @@ describe("LayerService", () => {
 
       it.each([
         {
-          description: "include only exact layer names",
+          description: "include only matching layer names case-insensitively",
           filter: { includeLayers: ["roads", "missing"] },
           expectedNames: ["roads"]
         },
@@ -774,8 +774,8 @@ describe("LayerService", () => {
           expectedNames: ["roads", "water"]
         },
         {
-          description: "exclude only exact layer names",
-          filter: { excludeLayers: ["roads", "missing"] },
+          description: "exclude only matching layer names case-insensitively",
+          filter: { excludeLayers: ["RoAdS", "missing"] },
           expectedNames: ["roads:detail", "water"]
         },
         {
@@ -794,9 +794,9 @@ describe("LayerService", () => {
           expectedNames: ["roads", "roads:detail", "water"]
         },
         {
-          description: "initialise no layers when no names match exactly",
+          description: "match included layer names case-insensitively",
           filter: { includeLayers: ["ROADS", "missing"] },
-          expectedNames: []
+          expectedNames: ["roads"]
         },
         {
           description: "initialise no layers when all are excluded",

@@ -18,8 +18,12 @@
         "useCapabilities": true,
         "layerId": "habitatrichtlijn-verspreiding-soorten",
         "layerName": "Habitatrichtijnverspreidingsoorten",
-        "includeStyles": ["baardvleermuis", "barbeel"],
-        "excludeStyles": ["barbeel"]
+        "includeStyles": [
+          "barbeel",
+          "bastaardkikker",
+          "beekprik",
+          "gaffellibel"
+        ]
       }
     ]
   }

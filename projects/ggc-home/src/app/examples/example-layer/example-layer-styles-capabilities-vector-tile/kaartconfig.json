@@ -1,6 +1,16 @@
 [
   {
     "type": "vector",
-    "url": "https://api.pdok.nl/kadaster/brt-achtergrondkaart/ogc/v1/tiles/NetherlandsRDNewQuad/{z}/{y}/{x}?f=mvt"
+    "url": "https://api.pdok.nl/kadaster/brt-achtergrondkaart/ogc/v1/tiles/NetherlandsRDNewQuad/{z}/{y}/{x}?f=mvt",
+    "layers": [
+      {
+        "layerId": "brtAchtergrondkaart",
+        "useCapabilities": true,
+        "excludeStyles": [
+          "standaard_zonder_labels__netherlandsrdnewquad",
+          "luchtfoto_labels__netherlandsrdnewquad"
+        ]
+      }
+    ]
   }
 ]

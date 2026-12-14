@@ -1,6 +1,6 @@
 <ggc-home-example-format
-  [title]="componentInfo.title"
   [pathModule]="urlComponentModule"
+  [title]="componentInfo.title"
   [urlTSDocs]="tsDocsUrl"
 >
   @if (componentInfo.tags && componentInfo.tags?.length > 0) {
@@ -22,6 +22,8 @@
       op uit de OGC API van de service. De kaartconfiguratie bevat geen lagen.
       De lagen worden opgehaald uit de capabilities. Voor deze lagen staat
       <code>useCapabilities</code> aan. De eerste style wordt de actieve style.
+      Met <code>includeStyles</code> of <code>excludeStyles</code> kun je
+      bepaalde styles opnemen of juist uitsluiten.
     </p>
     <p>
       Van een OGC API-service neemt GGC alleen de tiles en styles in het
@@ -47,15 +49,15 @@
           >Selecteer een style</label
         >
         <select
+          (change)="onStyleSelectionChange($any($event.target).value)"
+          [value]="activeStyle()"
           class="form-select"
           id="vectorTileLayerStyle"
-          [value]="activeStyle()"
-          (change)="onStyleSelectionChange($any($event.target).value)"
         >
           @for (style of styles(); track style.name) {
             <option
-              [value]="style.name"
               [selected]="activeStyle() === style.name"
+              [value]="style.name"
             >
               {{ style.title }}
             </option>
@@ -63,7 +65,7 @@
         </select>
       </div>
       <div class="map-container col-lg-9 col-md-8 col-sm-12">
-        <ggc-map [webServices]="mapConfig" [mapIndex]="mapIndex"></ggc-map>
+        <ggc-map [mapIndex]="mapIndex" [webServices]="mapConfig"></ggc-map>
       </div>
     </div>
     <!-- DOCS:END functionality -->

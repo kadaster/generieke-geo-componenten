@@ -213,13 +213,19 @@ export class GgcCapabilitiesService {
           "includeLayers" in webService ? webService.includeLayers : undefined;
         const excludeLayers =
           "excludeLayers" in webService ? webService.excludeLayers : undefined;
+        const includeLayerNames = includeLayers?.map((layerName) =>
+          layerName.toLowerCase()
+        );
+        const excludeLayerNames = excludeLayers?.map((layerName) =>
+          layerName.toLowerCase()
+        );
         webService.layers = serviceCapabilities.layers
           .filter((layer) => {
-            if (includeLayers?.length) {
-              return includeLayers.includes(layer.name.toLowerCase());
+            if (includeLayerNames?.length) {
+              return includeLayerNames.includes(layer.name.toLowerCase());
             }
-            if (excludeLayers?.length) {
-              return !excludeLayers.includes(layer.name.toLowerCase());
+            if (excludeLayerNames?.length) {
+              return !excludeLayerNames.includes(layer.name.toLowerCase());
             }
             return true;
           })
