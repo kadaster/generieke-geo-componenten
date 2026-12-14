@@ -6,16 +6,13 @@
       {
         "layerId": "brtAchtergrondkaartStandaard",
         "title": "BRT achtergrond kaart Standaard (WMTS)",
-        "layerName": "standaard",
-        "visible": true,
-        "zIndex": -20
+        "layerName": "standaard"
       }
     ]
   },
   {
     "url": "https://service.pdok.nl/kadaster/brk-kadastrale-kaart/wms/v5_0",
     "type": "wms",
-    "visible": true,
     "includeLayers": ["Perceel"]
   }
 ]
