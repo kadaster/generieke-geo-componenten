@@ -17,7 +17,6 @@ import { Themes } from "../../themes.enum";
 import { Tags } from "../../tags.enum";
 
 @Component({
-  selector: "ggc-home-example-layer-capabilities",
   imports: [ExampleFormatComponent, GgcMapComponent],
   templateUrl: "./example-layer-capabilities.component.html",
   changeDetection: ChangeDetectionStrategy.OnPush
@@ -29,9 +28,10 @@ export class ExampleLayerCapabilitiesComponent
   // DOCS-SKIP:START
   readonly componentInfo: ComponentInfo = {
     route: "/layer-capabilities",
-    title: "Automatisch kaartlagen ophalen (WMS)",
+    title: "Automatisch specifieke kaartlagen laden (WMS)",
     introduction:
-      "Haal automatisch de kaartlagen op uit de capabilities van een WMS.",
+      "Laad automatisch specifieke kaartlagen uit de capabilities van een WMS " +
+      "service d.m.v. includeLayers.",
     components: [Components.GGC_MAP],
     theme: [Themes.KAARTLAGEN],
     tags: [Tags.LAYER, Tags.DATASET],

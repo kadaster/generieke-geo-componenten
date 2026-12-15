@@ -12,19 +12,6 @@
   },
   {
     "type": "wms",
-    "url": "https://service.pdok.nl/rvo/habitatrichtlijn-verspreiding-soorten/wms/v1_0",
-    "layers": [
-      {
-        "useCapabilities": true,
-        "layerId": "habitatrichtlijn-verspreiding-soorten",
-        "layerName": "Habitatrichtijnverspreidingsoorten",
-        "includeStyles": [
-          "barbeel",
-          "bastaardkikker",
-          "beekprik",
-          "gaffellibel"
-        ]
-      }
-    ]
+    "url": "https://service.pdok.nl/rvo/habitatrichtlijn-verspreiding-soorten/wms/v1_0"
   }
 ]

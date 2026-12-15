@@ -19,17 +19,17 @@ export class ExampleCapabilitiesLayerOptionsComponent
   // DOCS-SKIP:START
   readonly componentInfo: ComponentInfo = {
     route: "/capabilities-layer-options",
-    title: "Kaartlaagopties uit capabilities",
+    title: "Automatisch kaartlaagopties laden",
     introduction:
-      "Vul o.a. de titel en het zichtbaarheidsbereik van kaartlagen automatisch aan vanuit de capabilities.",
+      "Vul de titel en het zichtbaarheidsbereik van kaartlagen automatisch aan vanuit de capabilities.",
     components: [Components.GGC_MAP, Components.GGC_DATASET_TREE],
     theme: [Themes.KAARTLAGEN],
     tags: [Tags.LAYER, Tags.DATASET],
     imageLocation:
-      "code/examples/example-map/example-capabilities-layer-options/example-capabilities-layer-options.png"
+      "code/examples/example-layer/example-capabilities-layer-options/example-capabilities-layer-options.png"
   };
   urlComponentModule =
-    "example-map/example-capabilities-layer-options/example-capabilities-layer-options.component.ts";
+    "example-layer/example-capabilities-layer-options/example-capabilities-layer-options.component.ts";
   tsDocsUrl = `${document.baseURI}tsdocs/interfaces/ggc-map_src_public-api.AbstractConfigurableLayerOptions.html`;
   // DOCS-SKIP:END
   protected mapConfig: Webservice[];
@@ -39,14 +39,14 @@ export class ExampleCapabilitiesLayerOptionsComponent
   ngOnInit() {
     this.httpClient
       .get(
-        "code/examples/example-map/example-capabilities-layer-options/kaartconfig.json"
+        "code/examples/example-layer/example-capabilities-layer-options/kaartconfig.json"
       )
       .subscribe((data) => {
         this.mapConfig = data as Webservice[];
       });
     this.httpClient
       .get(
-        "code/examples/example-map/example-capabilities-layer-options/treeconfig.json"
+        "code/examples/example-layer/example-capabilities-layer-options/treeconfig.json"
       )
       .subscribe((data) => {
         this.datasetTreeConfig = data as Theme[];

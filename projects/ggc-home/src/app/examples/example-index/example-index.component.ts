@@ -62,7 +62,7 @@ import { ExampleConversionComponent } from "../example-conversion/example-conver
 import { ExampleDynamicLayerOgcBasicComponent } from "../example-layer/example-dynamic-layer-ogc-basic/example-dynamic-layer-ogc-basic.component";
 import { ExampleLayerStylesComponent } from "../example-layer/example-layer-styles/example-layer-styles.component";
 import { ExampleLayerStylesVectorTileComponent } from "../example-layer/example-layer-styles-vector-tile/example-layer-styles-vector-tile.component";
-import { ExampleCapabilitiesLayerOptionsComponent } from "../example-map/example-capabilities-layer-options/example-capabilities-layer-options.component";
+import { ExampleCapabilitiesLayerOptionsComponent } from "../example-layer/example-capabilities-layer-options/example-capabilities-layer-options.component";
 import { ExampleLayerStylesCapabilitiesComponent } from "../example-layer/example-layer-styles-capabilities/example-layer-styles-capabilities.component";
 import { ExampleLayerStylesCapabilitiesVectorTileComponent } from "../example-layer/example-layer-styles-capabilities-vector-tile/example-layer-styles-capabilities-vector-tile.component";
 import { ExampleLayerGeojsonFeaturesComponent } from "../example-layer/example-layer-geojson-features/example-layer-geojson-features.component";

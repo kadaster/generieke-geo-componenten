@@ -66,7 +66,7 @@ import { AccessibilityStatementComponent } from "./accessibility-statement/acces
 import { CookieDeclarationComponent } from "./cookie-declaration/cookie-declaration.component";
 import { ExampleLayerStylesComponent } from "./examples/example-layer/example-layer-styles/example-layer-styles.component";
 import { ExampleLayerStylesVectorTileComponent } from "./examples/example-layer/example-layer-styles-vector-tile/example-layer-styles-vector-tile.component";
-import { ExampleCapabilitiesLayerOptionsComponent } from "./examples/example-map/example-capabilities-layer-options/example-capabilities-layer-options.component";
+import { ExampleCapabilitiesLayerOptionsComponent } from "./examples/example-layer/example-capabilities-layer-options/example-capabilities-layer-options.component";
 import { ExampleMapExtraOverzichtComponent } from "./examples/example-map/example-map-extra-overzicht/example-map-extra-overzicht.component";
 import { ExampleMapDriedExtraOverzichtComponent } from "./examples/example-map/example-map-dried-extra-overzicht/example-map-dried-extra-overzicht.component";
 import { ExampleLayerStylesCapabilitiesComponent } from "./examples/example-layer/example-layer-styles-capabilities/example-layer-styles-capabilities.component";

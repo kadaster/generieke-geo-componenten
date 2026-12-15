@@ -9,11 +9,10 @@ import { ComponentInfo } from "../../component-info.model";
 import { Components } from "../../components.enum";
 import { Themes } from "../../themes.enum";
 import { Tags } from "../../tags.enum";
-import { LayerChangedEventTrigger, Style } from "@kadaster/ggc-models";
+import { Style } from "@kadaster/ggc-models";
 import { GgcLegendComponent } from "@kadaster/ggc-legend";
 
 @Component({
-  selector: "ggc-home-example-layer-styles-capabilities",
   imports: [GgcMapComponent, GgcLegendComponent, ExampleFormatComponent],
   templateUrl: "./example-layer-styles-capabilities.component.html",
   styleUrl: "./example-layer-styles-capabilities.component.scss"
@@ -25,9 +24,9 @@ export class ExampleLayerStylesCapabilitiesComponent
   // DOCS-SKIP:START
   readonly componentInfo: ComponentInfo = {
     route: "/layer-styles-capabilities",
-    title: "Automatisch styles ophalen (WMS)",
+    title: "Automatisch kaartlagen ophalen (WMS)",
     introduction:
-      "Haal automatisch de styles op van een WMS kaartlaag uit de capabilities van de service.",
+      "Haal automatisch kaartlagen op uit de capabilities van een WMS service.",
     components: [Components.GGC_MAP, Components.GGC_LEGEND],
     theme: [Themes.KAARTLAGEN],
     tags: [Tags.LAYER, Tags.STYLE],

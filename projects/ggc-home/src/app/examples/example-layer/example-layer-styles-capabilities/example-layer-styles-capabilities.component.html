@@ -1,6 +1,6 @@
 <ggc-home-example-format
-  [title]="componentInfo.title"
   [pathModule]="urlComponentModule"
+  [title]="componentInfo.title"
   [urlTSDocs]="tsDocsUrl"
 >
   @if (componentInfo.tags && componentInfo.tags?.length > 0) {
@@ -18,24 +18,12 @@
       {{ componentInfo.introduction }}
     </p>
     <p>
-      Dit voorbeeld haalt automatisch de titel van de WMS kaartlaag en de
-      styles, inclusief bijbehorende titel en legenda, op uit de capabilities van de
-      service. Met <code>useCapabilities: true</code> haalt de kaart de
-      laaggegevens op. Met <code>visible: true</code> is de laag direct zichtbaar.
-      De configuratie bevat geen <code>styles</code> of <code>activeStyle</code>.
-      De eerste style uit de capabilities wordt de actieve style. Met
-      <code>includeStyles</code> of <code>excludeStyles</code> kun je
-      bepaalde styles opnemen of juist uitsluiten. Gebruik hiervoor de stylenamen
-      zoals die in de capabilities staan.
-    </p>
-    <p>
-      Ook het schaalbereik van de kaartlaag komt uit de capabilities: de
-      schaalgetallen worden omgerekend naar een minimale en maximale resolutie.
-      Zoom je buiten dat bereik, dan verdwijnt de kaartlaag automatisch.
-    </p>
-    <p>
-      Styles en de actieve style die wel in de kaartconfiguratie staan, worden
-      niet overschreven door de capabilities.
+      Dit voorbeeld haalt automatisch de kaartlaag habitatrichtlijn-verspreiding-soorten
+      op uit de capabilities van de WMS service. De eigenschappen die uit de
+      capabilities worden gelezen zijn de titel van de laag als wel de bij de laag
+      behorende styles met titel en legenda.
+      Hiervoor hoeft alleen de url en het type van een webservice te worden opgegeven
+      in de configuratie.
     </p>
   </div>
 
@@ -45,15 +33,15 @@
       <div class="style-selector col-lg-3 col-md-4 col-sm-12">
         <label class="fw-bold mb-1" for="layerStyle">Selecteer een style</label>
         <select
+          (change)="onStyleSelectionChange($any($event.target).value)"
+          [value]="activeStyle()"
           class="form-select"
           id="layerStyle"
-          [value]="activeStyle()"
-          (change)="onStyleSelectionChange($any($event.target).value)"
         >
           @for (style of styles(); track style.name) {
             <option
-              [value]="style.name"
               [selected]="activeStyle() === style.name"
+              [value]="style.name"
             >
               {{ style.title }}
             </option>
@@ -61,7 +49,7 @@
         </select>
       </div>
       <div class="map-container col-lg-7 col-md-6 col-sm-12">
-        <ggc-map [webServices]="mapConfig" [mapIndex]="mapIndex"></ggc-map>
+        <ggc-map [mapIndex]="mapIndex" [webServices]="mapConfig"></ggc-map>
       </div>
       <div class="legend-container col-lg-2 col-md-2 col-sm-12">
         <div class="fw-bold mb-1">Legenda</div>
