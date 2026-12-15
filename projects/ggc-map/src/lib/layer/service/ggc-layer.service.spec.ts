@@ -1125,6 +1125,9 @@ describe("LayerService", () => {
       );
 
       it("should not apply filters or fetch styles when useCapabilities is false", () => {
+        const consoleErrorSpy = vi
+          .spyOn(console, "error")
+          .mockImplementation(() => {});
         const mapCapabilitiesSpy = vi.spyOn(
           capabilitiesService,
           "mapCapabilitiesOnLayerOptions"
@@ -1138,6 +1141,7 @@ describe("LayerService", () => {
               layerId: "layer1",
               styles: defaultStyles,
               excludeStyles: ["default"],
+              activeStyle: "default",
               useCapabilities: false
             }
           ]
@@ -1146,6 +1150,14 @@ describe("LayerService", () => {
         service.loadWebservices([webservice], MAP_INDEX);
 
         expect(mapCapabilitiesSpy).not.toHaveBeenCalled();
+        expect(consoleErrorSpy).toHaveBeenCalledWith(
+          expect.stringContaining(
+            "Warning: Layer layer1 has includeStyles or excludeStyles"
+          )
+        );
+        expect(consoleErrorSpy).toHaveBeenCalledWith(
+          expect.stringContaining("Styles will not be filtered.")
+        );
         expect(service.getStyles("layer1", MAP_INDEX)).toEqual(defaultStyles);
         expect(service.getLayerConfig("layer1", MAP_INDEX)?.activeStyle).toBe(
           "default"
