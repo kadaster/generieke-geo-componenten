@@ -747,6 +747,16 @@ export class GgcLayerService {
     layerType: Webservice2DType,
     mapIndex: string = DEFAULT_MAPINDEX
   ) {
+    if (
+      !layerOptions.useCapabilities &&
+      (layerOptions.includeStyles || layerOptions.excludeStyles)
+    ) {
+      console.error(
+        `Warning: Layer ${layerOptions.layerId} has includeStyles or excludeStyles
+        set but useCapabilities is false or undefined. Styles will not be filtered.`
+      );
+      return of(layerOptions);
+    }
     return this.applyCapabilitiesOnLayerOptions(layerOptions, layerType).pipe(
       take(1),
       tap(() => {
