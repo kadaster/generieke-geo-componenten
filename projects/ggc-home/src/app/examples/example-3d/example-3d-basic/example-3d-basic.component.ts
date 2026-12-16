@@ -60,6 +60,5 @@ export class Example3dBasicComponent {
 
   protected toggleHideLogo() {
     this.hideLogo = !this.hideLogo;
-    console.info(`Logo is ${this.hideLogo ? "hidden" : "visible"}`);
   }
 }
