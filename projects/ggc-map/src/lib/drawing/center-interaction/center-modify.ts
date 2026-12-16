@@ -27,6 +27,7 @@ import {
 } from "./center-coordinate-utils";
 import {
   defaultHighlightStyle,
+  defaultModifyStyle,
   defaultPointModifyStyle,
   defaultSelectedPointStyle
 } from "./default-modify-style";
@@ -38,8 +39,10 @@ enum TabCoordinateDirection {
 
 export interface CenterModifyOptions extends CenterBaseOptions {
   targetSource: VectorSource;
+  highlightStyle?: StyleLike;
   modifyStyle?: StyleLike;
   selectedPointStyle?: StyleLike;
+  pointModifyStyle?: StyleLike;
   pixelTolerance?: number;
   customKeyNextPoint?: string;
   customKeyPrevPoint?: string;
@@ -58,20 +61,27 @@ export class CenterModify extends CenterBase {
   private highlightedFeature: Feature | undefined;
   private selectedFeatureCurrentCoordinateIndex: number | undefined;
   private selectedPointStyle: StyleLike | undefined;
+  private pointModifyStyle: StyleLike | undefined;
+  private highlightStyle: StyleLike | undefined;
+  private modifyStyle: StyleLike | undefined;
+
   private keyNextPoint = "BracketRight"; // ]
   private keyPrevPoint = "BracketLeft"; // [
 
   constructor(options: CenterModifyOptions) {
     super(options);
     this.modifyOverlay = this.createVectorLayerWithStyle(
-      options.modifyStyle ?? defaultHighlightStyle,
+      options.highlightStyle ?? defaultHighlightStyle,
       Infinity
     );
     this.selectedPointOverlay = this.createVectorLayerWithStyle(
       options.selectedPointStyle ?? defaultSelectedPointStyle,
       Infinity
     );
+    this.highlightStyle = options.highlightStyle;
     this.selectedPointStyle = options.selectedPointStyle;
+    this.pointModifyStyle = options.pointModifyStyle;
+    this.modifyStyle = options.modifyStyle;
     this.targetSource = options.targetSource;
     if (options.pixelTolerance) {
       this.pixelTolerance = options.pixelTolerance;
@@ -109,11 +119,10 @@ export class CenterModify extends CenterBase {
     if (coordinate) {
       this.modifiedIndex = this.coordinateOfFeatureToIndex(feature, coordinate);
     }
-
-    if (!this.selectedPointStyle) {
-      this.selectedPointOverlay?.setStyle(defaultPointModifyStyle);
-    }
-
+    this.modifyOverlay.setStyle(this.modifyStyle ?? defaultModifyStyle);
+    this.selectedPointOverlay?.setStyle(
+      this.pointModifyStyle ?? defaultPointModifyStyle
+    );
     this.updateCenterPoint();
   }
 
@@ -124,10 +133,10 @@ export class CenterModify extends CenterBase {
     }
     this.dispatchEvent(new DrawEvent("modifyend", sketchFeature));
     this.targetSource?.addFeature(sketchFeature);
-
-    if (!this.selectedPointStyle) {
-      this.selectedPointOverlay?.setStyle(defaultSelectedPointStyle);
-    }
+    this.modifyOverlay.setStyle(this.highlightStyle ?? defaultHighlightStyle);
+    this.selectedPointOverlay?.setStyle(
+      this.selectedPointStyle ?? defaultSelectedPointStyle
+    );
 
     this.updateCenterPoint();
   }
