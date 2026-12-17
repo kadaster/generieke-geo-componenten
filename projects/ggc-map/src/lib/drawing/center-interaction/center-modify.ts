@@ -42,7 +42,7 @@ export interface CenterModifyOptions extends CenterBaseOptions {
   highlightStyle?: StyleLike;
   modifyStyle?: StyleLike;
   selectedPointStyle?: StyleLike;
-  pointModifyStyle?: StyleLike;
+  modifyPointStyle?: StyleLike;
   pixelTolerance?: number;
   customKeyNextPoint?: string;
   customKeyPrevPoint?: string;
@@ -61,7 +61,7 @@ export class CenterModify extends CenterBase {
   private highlightedFeature: Feature | undefined;
   private selectedFeatureCurrentCoordinateIndex: number | undefined;
   private selectedPointStyle: StyleLike | undefined;
-  private pointModifyStyle: StyleLike | undefined;
+  private modifyPointStyle: StyleLike | undefined;
   private highlightStyle: StyleLike | undefined;
   private modifyStyle: StyleLike | undefined;
 
@@ -80,7 +80,7 @@ export class CenterModify extends CenterBase {
     );
     this.highlightStyle = options.highlightStyle;
     this.selectedPointStyle = options.selectedPointStyle;
-    this.pointModifyStyle = options.pointModifyStyle;
+    this.modifyPointStyle = options.modifyPointStyle;
     this.modifyStyle = options.modifyStyle;
     this.targetSource = options.targetSource;
     if (options.pixelTolerance) {
@@ -121,7 +121,7 @@ export class CenterModify extends CenterBase {
     }
     this.modifyOverlay.setStyle(this.modifyStyle ?? defaultModifyStyle);
     this.selectedPointOverlay?.setStyle(
-      this.pointModifyStyle ?? defaultPointModifyStyle
+      this.modifyPointStyle ?? defaultPointModifyStyle
     );
     this.updateCenterPoint();
   }
