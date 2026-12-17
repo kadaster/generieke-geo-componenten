@@ -8,7 +8,7 @@
     ></ng-container>
   }
 } @else {
-  <table class="w-100 ggc-dt-dataset" aria-hidden="true">
+  <table class="w-100 ggc-dt-dataset">
     <tbody>
       @for (dataset of datasets(); track dataset; let datasetIndex = $index) {
         <tr
@@ -16,7 +16,10 @@
           id="btn{{ themeIndex() }}-ls{{ datasetIndex }}"
           (click)="toggleCollapse($event, dataset)"
           (keydown.enter)="toggleCollapse($event, dataset)"
+          (keydown.space)="$event.preventDefault(); toggleCollapse($event, dataset)"
           tabindex="0"
+          role="button"
+          [attr.aria-expanded]="dataset.open"
         >
           @if (!iconAlignRight()) {
             <td class="w-1">
