@@ -38,21 +38,21 @@
   </div>
 
   <div page-functionality>
-    <div class="row">
+    <div class="row legend-example">
       <!-- DOCS:START functionality -->
-      <div class="col-xl-3 col-md-4 col-sm-12">
+      <div class="col-xl-4 col-lg-5 col-md-5 col-sm-12">
         <div class="legend-container">
           <b>Legenda</b>
           <ggc-legend></ggc-legend>
         </div>
       </div>
-      <div class="col-xl-7 col-md-6 col-sm-12">
+      <div class="col-xl-6 col-lg-5 col-md-5 col-sm-12 mt-3 mt-md-0">
         <div class="map-container">
           <ggc-map [webServices]="mapConfig"></ggc-map>
         </div>
       </div>
       <!-- DOCS:END functionality -->
-      <div class="col-xl-2 col-md-2 col-sm-12">
+      <div class="col-xl-2 col-lg-2 col-md-2 col-sm-12 mt-3 mt-md-0">
         <div class="row options-toggle">
           <label class="switch">
             <input (change)="goToPage('/legend-advanced')" type="checkbox" />
