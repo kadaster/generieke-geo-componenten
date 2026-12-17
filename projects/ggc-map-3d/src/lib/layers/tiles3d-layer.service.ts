@@ -108,7 +108,7 @@ export class Tiles3dLayerService extends BaseLayerService {
           }
         })
         .catch((error) => {
-          console.log(
+          console.error(
             "Fout bij het laden van tileset van layer met id:" +
               layer.layerId +
               " en url: " +

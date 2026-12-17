@@ -47,5 +47,5 @@ export * from "./lib/scale-denominator/ggc-scale-denominator.component";
 export * from "./lib/scale-line/ggc-scale-line.component";
 export * from "./lib/zoom-level/ggc-zoom-level.component";
 export * from "./lib/pipes/coordinate-format.pipe";
-export * from "./lib/service/select/ggc-layer.service";
+export * from "./lib/layer/service/ggc-layer.service";
 export * from "./lib/enum/format-type";

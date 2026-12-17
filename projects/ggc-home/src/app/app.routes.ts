@@ -66,12 +66,13 @@ import { AccessibilityStatementComponent } from "./accessibility-statement/acces
 import { CookieDeclarationComponent } from "./cookie-declaration/cookie-declaration.component";
 import { ExampleLayerStylesComponent } from "./examples/example-layer/example-layer-styles/example-layer-styles.component";
 import { ExampleLayerStylesVectorTileComponent } from "./examples/example-layer/example-layer-styles-vector-tile/example-layer-styles-vector-tile.component";
-import { ExampleCapabilitiesLayerOptionsComponent } from "./examples/example-map/example-capabilities-layer-options/example-capabilities-layer-options.component";
+import { ExampleCapabilitiesLayerOptionsComponent } from "./examples/example-layer/example-capabilities-layer-options/example-capabilities-layer-options.component";
 import { ExampleMapExtraOverzichtComponent } from "./examples/example-map/example-map-extra-overzicht/example-map-extra-overzicht.component";
 import { ExampleMapDriedExtraOverzichtComponent } from "./examples/example-map/example-map-dried-extra-overzicht/example-map-dried-extra-overzicht.component";
 import { ExampleLayerStylesCapabilitiesComponent } from "./examples/example-layer/example-layer-styles-capabilities/example-layer-styles-capabilities.component";
 import { ExampleLayerStylesCapabilitiesVectorTileComponent } from "./examples/example-layer/example-layer-styles-capabilities-vector-tile/example-layer-styles-capabilities-vector-tile.component";
 import { ExampleLayerGeojsonFeaturesComponent } from "./examples/example-layer/example-layer-geojson-features/example-layer-geojson-features.component";
+import { ExampleLayerCapabilitiesComponent } from "./examples/example-layer/example-layer-capabilities/example-layer-capabilities.component";
 // PLOP:IMPORTROUTE
 
 export const routes: Routes = [
@@ -478,6 +479,12 @@ export const routes: Routes = [
     title: "GeoJSON features | GGC-Home",
     component: ExampleLayerGeojsonFeaturesComponent,
     data: { label: "layer-geojson-features" }
+  },
+  {
+    path: "layer-capabilities",
+    title: "Kaartlagen uit capabilities | GGC-Home",
+    component: ExampleLayerCapabilitiesComponent,
+    data: { label: "layer-capabilities" }
   },
   // PLOP:ROUTE
   {

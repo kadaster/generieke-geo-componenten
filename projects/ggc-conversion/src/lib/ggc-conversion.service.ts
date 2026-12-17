@@ -67,11 +67,13 @@ export class GgcConversionService {
    * @returns De GeoJSON-stringrepresentatie van de features.
    */
   convertFeaturesToGeoJsonAsString(features: Feature<Geometry>[]): string {
-    const geoJson = new GeoJSON().writeFeaturesObject(features, {
-      dataProjection: "EPSG:28992",
-      featureProjection: "EPSG:28992"
-    });
-    const extendedGeojson: ExtendedGeoJson = geoJson;
+    const extendedGeojson: ExtendedGeoJson = new GeoJSON().writeFeaturesObject(
+      features,
+      {
+        dataProjection: "EPSG:28992",
+        featureProjection: "EPSG:28992"
+      }
+    );
     extendedGeojson.crs = {
       type: "name",
       properties: {
@@ -129,11 +131,6 @@ export class GgcConversionService {
     return serializer.serializeToString(xml);
   }
 
-  private async convertGmlToFeatures(file: File): Promise<Feature<Geometry>[]> {
-    const content = await file.text();
-    return this.convertGmlStringToFeatures(content);
-  }
-
   /**
    * Zet een GML-string om naar een array OpenLayers-features.
    * @param gmlString De GML-string die moet worden omgezet.
@@ -142,9 +139,7 @@ export class GgcConversionService {
   convertGmlStringToFeatures(gmlString: string): Feature<Geometry>[] {
     const xml = new DOMParser().parseFromString(gmlString, "application/xml");
     const gmlVersion = xml.lookupNamespaceURI("gml") || "";
-    console.log(xml);
     const content = this.fixNamespaces(xml);
-    console.log(content);
     const options = {
       srsName: "EPSG:28992",
       multiSurface: false
@@ -156,13 +151,6 @@ export class GgcConversionService {
     return format.readFeatures(content, { featureProjection: "EPSG:28992" });
   }
 
-  private async convertGeoJsonToFeatures(
-    file: File
-  ): Promise<Feature<Geometry>[]> {
-    const json = await file.text();
-    return this.convertGeoJsonStringToFeatures(json);
-  }
-
   /**
    * Zet een GeoJSON-string om naar een array OpenLayers-features.
    * @param geoJsonString De GeoJSON-string die moet worden omgezet.
@@ -172,6 +160,18 @@ export class GgcConversionService {
     return new GeoJSON().readFeatures(geoJsonString, {
       featureProjection: "EPSG:28992"
     });
+  }
+
+  private async convertGmlToFeatures(file: File): Promise<Feature<Geometry>[]> {
+    const content = await file.text();
+    return this.convertGmlStringToFeatures(content);
+  }
+
+  private async convertGeoJsonToFeatures(
+    file: File
+  ): Promise<Feature<Geometry>[]> {
+    const json = await file.text();
+    return this.convertGeoJsonStringToFeatures(json);
   }
 
   private async convertShapefileToFeatures(
@@ -201,7 +201,6 @@ export class GgcConversionService {
 
     // Can't use querySelectorAll / foreach since we're changing the DOM while traversing
     while (xml.querySelector(invalidTags)) {
-      console.log("invalid tags");
       const tag = xml.querySelector(invalidTags) as Element;
 
       // Remove incorrect namespace and add gml:, then create a new node with the correct namespace

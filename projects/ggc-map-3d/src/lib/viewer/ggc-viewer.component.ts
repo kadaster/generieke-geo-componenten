@@ -176,14 +176,9 @@ export class GgcViewerComponent implements OnInit, AfterViewInit, OnDestroy {
   private removeCameraChangedListener?: () => void;
   private removeCameraMoveEndListener?: () => void;
   private webglCanvas?: HTMLCanvasElement;
-  private readonly webglContextLostListener = (event: Event) => {
-    this.webglErrorEvent.emit(event);
-    event.preventDefault();
-  };
   private readonly previousCameraValues = new BehaviorSubject<CameraValues>(
     {} as CameraValues
   );
-
   /**
    * Geeft aan of de viewer volledig geïnitialiseerd is. Wordt gebruikt om
    * side effects die afhankelijk zijn van de viewer (webservices laden,
@@ -271,6 +266,66 @@ export class GgcViewerComponent implements OnInit, AfterViewInit, OnDestroy {
     this.viewer?.destroy?.();
   }
 
+  /**
+   * Bepaalt het type camera opties.
+   *
+   * @param cameraOptions {@link CameraOptions}
+   * @returns {@link CameraOptionsType}
+   */
+  public getOptionsType(cameraOptions: CameraOptions): CameraOptionsType {
+    let type = CameraOptionsType.None;
+    if (Object.hasOwn(cameraOptions, "geojson")) {
+      type = CameraOptionsType.LookAtObject;
+    } else if (Object.hasOwn(cameraOptions, "cameraPosition")) {
+      type = CameraOptionsType.CameraPosition;
+    } else if (Object.hasOwn(cameraOptions, "lookAtPosition")) {
+      type = CameraOptionsType.LookAtPosition;
+    }
+    return type;
+  }
+
+  /**
+   * Zet de focus op het viewer element.
+   */
+  getFocus() {
+    this.cesiumViewer().nativeElement.focus();
+  }
+
+  /**
+   * Keyboard handler voor camera interactie met arrow keys.
+   *
+   * @param event Keyboard event
+   */
+  onKeyDown(event: KeyboardEvent) {
+    const key = event.key;
+
+    if (!this.camera || !this.isArrowKey(key)) {
+      return;
+    }
+
+    event.preventDefault();
+
+    switch (key) {
+      case "ArrowUp":
+        this.camera.lookUp();
+        return;
+      case "ArrowRight":
+        this.camera.lookRight();
+        return;
+      case "ArrowDown":
+        this.camera.lookDown();
+        return;
+      case "ArrowLeft":
+        this.camera.lookLeft();
+        return;
+    }
+  }
+
+  private readonly webglContextLostListener = (event: Event) => {
+    this.webglErrorEvent.emit(event);
+    event.preventDefault();
+  };
+
   private setCameraLogger() {
     this.viewer.camera.percentageChanged = 0.1;
     this.removeCameraChangedListener =
@@ -340,7 +395,7 @@ export class GgcViewerComponent implements OnInit, AfterViewInit, OnDestroy {
       try {
         this.terrainProvider = await CesiumTerrainProvider.fromUrl(terrainUrl);
       } catch (error) {
-        console.log(
+        console.error(
           "Fout bij het laden van de TerrainProvider met terrainModelurl: " +
             terrainUrl +
             ". Error: " +
@@ -427,61 +482,6 @@ export class GgcViewerComponent implements OnInit, AfterViewInit, OnDestroy {
       case CameraOptionsType.None:
       default:
         break;
-    }
-  }
-
-  /**
-   * Bepaalt het type camera opties.
-   *
-   * @param cameraOptions {@link CameraOptions}
-   * @returns {@link CameraOptionsType}
-   */
-  public getOptionsType(cameraOptions: CameraOptions): CameraOptionsType {
-    let type = CameraOptionsType.None;
-    if (Object.hasOwn(cameraOptions, "geojson")) {
-      type = CameraOptionsType.LookAtObject;
-    } else if (Object.hasOwn(cameraOptions, "cameraPosition")) {
-      type = CameraOptionsType.CameraPosition;
-    } else if (Object.hasOwn(cameraOptions, "lookAtPosition")) {
-      type = CameraOptionsType.LookAtPosition;
-    }
-    return type;
-  }
-
-  /**
-   * Zet de focus op het viewer element.
-   */
-  getFocus() {
-    this.cesiumViewer().nativeElement.focus();
-  }
-
-  /**
-   * Keyboard handler voor camera interactie met arrow keys.
-   *
-   * @param event Keyboard event
-   */
-  onKeyDown(event: KeyboardEvent) {
-    const key = event.key;
-
-    if (!this.camera || !this.isArrowKey(key)) {
-      return;
-    }
-
-    event.preventDefault();
-
-    switch (key) {
-      case "ArrowUp":
-        this.camera.lookUp();
-        return;
-      case "ArrowRight":
-        this.camera.lookRight();
-        return;
-      case "ArrowDown":
-        this.camera.lookDown();
-        return;
-      case "ArrowLeft":
-        this.camera.lookLeft();
-        return;
     }
   }
 

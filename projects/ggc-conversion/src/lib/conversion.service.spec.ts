@@ -102,8 +102,6 @@ describe("ConversionService", () => {
       updated,
       "application/xml"
     );
-    console.log(updated);
-    console.log(updatedXML.querySelector("featureMember"));
     expect(updatedXML.querySelector("featureMember")?.nodeName).toEqual(
       "gml:featureMember"
     );
@@ -150,8 +148,7 @@ describe("ConversionService", () => {
     expect(file.name).toEqual("my-filename.geojson");
     const text = await file.text();
     const convertedFeature = JSON.parse(text);
-    const expectation = expectedFC;
-    expect(convertedFeature).toEqual(expectation);
+    expect(convertedFeature).toEqual(expectedFC);
   });
   it("should convert an array of features to a JSON file", async () => {
     const file = service.convertFeaturesToGeoJson(
@@ -161,8 +158,7 @@ describe("ConversionService", () => {
     expect(file.name).toEqual("my-filename.json");
     const text = await file.text();
     const convertedFeature = JSON.parse(text);
-    const expectation = expectedFC;
-    expect(convertedFeature).toEqual(expectation);
+    expect(convertedFeature).toEqual(expectedFC);
   });
   it("should convert an array of features to a GeoJSON file", async () => {
     const result = JSON.parse(

@@ -14,7 +14,6 @@ import { Tags } from "../../tags.enum";
 import { RouterLink } from "@angular/router";
 
 @Component({
-  selector: "ggc-home-example-dataset-tree-basic",
   imports: [
     GgcMapComponent,
     GgcDatasetTreeComponent,

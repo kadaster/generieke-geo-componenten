@@ -56,8 +56,7 @@ export class ExampleConversionComponent
     Array.from(files).forEach((file) => {
       (async () => {
         const features = await this.conversionService.convertToFeatures(file);
-        const event = this.mapService.addFeaturesToHighlightLayer(features);
-        console.log(event);
+        this.mapService.addFeaturesToHighlightLayer(features);
       })();
     });
   }

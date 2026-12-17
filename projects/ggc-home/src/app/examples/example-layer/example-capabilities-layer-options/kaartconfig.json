@@ -18,7 +18,7 @@
         "layerId": "bagAdressenWms",
         "layerName": "adressen",
         "visible": false,
-        "requestCapabilities": true,
+        "useCapabilities": true,
         "zIndex": 3
       }
     ]
@@ -32,7 +32,7 @@
         "layerName": "standaardvisualisatie",
         "maxResolution": 0.84,
         "visible": false,
-        "requestCapabilities": true,
+        "useCapabilities": true,
         "zIndex": 1
       }
     ]
@@ -46,7 +46,7 @@
         "style": "https://api.pdok.nl/kadaster/bag/ogc/v2/styles/bag_standaardvisualisatie__netherlandsrdnewquad?f=mapbox",
         "visible": false,
         "enableOverzoom": true,
-        "requestCapabilities": true,
+        "useCapabilities": true,
         "zIndex": 2
       }
     ]

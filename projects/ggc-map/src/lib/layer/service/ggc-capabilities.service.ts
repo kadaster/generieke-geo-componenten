@@ -114,7 +114,8 @@ export class GgcCapabilitiesService {
    * Haalt de capabilities op voor de url van de laag en mapt de `title`,
    * `minResolution`, `maxResolution` en `styles` van de bijbehorende
    * capabilities-laag op de layerOptions. Waarden die al in de layerOptions zijn
-   * ingesteld, worden niet overschreven.
+   * ingesteld, worden niet overschreven. Opgehaalde styles worden gefilterd op
+   * basis van includeStyles en excludeStyles.
    *
    * - WMS: de laag wordt gezocht op basis van `layerName`, of anders de eerste
    *   naam uit `layers`. De schaalgetallen (ScaleDenominators) uit de
@@ -160,7 +161,6 @@ export class GgcCapabilitiesService {
         if (!capabilitiesServiceLayer) {
           return layerOptions;
         }
-
         // If overzoom is enabled for vector tile layers, we do not set minResolution from capabilities, as it would prevent overzooming.
         const overZoomEnabled =
           (layerOptions as VectorTileLayerOptions).enableOverzoom ?? false;
@@ -184,7 +184,11 @@ export class GgcCapabilitiesService {
             toResolution(capabilitiesServiceLayer.maxResolution),
           styles:
             layerOptions.styles ??
-            this.toStyles(capabilitiesServiceLayer.styles, layerType)
+            this.toStyles(
+              capabilitiesServiceLayer.styles,
+              layerType,
+              layerOptions
+            )
         };
       })
     );
@@ -205,14 +209,33 @@ export class GgcCapabilitiesService {
         if (!serviceCapabilities) {
           return webService;
         }
-
-        webService.layers = serviceCapabilities.layers.map((layer) => ({
-          layerId: crypto.randomUUID(),
-          layerName: layer.name,
-          requestCapabilities: true,
-          visible: webService.visible ?? true,
-          zIndex: webService.zIndex
-        }));
+        const includeLayers =
+          "includeLayers" in webService ? webService.includeLayers : undefined;
+        const excludeLayers =
+          "excludeLayers" in webService ? webService.excludeLayers : undefined;
+        const includeLayerNames = includeLayers?.map((layerName) =>
+          layerName.toLowerCase()
+        );
+        const excludeLayerNames = excludeLayers?.map((layerName) =>
+          layerName.toLowerCase()
+        );
+        webService.layers = serviceCapabilities.layers
+          .filter((layer) => {
+            if (includeLayerNames?.length) {
+              return includeLayerNames.includes(layer.name.toLowerCase());
+            }
+            if (excludeLayerNames?.length) {
+              return !excludeLayerNames.includes(layer.name.toLowerCase());
+            }
+            return true;
+          })
+          .map((layer) => ({
+            layerId: crypto.randomUUID(),
+            layerName: layer.name,
+            useCapabilities: true,
+            visible: webService.visible ?? true,
+            zIndex: webService.zIndex
+          }));
         return webService;
       })
     );
@@ -230,7 +253,8 @@ export class GgcCapabilitiesService {
    */
   private toStyles(
     capabilitiesServiceLayerStyles: CapabilitiesServiceLayerStyle[],
-    layerType: Webservice2DType
+    layerType: Webservice2DType,
+    layerOptions: AbstractConfigurableLayerOptions
   ): Style[] | undefined {
     if (
       layerType !== Webservice2DType.WMS &&
@@ -242,9 +266,19 @@ export class GgcCapabilitiesService {
     if (capabilitiesServiceLayerStyles.length === 0) {
       return undefined;
     }
-    return capabilitiesServiceLayerStyles.map((capabilitiesServiceLayerStyle) =>
-      this.toStyle(capabilitiesServiceLayerStyle, layerType)
-    );
+    return capabilitiesServiceLayerStyles
+      .filter((style) => {
+        if (layerOptions.includeStyles?.length) {
+          return layerOptions.includeStyles.includes(style.name);
+        }
+        if (layerOptions.excludeStyles?.length) {
+          return !layerOptions.excludeStyles.includes(style.name);
+        }
+        return true;
+      })
+      .map((capabilitiesServiceLayerStyle) =>
+        this.toStyle(capabilitiesServiceLayerStyle, layerType)
+      );
   }
 
   private toStyle(

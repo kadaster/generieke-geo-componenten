@@ -25,15 +25,22 @@ interface WebserviceBase {
 
 /** @inline */
 type WithoutLayers = {
-  /** Verplicht `true` wanneer `layers` ontbreekt. */
-  requestCapabilities: true;
   layers?: undefined;
-};
+} & (
+  | {
+      /** Alleen lagen met deze `layerName`-waarden (hoofdletterongevoelig); een lege lijst beperkt niets. */
+      includeLayers?: string[];
+      excludeLayers?: never;
+    }
+  | {
+      includeLayers?: never;
+      /** Sluit lagen met deze `layerName`-waarden uit (hoofdletterongevoelig); een lege lijst beperkt niets. */
+      excludeLayers?: string[];
+    }
+);
 
 /** @inline */
 type WithLayers = {
-  requestCapabilities?: boolean;
-
   /** Kaartlagen die van de service opgehaald worden */
   layers: AbstractConfigurableLayerOptions[];
 };

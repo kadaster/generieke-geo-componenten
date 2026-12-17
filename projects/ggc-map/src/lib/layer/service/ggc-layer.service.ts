@@ -4,25 +4,25 @@ import {
   inject,
   Service
 } from "@angular/core";
-import { GgcGeojsonLayerComponent } from "../../layer/geojson-layer/ggc-geojson-layer.component";
-import { GeojsonLayerOptions } from "../../layer/model/geojson-layer.model";
-import { ImageLayerOptions } from "../../layer/model/image-layer.model";
-import { GgcImageLayerComponent } from "../../layer/image-layer/ggc-image-layer.component";
-import { VectorTileLayerOptions } from "../../layer/model/vector-tile-layer.model";
-import { GgcVectorTileLayerComponent } from "../../layer/vector-tile-layer/ggc-vector-tile-layer.component";
-import { WmsLayerOptions } from "../../layer/model/wms-layer.model";
-import { WmtsLayerOptions } from "../../layer/model/wmts-layer.model";
-import { GgcWmtsLayerComponent } from "../../layer/wmts-layer/ggc-wmts-layer.component";
-import { GgcWmsLayerComponent } from "../../layer/wms-layer/ggc-wms-layer.component";
+import { GgcGeojsonLayerComponent } from "../geojson-layer/ggc-geojson-layer.component";
+import { GeojsonLayerOptions } from "../model/geojson-layer.model";
+import { ImageLayerOptions } from "../model/image-layer.model";
+import { GgcImageLayerComponent } from "../image-layer/ggc-image-layer.component";
+import { VectorTileLayerOptions } from "../model/vector-tile-layer.model";
+import { GgcVectorTileLayerComponent } from "../vector-tile-layer/ggc-vector-tile-layer.component";
+import { WmsLayerOptions } from "../model/wms-layer.model";
+import { WmtsLayerOptions } from "../model/wmts-layer.model";
+import { GgcWmtsLayerComponent } from "../wmts-layer/ggc-wmts-layer.component";
+import { GgcWmsLayerComponent } from "../wms-layer/ggc-wms-layer.component";
 import {
   AbstractConfigurableLayerOptions,
   UrlParameter
-} from "../../layer/model/abstract-layer.model";
-import { GgcLayerBrtAchtergrondkaartComponent } from "../../layer/layer-brt-achtergrondkaart/ggc-layer-brt-achtergrondkaart.component";
-import { Webservice } from "../../layer/model/webservice.model";
+} from "../model/abstract-layer.model";
+import { GgcLayerBrtAchtergrondkaartComponent } from "../layer-brt-achtergrondkaart/ggc-layer-brt-achtergrondkaart.component";
+import { Webservice } from "../model/webservice.model";
 import BaseLayer from "ol/layer/Base";
 import Layer from "ol/layer/Layer";
-import { viewResolutionIsInLayerResolutionRange } from "../../layer/utils/viewResolutionIsInLayerResolutionRange";
+import { viewResolutionIsInLayerResolutionRange } from "../utils/viewResolutionIsInLayerResolutionRange";
 import { forkJoin, Observable, of, Subject } from "rxjs";
 import { catchError, map, take, tap } from "rxjs/operators";
 import {
@@ -36,12 +36,11 @@ import {
   Style,
   WebserviceInitialisedEvent
 } from "@kadaster/ggc-models";
-import { AbstractBaseLayer } from "../../layer/abstract-base-layer/abstract-base-layer.directive";
+import { AbstractBaseLayer } from "../abstract-base-layer/abstract-base-layer.directive";
 import { CoreMapService } from "../../map/service/core-map.service";
-import { GgcCapabilitiesService } from "../../layer/service/ggc-capabilities.service";
+import { GgcCapabilitiesService } from "./ggc-capabilities.service";
 import Feature from "ol/Feature";
 import VectorLayer from "ol/layer/Vector";
-
 /**
  * Centrale service voor het beheren van kaartlagen binnen GGC.
  *
@@ -197,7 +196,7 @@ export class GgcLayerService {
 
   /**
    * Voegt een laag toe aan de kaart op basis van het webservice‑type.
-   * Wanneer requestCapabilities true is, worden de layerOptions eerst aangevuld
+   * Wanneer useCapabilities true is, worden de layerOptions eerst aangevuld
    * vanuit de capabilities en wordt de laag pas daarna toegevoegd. De layerId
    * wordt dan direct teruggegeven en gegenereerd als deze ontbreekt.
    */
@@ -229,7 +228,7 @@ export class GgcLayerService {
       }
     }
 
-    if (layerOptions.requestCapabilities === true) {
+    if (layerOptions.useCapabilities === true) {
       layerOptions.layerId ??= crypto.randomUUID();
     }
     let layerId = layerOptions.layerId;
@@ -680,28 +679,36 @@ export class GgcLayerService {
    * Initialiseert lagen van één webservice en voegt deze toe aan de kaart
    */
   private loadWebservice(service: Webservice, mapIndex: string) {
-    if (service.requestCapabilities) {
+    if (!service.layers?.length) {
       this.initialiseService(service).subscribe((updatedService) => {
-        this.initialiseLayers(updatedService, mapIndex).subscribe(() => {
-          const event: WebserviceInitialisedEvent = {
-            mapIndex: mapIndex,
-            layerIds: (updatedService.layers ?? []).map(
-              (layer) => layer.layerId || ""
-            ),
-            serviceId: updatedService.serviceId
-          };
-          if (this.mapConfigurations.get(mapIndex)?.includes(service)) {
-            this.initialisedWebservices.get(mapIndex)?.push({
-              ...event,
-              layerIds: [...event.layerIds]
-            });
-          }
-          this.webserviceInitialisedSubject.next(event);
-        });
+        this.initialiseAndEmitWebservice(updatedService, service, mapIndex);
       });
     } else {
-      this.initialiseLayers(service, mapIndex).subscribe();
+      this.initialiseAndEmitWebservice(service, service, mapIndex);
     }
+  }
+
+  private initialiseAndEmitWebservice(
+    updatedService: Webservice,
+    configuredService: Webservice,
+    mapIndex: string
+  ): void {
+    this.initialiseLayers(updatedService, mapIndex).subscribe(() => {
+      const event: WebserviceInitialisedEvent = {
+        mapIndex: mapIndex,
+        layerIds: (updatedService.layers ?? []).map(
+          (layer) => layer.layerId || ""
+        ),
+        serviceId: updatedService.serviceId
+      };
+      if (this.mapConfigurations.get(mapIndex)?.includes(configuredService)) {
+        this.initialisedWebservices.get(mapIndex)?.push({
+          ...event,
+          layerIds: [...event.layerIds]
+        });
+      }
+      this.webserviceInitialisedSubject.next(event);
+    });
   }
 
   private initialiseLayers(service: Webservice, mapIndex: string) {
@@ -731,7 +738,7 @@ export class GgcLayerService {
   }
 
   /**
-   * Initialiseert een laag. Wanneer requestCapabilities true is, worden eerst de
+   * Initialiseert een laag. Wanneer useCapabilities true is, worden eerst de
    * layerOptions aangevuld vanuit de capabilities. De layerOptions worden in-place
    * bijgewerkt, zodat de kaartconfiguratie naar hetzelfde object blijft verwijzen.
    */
@@ -740,6 +747,16 @@ export class GgcLayerService {
     layerType: Webservice2DType,
     mapIndex: string = DEFAULT_MAPINDEX
   ) {
+    if (
+      !layerOptions.useCapabilities &&
+      (layerOptions.includeStyles || layerOptions.excludeStyles)
+    ) {
+      console.error(
+        `Warning: Layer ${layerOptions.layerId} has includeStyles or excludeStyles
+        set but useCapabilities is false or undefined. Styles will not be filtered.`
+      );
+      return of(layerOptions);
+    }
     return this.applyCapabilitiesOnLayerOptions(layerOptions, layerType).pipe(
       take(1),
       tap(() => {
@@ -767,15 +784,15 @@ export class GgcLayerService {
   }
 
   /**
-   * Vult de layerOptions aan vanuit de capabilities wanneer requestCapabilities true is
-   * en zet requestCapabilities daarna op false. Bij een fout wordt doorgegaan met de
+   * Vult de layerOptions aan vanuit de capabilities wanneer useCapabilities true is
+   * en zet useCapabilities daarna op false. Bij een fout wordt doorgegaan met de
    * ongewijzigde layerOptions, zodat een volgende load het opnieuw probeert.
    */
   private applyCapabilitiesOnLayerOptions(
     layerOptions: AbstractConfigurableLayerOptions,
     layerType: Webservice2DType
   ): Observable<AbstractConfigurableLayerOptions> {
-    if (layerOptions.requestCapabilities !== true) {
+    if (layerOptions.useCapabilities !== true) {
       return of(layerOptions);
     }
     return this.capabilitiesService
@@ -783,7 +800,7 @@ export class GgcLayerService {
       .pipe(
         map((capabilitiesLayerOptions) =>
           Object.assign(layerOptions, capabilitiesLayerOptions, {
-            requestCapabilities: false
+            useCapabilities: false
           })
         ),
         catchError(() => of(layerOptions))

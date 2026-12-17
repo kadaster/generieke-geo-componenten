@@ -1,0 +1,44 @@
+<ggc-home-example-format
+  [pathModule]="urlComponentModule"
+  [title]="componentInfo.title"
+  [urlTSDocs]="tsDocsUrl"
+>
+  @if (componentInfo.tags && componentInfo.tags?.length > 0) {
+    <div page-labels>
+      @for (tag of componentInfo.tags; track tag) {
+        <span class="badge rounded-pill tag-technical mx-1">{{
+          tag.toLocaleLowerCase()
+        }}</span>
+      }
+    </div>
+  }
+
+  <div page-introduction>
+    <p>{{ componentInfo.introduction }}</p>
+    <p>
+      Dit voorbeeld haalt automatisch de kaartlagen van de kadastrale kaart op
+      uit de capabilities van de WMS. Doordat de kaartconfiguratie geen
+      <code>layers</code> bevat bij deze service, worden alle beschikbare lagen
+      opgehaald. Met <code>includeLayers</code> of <code>excludeLayers</code>
+      kun je bepaalde lagen opnemen of juist uitsluiten. Gebruik hiervoor de
+      laagnamen zoals die in de capabilities staan.
+    </p>
+    <p>
+      Ook het schaalbereik van de kadastrale kaart komt uit de capabilities: de
+      schaalgetallen worden omgerekend naar een minimale en maximale resolutie.
+      Buiten dat bereik verdwijnt een kaartlaag automatisch.
+    </p>
+  </div>
+
+  <div page-functionality>
+    <!-- DOCS:START functionality -->
+    <div class="map-container">
+      <ggc-map
+        (events)="onMapEvent($event)"
+        [maxZoomlevel]="18"
+        [webServices]="mapConfig()"
+      ></ggc-map>
+    </div>
+    <!-- DOCS:END functionality -->
+  </div>
+</ggc-home-example-format>

@@ -29,7 +29,7 @@ import { CoreMapEventsService } from "./service/core-map-events.service";
 import { CoreMapService } from "./service/core-map.service";
 import { Webservice } from "../layer/model/webservice.model";
 import { CoreSelectionService } from "../service/select/core-selection.service";
-import { GgcLayerService } from "../service/select/ggc-layer.service";
+import { GgcLayerService } from "../layer/service/ggc-layer.service";
 import {
   DEFAULT_MAPINDEX,
   MapComponentEvent,
