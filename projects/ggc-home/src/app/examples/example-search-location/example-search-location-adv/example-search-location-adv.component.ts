@@ -28,7 +28,8 @@ import { take } from "rxjs/operators";
     ExampleFormatComponent,
     ReactiveFormsModule
   ],
-  templateUrl: "./example-search-location-adv.component.html"
+  templateUrl: "./example-search-location-adv.component.html",
+  styleUrl: "./example-search-location-adv.component.scss"
 })
 export class ExampleSearchLocationAdvComponent
   extends ExampleFormatComponent

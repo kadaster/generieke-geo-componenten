@@ -90,8 +90,8 @@ export class GgcMapComponent implements AfterViewInit, OnDestroy {
   /** ARIA role voor accessibility */
   ariaRole = input<string>("application");
 
-  /** ARIA label voor screenreaders (default: "viewer") */
-  ariaLabel = input<string>("viewer");
+  /** ARIA label voor screenreaders (default: "interactieve kaart van Nederland") */
+  ariaLabel = input<string>("interactieve kaart van Nederland");
 
   /**
    * Schakelt alle interacties (o.a. zoominteracties) van de kaart uit (default: false)

@@ -1,0 +1,15 @@
+.search-map-layout {
+  display: flex;
+  flex-direction: column;
+  height: var(--ggc-map-height);
+}
+
+.search-bar {
+  flex: 0 0 auto;
+}
+
+.search-map-layout .map-container {
+  flex: 1 1 0;
+  height: auto;
+  min-height: 0;
+}
