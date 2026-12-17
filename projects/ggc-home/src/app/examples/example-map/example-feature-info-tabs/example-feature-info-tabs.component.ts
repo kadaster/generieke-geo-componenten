@@ -23,6 +23,7 @@ import { FormsModule } from "@angular/forms";
     GgcFeatureInfoTabsComponent,
     FormsModule
   ],
+  styleUrl: "./example-feature-info-tabs.component.scss",
   templateUrl: "./example-feature-info-tabs.component.html"
 })
 export class ExampleFeatureInfoTabsComponent
@@ -49,6 +50,7 @@ export class ExampleFeatureInfoTabsComponent
   mapConfig: Webservice[];
   protected featureInfoDisplayType: FeatureInfoDisplayType =
     FeatureInfoDisplayType.LIST;
+  protected isAlternativeTabOrder = false;
   protected showEmptyMessage = true;
   protected hidePagerWithOneFeature = true;
   private readonly featureInfoConfigService = inject(
@@ -76,10 +78,10 @@ export class ExampleFeatureInfoTabsComponent
   }
 
   public toggleTabOrder(): void {
-    this.tabOrder =
-      this.tabOrder === this.defaultTabOrder
-        ? this.alternativeTabOrder
-        : this.defaultTabOrder;
+    this.isAlternativeTabOrder = !this.isAlternativeTabOrder;
+    this.tabOrder = this.isAlternativeTabOrder
+      ? this.alternativeTabOrder
+      : this.defaultTabOrder;
     this.featureInfoConfigService.setConfig(this.tabOrder);
   }
 }
