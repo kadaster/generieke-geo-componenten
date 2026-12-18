@@ -1,4 +1,5 @@
-import { CenterModify, CenterModifyOptions } from "./center-modify";
+import { CenterModify } from "./center-modify";
+import { CenterModifyOptions } from "../../model/center-modify-options";
 import { FeatureCoordinateResult } from "./center-base";
 import VectorSource from "ol/source/Vector";
 import OlMap from "ol/Map";
@@ -17,6 +18,7 @@ describe("CenterModify", () => {
   };
 
   let centerModifyOptions: CenterModifyOptions;
+  let targetSource: VectorSource;
   const center = [100, 100];
   const rdProjection = new Projection({
     code: "EPSG:28992",
@@ -26,7 +28,7 @@ describe("CenterModify", () => {
   let mockMap: OlMap;
 
   beforeEach(() => {
-    const targetSource = new VectorSource();
+    targetSource = new VectorSource();
     const feature = new Feature(
       new LineString([
         [0, 0],
@@ -36,9 +38,7 @@ describe("CenterModify", () => {
     );
     targetSource.addFeature(feature);
 
-    centerModifyOptions = {
-      targetSource: targetSource
-    };
+    centerModifyOptions = {};
 
     mockMap = new OlMap({
       view: new View({
@@ -50,12 +50,12 @@ describe("CenterModify", () => {
   });
 
   it("should be there", () => {
-    const centerModify = new CenterModify(centerModifyOptions);
+    const centerModify = new CenterModify(targetSource, centerModifyOptions);
     expect(centerModify).toBeDefined();
   });
 
   it("should not select a feature is it is to far", () => {
-    const centerModify = new CenterModify(centerModifyOptions);
+    const centerModify = new CenterModify(targetSource, centerModifyOptions);
     centerModify["calculatePixelDistanceOfCoordinates"] = featureFar;
     centerModify.setMap(mockMap);
     vi.spyOn(mockMap, "getPixelFromCoordinate").mockReturnValue([5, 8]);
@@ -68,7 +68,7 @@ describe("CenterModify", () => {
   });
 
   it("should select a feature and modify with moving center", () => {
-    const centerModify = new CenterModify(centerModifyOptions);
+    const centerModify = new CenterModify(targetSource, centerModifyOptions);
     centerModify["calculatePixelDistanceOfCoordinates"] = featureNear;
 
     centerModify.setMap(mockMap);
@@ -113,7 +113,7 @@ describe("CenterModify", () => {
   });
 
   it("moves feature from targetSource to modifyOverlay after startModifyCurrentPoint", () => {
-    const centerModify = new CenterModify(centerModifyOptions);
+    const centerModify = new CenterModify(targetSource, centerModifyOptions);
     centerModify["calculatePixelDistanceOfCoordinates"] = featureNear;
     centerModify.setMap(mockMap);
     vi.spyOn(mockMap, "getPixelFromCoordinate").mockReturnValue([5, 8]);
@@ -133,7 +133,7 @@ describe("CenterModify", () => {
   });
 
   it("use default keys next and prevPoint", () => {
-    const centerModify = new CenterModify(centerModifyOptions);
+    const centerModify = new CenterModify(targetSource, centerModifyOptions);
     centerModify["calculatePixelDistanceOfCoordinates"] = () => {
       return 5;
     };
@@ -145,7 +145,7 @@ describe("CenterModify", () => {
   it("set optional keys next and prevPoint", () => {
     centerModifyOptions.customKeyNextPoint = "->";
     centerModifyOptions.customKeyPrevPoint = "<-";
-    const centerModify = new CenterModify(centerModifyOptions);
+    const centerModify = new CenterModify(targetSource, centerModifyOptions);
     centerModify["calculatePixelDistanceOfCoordinates"] = () => {
       return 5;
     };
@@ -155,7 +155,7 @@ describe("CenterModify", () => {
   });
 
   it("cycles to the next and previous point of the selected feature", () => {
-    const centerModify = new CenterModify(centerModifyOptions);
+    const centerModify = new CenterModify(targetSource, centerModifyOptions);
     centerModify["calculatePixelDistanceOfCoordinates"] = (
       coordinate1,
       coordinate2
@@ -185,7 +185,7 @@ describe("CenterModify", () => {
   });
 
   it("jumps to the closest point before advancing when the center is not on a point", () => {
-    const centerModify = new CenterModify(centerModifyOptions);
+    const centerModify = new CenterModify(targetSource, centerModifyOptions);
     centerModify["calculatePixelDistanceOfCoordinates"] = (
       coordinate1,
       coordinate2
@@ -204,7 +204,7 @@ describe("CenterModify", () => {
   });
 
   it("jumps to the closest point before going back when the center is not on a point", () => {
-    const centerModify = new CenterModify(centerModifyOptions);
+    const centerModify = new CenterModify(targetSource, centerModifyOptions);
     centerModify["calculatePixelDistanceOfCoordinates"] = (
       coordinate1,
       coordinate2
@@ -226,7 +226,7 @@ describe("CenterModify", () => {
     let centerModify: CenterModify;
 
     beforeEach(() => {
-      centerModify = new CenterModify(centerModifyOptions);
+      centerModify = new CenterModify(targetSource, centerModifyOptions);
       vi.spyOn(mockMap, "getPixelFromCoordinate").mockImplementation(
         (coordinate) => coordinate
       );
@@ -269,8 +269,8 @@ describe("CenterModify", () => {
     ])(
       "should navigate near the closing polygon segment from $center with $key",
       ({ center, key, expected }) => {
-        centerModifyOptions.targetSource.clear();
-        centerModifyOptions.targetSource.addFeature(
+        targetSource.clear();
+        targetSource.addFeature(
           new Feature(
             new Polygon([
               [
@@ -296,8 +296,8 @@ describe("CenterModify", () => {
     it.each(["BracketRight", "BracketLeft"])(
       "should use the closest point to the center inside a highlighted polygon with %s",
       (key) => {
-        centerModifyOptions.targetSource.clear();
-        centerModifyOptions.targetSource.addFeature(
+        targetSource.clear();
+        targetSource.addFeature(
           new Feature(
             new Polygon([
               [
@@ -342,8 +342,7 @@ describe("CenterModify", () => {
     it("should do nothing if no feature is close enough to the center", () => {
       const targetSource = new VectorSource();
       targetSource.addFeature(new Feature(new Point([100, 100])));
-      const options: CenterModifyOptions = { targetSource };
-      const centerModify = new CenterModify(options);
+      const centerModify = new CenterModify(targetSource);
       centerModify["calculatePixelDistanceOfCoordinates"] = () => 20; // te ver
       const map = createMapWithCenter([100, 100]);
       centerModify.setMap(map);
@@ -358,9 +357,7 @@ describe("CenterModify", () => {
         const targetSource = new VectorSource();
         const pointFeature = new Feature(new Point([100, 100]));
         targetSource.addFeature(pointFeature);
-
-        const options: CenterModifyOptions = { targetSource };
-        const centerModify = new CenterModify(options);
+        const centerModify = new CenterModify(targetSource);
         centerModify["calculatePixelDistanceOfCoordinates"] = () => 5;
         const map = createMapWithCenter([100, 100]);
         centerModify.setMap(map);
@@ -373,9 +370,7 @@ describe("CenterModify", () => {
       it("should clear the modifyOverlay and reset highlightedFeature after removing a Point", () => {
         const targetSource = new VectorSource();
         targetSource.addFeature(new Feature(new Point([100, 100])));
-
-        const options: CenterModifyOptions = { targetSource };
-        const centerModify = new CenterModify(options);
+        const centerModify = new CenterModify(targetSource);
         centerModify["calculatePixelDistanceOfCoordinates"] = () => 5;
         const map = createMapWithCenter([100, 100]);
         centerModify.setMap(map);
@@ -400,9 +395,7 @@ describe("CenterModify", () => {
           ])
         );
         targetSource.addFeature(lineFeature);
-
-        const options: CenterModifyOptions = { targetSource };
-        const centerModify = new CenterModify(options);
+        const centerModify = new CenterModify(targetSource);
         centerModify["calculatePixelDistanceOfCoordinates"] = () => 5;
         const map = createMapWithCenter([100, 100]);
         centerModify.setMap(map);
@@ -427,9 +420,7 @@ describe("CenterModify", () => {
           ])
         );
         targetSource.addFeature(lineFeature);
-
-        const options: CenterModifyOptions = { targetSource };
-        const centerModify = new CenterModify(options);
+        const centerModify = new CenterModify(targetSource);
         centerModify["calculatePixelDistanceOfCoordinates"] = () => 5;
         const map = createMapWithCenter([100, 100]);
         centerModify.setMap(map);
@@ -450,9 +441,7 @@ describe("CenterModify", () => {
           ])
         );
         targetSource.addFeature(lineFeature);
-
-        const options: CenterModifyOptions = { targetSource };
-        const centerModify = new CenterModify(options);
+        const centerModify = new CenterModify(targetSource);
         // Place center far from the feature
         centerModify["calculatePixelDistanceOfCoordinates"] = () => 20;
         const map = createMapWithCenter([500, 500]);
@@ -482,9 +471,7 @@ describe("CenterModify", () => {
           ])
         );
         targetSource.addFeature(polygonFeature);
-
-        const options: CenterModifyOptions = { targetSource };
-        const centerModify = new CenterModify(options);
+        const centerModify = new CenterModify(targetSource);
         centerModify["calculatePixelDistanceOfCoordinates"] = () => 5;
         const map = createMapWithCenter([100, 100]);
         centerModify.setMap(map);
@@ -511,9 +498,7 @@ describe("CenterModify", () => {
           ])
         );
         targetSource.addFeature(polygonFeature);
-
-        const options: CenterModifyOptions = { targetSource };
-        const centerModify = new CenterModify(options);
+        const centerModify = new CenterModify(targetSource);
         centerModify["calculatePixelDistanceOfCoordinates"] = () => 5;
         const map = createMapWithCenter([100, 100]);
         centerModify.setMap(map);
@@ -538,9 +523,7 @@ describe("CenterModify", () => {
           ])
         );
         targetSource.addFeature(polygonFeature);
-
-        const options: CenterModifyOptions = { targetSource };
-        const centerModify = new CenterModify(options);
+        const centerModify = new CenterModify(targetSource);
         centerModify["calculatePixelDistanceOfCoordinates"] = () => 5;
         const map = createMapWithCenter([150, 200]);
         centerModify.setMap(map);
@@ -556,14 +539,20 @@ describe("CenterModify", () => {
 
     describe("getSketchCoordinates", () => {
       it("returns point coordinates when sketch geometry is Point", () => {
-        const centerModify = new CenterModify(centerModifyOptions);
+        const centerModify = new CenterModify(
+          targetSource,
+          centerModifyOptions
+        );
         centerModify["sketchFeature"] = new Feature(new Point([10, 20]));
 
         expect(centerModify.getSketchCoordinates()).toEqual([[10, 20]]);
       });
 
       it("returns line coordinates without the last coordinate for LineString sketches", () => {
-        const centerModify = new CenterModify(centerModifyOptions);
+        const centerModify = new CenterModify(
+          targetSource,
+          centerModifyOptions
+        );
         centerModify["sketchFeature"] = new Feature(
           new LineString([
             [0, 0],
@@ -579,7 +568,10 @@ describe("CenterModify", () => {
       });
 
       it("returns polygon coordinates without second-to-last coordinate for Polygon sketches", () => {
-        const centerModify = new CenterModify(centerModifyOptions);
+        const centerModify = new CenterModify(
+          targetSource,
+          centerModifyOptions
+        );
         centerModify["sketchFeature"] = new Feature(
           new Polygon([
             [
@@ -601,7 +593,10 @@ describe("CenterModify", () => {
       });
 
       it("returns highlighted feature coordinates when there is no sketch geometry", () => {
-        const centerModify = new CenterModify(centerModifyOptions);
+        const centerModify = new CenterModify(
+          targetSource,
+          centerModifyOptions
+        );
         const highlightedFeature = new Feature(
           new LineString([
             [5, 5],
@@ -623,7 +618,10 @@ describe("CenterModify", () => {
       });
 
       it("returns an empty array and warns for unknown sketch geometry types", () => {
-        const centerModify = new CenterModify(centerModifyOptions);
+        const centerModify = new CenterModify(
+          targetSource,
+          centerModifyOptions
+        );
         centerModify["sketchFeature"] = new Feature(new GeometryCollection([]));
         const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
 
@@ -632,7 +630,10 @@ describe("CenterModify", () => {
       });
 
       it("returns an empty array when there is no sketch and no highlighted feature", () => {
-        const centerModify = new CenterModify(centerModifyOptions);
+        const centerModify = new CenterModify(
+          targetSource,
+          centerModifyOptions
+        );
         centerModify["centerPoint"] = new Point([100, 100]);
         centerModify["sketchFeature"] = undefined;
         centerModify["getClosestFeatureCoordinate"] = () => undefined;

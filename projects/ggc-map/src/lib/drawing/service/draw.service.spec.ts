@@ -3,11 +3,14 @@ import { Feature } from "ol";
 import { Geometry } from "ol/geom";
 import VectorLayer from "ol/layer/Vector";
 import VectorSource from "ol/source/Vector";
+import OlMap from "ol/Map";
+import View from "ol/View";
 
 import { GgcDrawService } from "./ggc-draw.service";
 import { CoreDrawLayerService } from "./core-draw-layer.service";
 import { CoreDrawService } from "./core-draw.service";
 import { MapComponentDrawTypes } from "@kadaster/ggc-models";
+import { CoreMapService } from "../../map/service/core-map.service";
 
 describe("DrawService", () => {
   let service: GgcDrawService;
@@ -26,6 +29,26 @@ describe("DrawService", () => {
 
   it("should be created", () => {
     expect(service).toBeTruthy();
+  });
+
+  it("should forward a vector source and map index to the center modify interaction", () => {
+    vi.spyOn(TestBed.inject(CoreMapService), "getMap").mockReturnValue(
+      new OlMap({ view: new View({ center: [100, 100] }) })
+    );
+    const startCenterModifyInteractionSpy = vi.spyOn(
+      coreService,
+      "startCenterModifyInteraction"
+    );
+    const vectorSource = new VectorSource();
+
+    service.startCenterModifyInteraction(vectorSource, mapIndex);
+
+    expect(startCenterModifyInteractionSpy).toHaveBeenCalledWith(
+      vectorSource,
+      mapIndex,
+      undefined
+    );
+    coreService.removeActiveCenterInteraction(mapIndex);
   });
 
   it("should call coreDrawService.addFeatureToLayer", () => {

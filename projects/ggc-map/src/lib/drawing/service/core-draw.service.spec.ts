@@ -30,6 +30,7 @@ import {
 } from "@kadaster/ggc-models";
 import { CenterBase } from "../center-interaction/center-base";
 import BaseLayer from "ol/layer/Base";
+import { crossHairImageStyle } from "../measure-styles";
 
 describe("CoreDrawService", () => {
   const mapIndex = "TEST_MAP";
@@ -1060,6 +1061,25 @@ describe("CoreDrawService", () => {
   });
 
   describe("center modify", () => {
+    it("should use a supplied vector source without resolving a layer", () => {
+      const map = new OlMap({ view: new View({ center: [100, 100] }) });
+      const vectorSource = new VectorSource();
+      vi.spyOn(coreMapService, "getMap").mockReturnValue(map);
+      const getDrawLayerSpy = vi.spyOn(coreDrawLayerService, "getDrawLayer");
+
+      const centerModify = service.startCenterModifyInteraction(
+        vectorSource,
+        mapIndex
+      );
+
+      expect(getDrawLayerSpy).not.toHaveBeenCalled();
+      expect(centerModify["targetSource"]).toBe(vectorSource);
+      expect(centerModify["crossHairOverlay"].getStyle()).toBe(
+        crossHairImageStyle
+      );
+      service.removeActiveCenterInteraction(mapIndex);
+    });
+
     it("should remove active interaction and add CenterModify", () => {
       const mapIndex = "map-1";
       const layerName = "layer-1";

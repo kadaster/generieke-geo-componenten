@@ -67,7 +67,7 @@ export class ExampleDrawCenterEditBasicComponent
   }
 
   startCenterModify() {
-    this.drawService.startCenterModify(this.editLayer);
+    this.drawService.startCenterModifyInteraction(this.editLayer);
   }
 
   startCenterModifyCurrentPoint() {

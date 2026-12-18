@@ -44,10 +44,8 @@ import VectorLayer from "ol/layer/Vector";
 import VectorSource from "ol/source/Vector";
 import { DrawValidator } from "../draw-validator";
 import { CenterBase } from "../center-interaction/center-base";
-import {
-  CenterModify,
-  CenterModifyOptions
-} from "../center-interaction/center-modify";
+import { CenterModify } from "../center-interaction/center-modify";
+import { CenterModifyOptions } from "../../model/center-modify-options";
 import { StyleLike } from "ol/style/Style";
 
 @Service()
@@ -93,17 +91,22 @@ export class CoreDrawService {
     this.coreMapService.getMap(mapIndex).addInteraction(activeCenterBase);
   }
 
+  /**
+   * @deprecated
+   * @param layerName
+   * @param mapIndex
+   * @param options
+   */
   startCenterModify(
     layerName: string,
     mapIndex: string,
-    options?: CenterModifyOptions
+    options?: CenterModifyOptions & { targetSource: VectorSource }
   ): CenterModify {
     this.removeActiveCenterInteraction(mapIndex);
     const targetSource = this.coreDrawLayerService
       .getDrawLayer(layerName, mapIndex)
       .getSource()!;
-    options = {
-      targetSource: targetSource,
+    const centerModifyOptions: CenterModifyOptions = {
       crossHairStyle: this.decideAndGetStyles(
         layerName,
         mapIndex,
@@ -113,7 +116,54 @@ export class CoreDrawService {
       )?.crossHairStyle,
       ...options
     };
-    const centerModify = new CenterModify(options);
+    return this.addCenterModifyInteraction(
+      options?.targetSource ?? targetSource,
+      mapIndex,
+      centerModifyOptions
+    );
+  }
+
+  startCenterModifyInteraction(
+    source: string | VectorSource,
+    mapIndex: string,
+    centerModifyOptions: CenterModifyOptions = {}
+  ): CenterModify {
+    this.removeActiveCenterInteraction(mapIndex);
+    let targetSource: VectorSource;
+    if (typeof source === "string") {
+      const layerSource = this.coreDrawLayerService
+        .getDrawLayer(source, mapIndex)
+        .getSource();
+      if (!layerSource) {
+        throw new Error(`Tekenlaag "${source}" heeft geen vectorbron.`);
+      }
+      targetSource = layerSource;
+      centerModifyOptions = {
+        crossHairStyle: this.decideAndGetStyles(
+          source,
+          mapIndex,
+          "Polygon",
+          {},
+          true
+        )?.crossHairStyle,
+        ...centerModifyOptions
+      };
+    } else {
+      targetSource = source;
+    }
+    return this.addCenterModifyInteraction(
+      targetSource,
+      mapIndex,
+      centerModifyOptions
+    );
+  }
+
+  private addCenterModifyInteraction(
+    targetSource: VectorSource,
+    mapIndex: string,
+    centerModifyOptions: CenterModifyOptions
+  ): CenterModify {
+    const centerModify = new CenterModify(targetSource, centerModifyOptions);
     this.activeCenterInteraction = centerModify;
     const map = this.coreMapService.getMap(mapIndex);
     map.addInteraction(centerModify);

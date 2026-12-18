@@ -20,7 +20,7 @@ import {
   MapComponentDrawTypes
 } from "@kadaster/ggc-models";
 import { StyleLike } from "ol/style/Style";
-import { CenterModifyOptions } from "../center-interaction/center-modify";
+import { CenterModifyOptions } from "../../model/center-modify-options";
 
 /**
  * Service voor het beheren van teken- en bewerkingsinteracties op de kaart.
@@ -73,18 +73,34 @@ export class GgcDrawService {
    *
    * @param layerName - Naam van de laag met de te wijzigen objecten.
    * @param mapIndex - Index van de kaart. Default: `DEFAULT_MAPINDEX`.
-   * @param options - Optioneel: options voor:
-   *    - de laag,
-   *    - de stijl voor het highlighten van objecten,
-   *    - de stijl voor het highlighten van een te wijzigen punt van een object
-   *    - de toetsenbordknoppen voor het tabben door punten van een object
+   * @param options - Optionele instellingen met de te wijzigen vectorbron.
+   * @deprecated Gebruik {@link startCenterModifyInteraction} om de laag of vectorbron eenmaal op te geven.
    */
   startCenterModify(
     layerName: string,
     mapIndex = DEFAULT_MAPINDEX,
-    options?: CenterModifyOptions
+    options?: CenterModifyOptions & { targetSource: VectorSource }
   ) {
     this.coreDrawService.startCenterModify(layerName, mapIndex, options);
+  }
+
+  /**
+   * Start het wijzigen van objecten met behulp van het midden van de kaart.
+   *
+   * @param source - Naam van een tekenlaag of de direct de vector source waarop gewijzigd kan worden.
+   * @param mapIndex - Index van de kaart. Default: `DEFAULT_MAPINDEX`.
+   * @param centerModifyOptions - Optionele stijlen, afstand en toetsen.
+   */
+  startCenterModifyInteraction(
+    source: string | VectorSource,
+    mapIndex = DEFAULT_MAPINDEX,
+    centerModifyOptions?: CenterModifyOptions
+  ) {
+    this.coreDrawService.startCenterModifyInteraction(
+      source,
+      mapIndex,
+      centerModifyOptions
+    );
   }
 
   /**
