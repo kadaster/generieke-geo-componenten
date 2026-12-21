@@ -1,6 +1,10 @@
 {
   "name": "ggc-library",
   "version": "0.0.0",
+  "engines": {
+    "node": "^24",
+    "npm": "11.x"
+  },
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
