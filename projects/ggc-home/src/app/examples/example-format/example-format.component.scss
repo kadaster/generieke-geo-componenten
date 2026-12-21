@@ -198,7 +198,7 @@ input[type="text"] {
   width: 30px;
   height: 17px;
   cursor: pointer;
-  background-color: #ccc;
+  background-color: var(--ggc-color-cool-grey-500);
   -webkit-transition: 0.4s;
   transition: 0.4s;
 }
