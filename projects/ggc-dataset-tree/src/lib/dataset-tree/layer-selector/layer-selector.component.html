@@ -8,7 +8,9 @@
     ></ng-container>
   }
 } @else {
-  <table class="w-100 ggc-dt-dataset">
+  <table
+    role="presentation"
+    class="w-100 ggc-dt-dataset">
     <tbody>
       @for (dataset of datasets(); track dataset; let datasetIndex = $index) {
         <tr
