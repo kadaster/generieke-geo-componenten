@@ -72,6 +72,7 @@ import { ExampleMapDriedExtraOverzichtComponent } from "./examples/example-map/e
 import { ExampleLayerStylesCapabilitiesComponent } from "./examples/example-layer/example-layer-styles-capabilities/example-layer-styles-capabilities.component";
 import { ExampleLayerStylesCapabilitiesVectorTileComponent } from "./examples/example-layer/example-layer-styles-capabilities-vector-tile/example-layer-styles-capabilities-vector-tile.component";
 import { ExampleLayerGeojsonFeaturesComponent } from "./examples/example-layer/example-layer-geojson-features/example-layer-geojson-features.component";
+import { NotFoundComponent } from "./page-not-found/page-not-found.component";
 // PLOP:IMPORTROUTE
 
 export const routes: Routes = [
@@ -509,5 +510,10 @@ export const routes: Routes = [
     title: "Kaart met overzichtskaart 3D | GGC-Home",
     component: ExampleMapDriedExtraOverzichtComponent,
     data: { label: "map-dried-extra-overzicht" }
+  },
+  {
+    path: "**",
+    title: "Pagina niet gevonden | GGC Home",
+    component: NotFoundComponent
   }
 ];
