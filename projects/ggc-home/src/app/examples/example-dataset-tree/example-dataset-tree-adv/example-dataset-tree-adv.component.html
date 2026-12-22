@@ -21,6 +21,12 @@
     <p>
       {{ componentInfo.introduction }}
     </p>
+
+    <p>
+      Dit voorbeeld toont de uitgebreide instelmogelijkeden van de dataset-tree
+      en het automatisch ophalen van kaartlagen van een Webservice.
+    </p>
+
     <p>Instelmogelijkheden voor de dataset-tree boomstructuur:</p>
     <ul>
       <li>Aantal actieve lagen tonen met <code>showActiveCounters</code></li>
@@ -49,6 +55,18 @@
       <a [routerLink]="['/dataset-tree-label-template']"
         >Label bij kaartlaag keuze</a
       >.
+    </p>
+    <p>
+      In de kaartconfig.json kan een verzameling kaartlagen aan een webservice
+      worden gekoppeld met <code>"layers":[]</code>. Als
+      <code>"layers":[]</code> niet wordt toegevoegd aan de kaartconfig.json,
+      worden alle kaartlagen van die webservice automatisch opgehaald uit de
+      capabilities. In dit voorbeeld is dit toegepast voor de WMS van
+      bestuurlijke gebieden. Door het <code>serviceId</code> uit de
+      kaartconfig.json toe te voegen aan de treeconfig.json, worden alle
+      kaartlagen van die service automatisch toegevoegd aan de dataset-tree.
+      Hierdoor kunnen de kaartlagen van bestuurlijke gebieden aan/uit worden
+      gezet.
     </p>
   </div>
 

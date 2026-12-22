@@ -33,11 +33,7 @@
         "infoUrl": "https://www.nationaalgeoregister.nl/geonetwork/srv/dut/catalog.search#/metadata/208bc283-7c66-4ce7-8ad3-1cf3e8933fb5",
         "services": [
           {
-            "layers": [
-              { "layerId": "landsgrens" },
-              { "layerId": "provincies" },
-              { "layerId": "gemeenten" }
-            ]
+            "serviceId": "serviceBestuurlijkeGebieden"
           }
         ]
       }
