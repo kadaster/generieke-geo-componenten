@@ -74,7 +74,7 @@ export class GgcDrawService {
    * @param layerName - Naam van de laag met de te wijzigen objecten.
    * @param mapIndex - Index van de kaart. Default: `DEFAULT_MAPINDEX`.
    * @param options - Optionele instellingen met de te wijzigen vectorbron.
-   * @deprecated Gebruik {@link startCenterModifyInteraction} om de laag of vectorbron eenmaal op te geven.
+   * @deprecated Gebruik {@link startCenterModifyWithLayerName} of {@link startCenterModifyWithSource}.
    */
   startCenterModify(
     layerName: string,
@@ -85,18 +85,37 @@ export class GgcDrawService {
   }
 
   /**
-   * Start het wijzigen van objecten met behulp van het midden van de kaart.
+   * Start het wijzigen van objecten in een tekenlaag met behulp van het midden van de kaart.
    *
-   * @param source - Naam van een tekenlaag of de direct de vector source waarop gewijzigd kan worden.
+   * @param layerName - Naam van de tekenlaag waarom de modify moet werken.
    * @param mapIndex - Index van de kaart. Default: `DEFAULT_MAPINDEX`.
-   * @param centerModifyOptions - Optionele stijlen, afstand en toetsen.
+   * @param centerModifyOptions - Optionele instellingen met de te wijzigen laag.
    */
-  startCenterModifyInteraction(
-    source: string | VectorSource,
+  startCenterModifyWithLayerName(
+    layerName: string,
     mapIndex = DEFAULT_MAPINDEX,
     centerModifyOptions?: CenterModifyOptions
   ) {
-    this.coreDrawService.startCenterModifyInteraction(
+    this.coreDrawService.startCenterModifyWithLayerName(
+      layerName,
+      mapIndex,
+      centerModifyOptions
+    );
+  }
+
+  /**
+   * Start het wijzigen van objecten in een vectorbron met behulp van het midden van de kaart.
+   *
+   * @param source - Vectorbron waarop gewijzigd kan worden.
+   * @param mapIndex - Index van de kaart. Default: `DEFAULT_MAPINDEX`.
+   * @param centerModifyOptions - Optionele instellingen met de te wijzigen vectorbron.
+   */
+  startCenterModifyWithSource(
+    source: VectorSource,
+    mapIndex = DEFAULT_MAPINDEX,
+    centerModifyOptions?: CenterModifyOptions
+  ) {
+    this.coreDrawService.startCenterModifyWithSource(
       source,
       mapIndex,
       centerModifyOptions

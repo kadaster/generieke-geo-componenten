@@ -3,14 +3,11 @@ import { Feature } from "ol";
 import { Geometry } from "ol/geom";
 import VectorLayer from "ol/layer/Vector";
 import VectorSource from "ol/source/Vector";
-import OlMap from "ol/Map";
-import View from "ol/View";
 
 import { GgcDrawService } from "./ggc-draw.service";
 import { CoreDrawLayerService } from "./core-draw-layer.service";
 import { CoreDrawService } from "./core-draw.service";
 import { MapComponentDrawTypes } from "@kadaster/ggc-models";
-import { CoreMapService } from "../../map/service/core-map.service";
 
 describe("DrawService", () => {
   let service: GgcDrawService;
@@ -29,26 +26,6 @@ describe("DrawService", () => {
 
   it("should be created", () => {
     expect(service).toBeTruthy();
-  });
-
-  it("should forward a vector source and map index to the center modify interaction", () => {
-    vi.spyOn(TestBed.inject(CoreMapService), "getMap").mockReturnValue(
-      new OlMap({ view: new View({ center: [100, 100] }) })
-    );
-    const startCenterModifyInteractionSpy = vi.spyOn(
-      coreService,
-      "startCenterModifyInteraction"
-    );
-    const vectorSource = new VectorSource();
-
-    service.startCenterModifyInteraction(vectorSource, mapIndex);
-
-    expect(startCenterModifyInteractionSpy).toHaveBeenCalledWith(
-      vectorSource,
-      mapIndex,
-      undefined
-    );
-    coreService.removeActiveCenterInteraction(mapIndex);
   });
 
   it("should call coreDrawService.addFeatureToLayer", () => {
@@ -292,5 +269,64 @@ describe("DrawService", () => {
     service.stopMove(mapIndex);
 
     expect(coreService.stopMove).toHaveBeenCalledWith(mapIndex);
+  });
+});
+
+describe("GgcDrawService center modify delegation", () => {
+  const layerName = "testLayer";
+  const mapIndex = "testMap";
+  const centerModifyOptions = { pixelTolerance: 8 };
+  let service: GgcDrawService;
+  let coreDrawService: {
+    startCenterModifyWithLayerName: ReturnType<typeof vi.fn>;
+    startCenterModifyWithSource: ReturnType<typeof vi.fn>;
+  };
+
+  beforeEach(() => {
+    coreDrawService = {
+      startCenterModifyWithLayerName: vi
+        .fn()
+        .mockName("CoreDrawService.startCenterModifyWithLayerName"),
+      startCenterModifyWithSource: vi
+        .fn()
+        .mockName("CoreDrawService.startCenterModifyWithSource")
+    };
+    TestBed.configureTestingModule({
+      providers: [
+        { provide: CoreDrawService, useValue: coreDrawService },
+        { provide: CoreDrawLayerService, useValue: {} }
+      ]
+    });
+    service = TestBed.inject(GgcDrawService);
+  });
+
+  it("should call coreDrawService.startCenterModifyWithLayerName", () => {
+    service.startCenterModifyWithLayerName(
+      layerName,
+      mapIndex,
+      centerModifyOptions
+    );
+
+    expect(coreDrawService.startCenterModifyWithLayerName).toHaveBeenCalledWith(
+      layerName,
+      mapIndex,
+      centerModifyOptions
+    );
+  });
+
+  it("should call coreDrawService.startCenterModifyWithSource", () => {
+    const vectorSource = new VectorSource();
+
+    service.startCenterModifyWithSource(
+      vectorSource,
+      mapIndex,
+      centerModifyOptions
+    );
+
+    expect(coreDrawService.startCenterModifyWithSource).toHaveBeenCalledWith(
+      vectorSource,
+      mapIndex,
+      centerModifyOptions
+    );
   });
 });

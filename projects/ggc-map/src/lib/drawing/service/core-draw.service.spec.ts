@@ -30,7 +30,6 @@ import {
 } from "@kadaster/ggc-models";
 import { CenterBase } from "../center-interaction/center-base";
 import BaseLayer from "ol/layer/Base";
-import { crossHairImageStyle } from "../measure-styles";
 
 describe("CoreDrawService", () => {
   const mapIndex = "TEST_MAP";
@@ -1061,22 +1060,44 @@ describe("CoreDrawService", () => {
   });
 
   describe("center modify", () => {
-    it("should use a supplied vector source without resolving a layer", () => {
+    it("should use a supplied source and options without resolving a layer", () => {
       const map = new OlMap({ view: new View({ center: [100, 100] }) });
       const vectorSource = new VectorSource();
+      const crossHairStyle = new Style();
       vi.spyOn(coreMapService, "getMap").mockReturnValue(map);
       const getDrawLayerSpy = vi.spyOn(coreDrawLayerService, "getDrawLayer");
 
-      const centerModify = service.startCenterModifyInteraction(
+      const centerModify = service.startCenterModifyWithSource(
         vectorSource,
-        mapIndex
+        mapIndex,
+        { crossHairStyle }
       );
 
       expect(getDrawLayerSpy).not.toHaveBeenCalled();
       expect(centerModify["targetSource"]).toBe(vectorSource);
-      expect(centerModify["crossHairOverlay"].getStyle()).toBe(
-        crossHairImageStyle
+      expect(centerModify["crossHairOverlay"].getStyle()).toBe(crossHairStyle);
+      expect(map.getInteractions().getArray()).toContain(centerModify);
+      service.removeActiveCenterInteraction(mapIndex);
+    });
+
+    it("should resolve the layer source and its crosshair style", () => {
+      const map = new OlMap({ view: new View({ center: [100, 100] }) });
+      const vectorSource = new VectorSource();
+      const crossHairStyle = new Style();
+      vi.spyOn(coreMapService, "getMap").mockReturnValue(map);
+      const getDrawLayerSpy = vi
+        .spyOn(coreDrawLayerService, "getDrawLayer")
+        .mockReturnValue(new VectorLayer({ source: vectorSource }));
+      service.setDrawStyle(layerName, mapIndex, { crossHairStyle });
+
+      const centerModify = service.startCenterModifyWithLayerName(
+        layerName,
+        mapIndex
       );
+
+      expect(getDrawLayerSpy).toHaveBeenCalledWith(layerName, mapIndex);
+      expect(centerModify["targetSource"]).toBe(vectorSource);
+      expect(centerModify["crossHairOverlay"].getStyle()).toBe(crossHairStyle);
       service.removeActiveCenterInteraction(mapIndex);
     });
 

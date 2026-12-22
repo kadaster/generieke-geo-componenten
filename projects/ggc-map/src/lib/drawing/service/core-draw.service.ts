@@ -92,7 +92,7 @@ export class CoreDrawService {
   }
 
   /**
-   * @deprecated
+   * @deprecated Gebruik startCenterModifyWithLayerName of startCenterModifyWithSource
    * @param layerName
    * @param mapIndex
    * @param options
@@ -123,36 +123,38 @@ export class CoreDrawService {
     );
   }
 
-  startCenterModifyInteraction(
-    source: string | VectorSource,
+  startCenterModifyWithLayerName(
+    layerName: string,
     mapIndex: string,
     centerModifyOptions: CenterModifyOptions = {}
   ): CenterModify {
     this.removeActiveCenterInteraction(mapIndex);
-    let targetSource: VectorSource;
-    if (typeof source === "string") {
-      const layerSource = this.coreDrawLayerService
-        .getDrawLayer(source, mapIndex)
-        .getSource();
-      if (!layerSource) {
-        throw new Error(`Tekenlaag "${source}" heeft geen vectorbron.`);
-      }
-      targetSource = layerSource;
-      centerModifyOptions = {
-        crossHairStyle: this.decideAndGetStyles(
-          source,
-          mapIndex,
-          "Polygon",
-          {},
-          true
-        )?.crossHairStyle,
-        ...centerModifyOptions
-      };
-    } else {
-      targetSource = source;
+    const targetSource = this.coreDrawLayerService
+      .getDrawLayer(layerName, mapIndex)
+      .getSource();
+    if (!targetSource) {
+      throw new Error(`Tekenlaag "${layerName}" heeft geen vectorbron.`);
     }
+    return this.addCenterModifyInteraction(targetSource, mapIndex, {
+      crossHairStyle: this.decideAndGetStyles(
+        layerName,
+        mapIndex,
+        "Polygon",
+        {},
+        true
+      )?.crossHairStyle,
+      ...centerModifyOptions
+    });
+  }
+
+  startCenterModifyWithSource(
+    source: VectorSource,
+    mapIndex: string,
+    centerModifyOptions: CenterModifyOptions = {}
+  ): CenterModify {
+    this.removeActiveCenterInteraction(mapIndex);
     return this.addCenterModifyInteraction(
-      targetSource,
+      source,
       mapIndex,
       centerModifyOptions
     );
