@@ -25,6 +25,6 @@ export function createDecoder(
   function browserDecoder(data: Uint8Array): string {
     const decoder = new TextDecoder(encoding?.trim());
     const out = decoder.decode(data, { stream: true }) + decoder.decode();
-    return out.replaceAll(/\0/g, "").trim();
+    return out.replaceAll("\0", "").trim();
   }
 }

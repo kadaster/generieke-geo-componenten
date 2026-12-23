@@ -199,7 +199,7 @@ export class GgcVectorTileLayerComponent
     }
     const baseurl = this.options()!.url!.split("/tiles")[0];
     const styleUrl = baseurl + "/styles/" + styleName + "?f=style";
-    this.loadStyle(styleUrl);
+    void this.loadStyle(styleUrl);
   }
 
   protected handleSingleClick(event: MapBrowserEvent) {
@@ -416,7 +416,7 @@ export class GgcVectorTileLayerComponent
     try {
       const json = await this.getJsonFromUrl(url);
       Object.keys(json.sources).forEach((key) => {
-        applyStyle(this.olLayer, json, key);
+        void applyStyle(this.olLayer, json, key);
       });
     } catch (e) {
       console.error(`Failed to load style from ${url}`);
@@ -434,7 +434,7 @@ export class GgcVectorTileLayerComponent
     updateOverzoomSettings = true
   ): void {
     if (typeof this.options()?.styleLike === "string") {
-      this.loadStyle(this.options()?.styleLike as string);
+      void this.loadStyle(this.options()?.styleLike as string);
     } else {
       layer.setStyle(
         (this.options()?.styleLike as StyleLike) ||
@@ -443,7 +443,7 @@ export class GgcVectorTileLayerComponent
     }
 
     if (updateOverzoomSettings && this.options()?.enableOverzoom) {
-      this.updateOverzoomSettings(layer);
+      void this.updateOverzoomSettings(layer);
     }
   }
 }

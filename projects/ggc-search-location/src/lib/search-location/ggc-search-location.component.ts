@@ -278,7 +278,7 @@ export class GgcSearchLocationComponent implements OnChanges, OnInit {
         if (inputElement) {
           inputElement.value = "";
         }
-        this.clearSearchTerm();
+        void this.clearSearchTerm();
         break;
       }
       case "ArrowDown":
@@ -486,9 +486,9 @@ export class GgcSearchLocationComponent implements OnChanges, OnInit {
    * Verwerkt de selectie van een specifiek zoekresultaat.
    * @param feature Het geselecteerde PDOK-object.
    */
-  private async processPdokLocationApiSearchFeatureResult(
+  private processPdokLocationApiSearchFeatureResult(
     feature: PdokLocationApiSearchFeature
-  ): Promise<void> {
+  ): void {
     this.inputValue.set(feature.properties.display_name);
     this.inputCurrentLocation.set(false);
     this.result = { ...feature };
@@ -501,8 +501,8 @@ export class GgcSearchLocationComponent implements OnChanges, OnInit {
     );
     this.showSuggestions.set(false);
     this.showCurrentLocation.set(false);
-    this.processZoomToResult(feature);
-    this.processMarkResult(feature);
+    void this.processZoomToResult(feature);
+    void this.processMarkResult(feature);
   }
 
   /**
@@ -756,8 +756,8 @@ export class GgcSearchLocationComponent implements OnChanges, OnInit {
             event
           )
         );
-        this.processZoomToResult(event);
-        this.processMarkResult(event);
+        void this.processZoomToResult(event);
+        void this.processMarkResult(event);
       });
     this.searchLocationService
       .getGeolocationPositionErrorObservable()
@@ -773,7 +773,7 @@ export class GgcSearchLocationComponent implements OnChanges, OnInit {
       });
 
     this.loadCurrentLocation.set(true);
-    this.searchLocationService.getLocation(
+    void this.searchLocationService.getLocation(
       false,
       this.searchLocationOptions()?.mapIndex
     );

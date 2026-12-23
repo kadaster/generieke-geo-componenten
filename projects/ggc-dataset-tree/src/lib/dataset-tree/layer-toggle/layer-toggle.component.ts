@@ -161,7 +161,7 @@ export class LayerToggleComponent implements OnInit, OnDestroy {
   private async initialize() {
     await this.subscribeToZoomend();
     await this.subscribeToLayerChanged();
-    await this.subscribeToTrigger();
+    this.subscribeToTrigger();
     await this.updateTitleAndVisibility();
     await this.updateEnabled();
   }
@@ -252,7 +252,7 @@ export class LayerToggleComponent implements OnInit, OnDestroy {
     this.visible.set(newVisible);
   }
 
-  private async subscribeToTrigger() {
+  private subscribeToTrigger() {
     this.triggerSubscription = this.datasetTreeMapConnectService
       .getTriggerObservable(this.mapIndex())
       .subscribe(async (mapIndex) => {

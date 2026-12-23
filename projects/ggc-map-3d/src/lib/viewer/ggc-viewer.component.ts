@@ -214,7 +214,7 @@ export class GgcViewerComponent implements OnInit, AfterViewInit, OnDestroy {
     effect(() => {
       const cameraOptions = this.cameraOptions();
       if (this.isInitialized() && cameraOptions) {
-        this.flyTo(cameraOptions);
+        void this.flyTo(cameraOptions);
       }
     });
 
