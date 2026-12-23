@@ -474,7 +474,7 @@ export class GgcFeatureInfoComponent
 
   private subscribeToMapSelection(mapIndex: string, selectIndex?: string) {
     // Haal de meest recente selection op als deze bestaat
-    this.featureInfoMapConnectService
+    void this.featureInfoMapConnectService
       .getCurrentFeatureCollectionForMapSelection(
         this.viewerType(),
         mapIndex,
@@ -490,7 +490,7 @@ export class GgcFeatureInfoComponent
       });
     // Wanneer FeatureInfoTabs aanwezig is dan wordt de
     // featureInfoCollection gezet via de tabs (hasTabs = true
-    this.featureInfoMapConnectService
+    void this.featureInfoMapConnectService
       .getObservableForMapSelection(this.viewerType(), mapIndex, selectIndex)
       .then((mapSelectionEvent) => {
         if (this.destroyRef.destroyed || this.hasTabs) {
@@ -517,7 +517,7 @@ export class GgcFeatureInfoComponent
     const collections =
       featureCollectionForCoordinate?.featureCollectionForLayers;
     if (!collections || collections.length === 0) {
-      this.featureInfoMapConnectService.clearHighlightLayer(
+      void this.featureInfoMapConnectService.clearHighlightLayer(
         this.viewerType(),
         mapIndex
       );

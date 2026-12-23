@@ -214,7 +214,7 @@ export class GgcViewerComponent implements OnInit, AfterViewInit, OnDestroy {
     effect(() => {
       const cameraOptions = this.cameraOptions();
       if (this.isInitialized() && cameraOptions) {
-        this.flyTo(cameraOptions);
+        void this.flyTo(cameraOptions);
       }
     });
 
@@ -241,7 +241,7 @@ export class GgcViewerComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   ngAfterViewInit(): void {
-    this.initViewer().then(() => {
+    void this.initViewer().then(() => {
       this.init();
       this.setCameraLogger();
       // Triggert de webServices/cameraOptions effects met de huidige
