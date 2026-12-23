@@ -44,9 +44,15 @@
           <br />
           <div>
             <label class="switch">
-              <input (change)="toggleTabOrder()" checked type="checkbox" />
-              <span class="slider round"></span>
-              Wissel volgorde van tabs
+              <button
+                type="button"
+                class="switch-button"
+                (click)="toggleTabOrder()"
+                [attr.aria-pressed]="isAlternativeTabOrder"
+              >
+                <span class="slider round" [class.active]="isAlternativeTabOrder"></span>
+                Wissel volgorde van tabs
+              </button>
             </label>
           </div>
         </div>

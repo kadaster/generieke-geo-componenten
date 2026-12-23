@@ -198,7 +198,7 @@ input[type="text"] {
   width: 30px;
   height: 17px;
   cursor: pointer;
-  background-color: #ccc;
+  background-color: var(--ggc-color-cool-grey-500);
   -webkit-transition: 0.4s;
   transition: 0.4s;
 }
@@ -217,8 +217,8 @@ input:checked + .slider {
   background-color: #2196f3;
 }
 
-input:focus + .slider {
-  box-shadow: 0 0 1px #2196f3;
+input:focus-visible + .slider {
+  box-shadow: 0 0 8px #0f67eb;
 }
 
 input:checked + .slider:before {

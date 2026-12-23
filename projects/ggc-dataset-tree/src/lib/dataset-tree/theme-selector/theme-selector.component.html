@@ -10,6 +10,7 @@
     }
   } @else {
     <table
+      role="presentation"
       class="w-100"
       [ngClass]="{ 'ggc-dt-theme': !hideTree, 'ggc-dt-theme--flat': hideTree }"
     >
@@ -24,7 +25,10 @@
               }"
               (click)="theme.open = !theme.open"
               (keydown.enter)="theme.open = !theme.open"
+              (keydown.space)="$event.preventDefault(); theme.open = !theme.open"
               tabindex="0"
+              role="button"
+              [attr.aria-expanded]="theme.open"
             >
               @if (!iconAlignRight()) {
                 <td class="w-1">

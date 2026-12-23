@@ -1,0 +1,53 @@
+.switch-button {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.switch-button .slider {
+  position: relative;
+  flex: 0 0 30px;
+  width: 30px;
+  height: 17px;
+  background-color: #ccc;
+  transition: 0.4s;
+}
+
+.switch-button .slider::before {
+  position: absolute;
+  content: "";
+  height: 13px;
+  width: 13px;
+  left: 2px;
+  bottom: 2px;
+  background-color: #fff;
+  transition: 0.4s;
+}
+
+.switch-button .slider.active {
+  background-color: #2196f3;
+}
+
+.switch-button .slider.active::before {
+  transform: translateX(13px);
+}
+
+.switch-button .slider.round {
+  border-radius: 34px;
+}
+
+.switch-button .slider.round::before {
+  border-radius: 50%;
+}
+
+.switch-button:focus-visible {
+  outline: 2px solid #2196f3;
+  outline-offset: 2px;
+}
