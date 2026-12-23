@@ -1060,6 +1060,47 @@ describe("CoreDrawService", () => {
   });
 
   describe("center modify", () => {
+    it("should use a supplied source and options without resolving a layer", () => {
+      const map = new OlMap({ view: new View({ center: [100, 100] }) });
+      const vectorSource = new VectorSource();
+      const crossHairStyle = new Style();
+      vi.spyOn(coreMapService, "getMap").mockReturnValue(map);
+      const getDrawLayerSpy = vi.spyOn(coreDrawLayerService, "getDrawLayer");
+
+      const centerModify = service.startCenterModifyWithSource(
+        vectorSource,
+        mapIndex,
+        { crossHairStyle }
+      );
+
+      expect(getDrawLayerSpy).not.toHaveBeenCalled();
+      expect(centerModify["targetSource"]).toBe(vectorSource);
+      expect(centerModify["crossHairOverlay"].getStyle()).toBe(crossHairStyle);
+      expect(map.getInteractions().getArray()).toContain(centerModify);
+      service.removeActiveCenterInteraction(mapIndex);
+    });
+
+    it("should resolve the layer source and its crosshair style", () => {
+      const map = new OlMap({ view: new View({ center: [100, 100] }) });
+      const vectorSource = new VectorSource();
+      const crossHairStyle = new Style();
+      vi.spyOn(coreMapService, "getMap").mockReturnValue(map);
+      const getDrawLayerSpy = vi
+        .spyOn(coreDrawLayerService, "getDrawLayer")
+        .mockReturnValue(new VectorLayer({ source: vectorSource }));
+      service.setDrawStyle(layerName, mapIndex, { crossHairStyle });
+
+      const centerModify = service.startCenterModifyWithLayerName(
+        layerName,
+        mapIndex
+      );
+
+      expect(getDrawLayerSpy).toHaveBeenCalledWith(layerName, mapIndex);
+      expect(centerModify["targetSource"]).toBe(vectorSource);
+      expect(centerModify["crossHairOverlay"].getStyle()).toBe(crossHairStyle);
+      service.removeActiveCenterInteraction(mapIndex);
+    });
+
     it("should remove active interaction and add CenterModify", () => {
       const mapIndex = "map-1";
       const layerName = "layer-1";

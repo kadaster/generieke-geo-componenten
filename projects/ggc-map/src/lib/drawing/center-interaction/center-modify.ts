@@ -7,11 +7,8 @@ import OlMap from "ol/Map";
 import { EventsKey } from "ol/events";
 import { StyleLike } from "ol/style/Style";
 import { Coordinate } from "ol/coordinate";
-import {
-  CenterBase,
-  CenterBaseOptions,
-  FeatureCoordinateResult
-} from "./center-base";
+import { CenterBase, FeatureCoordinateResult } from "./center-base";
+import { CenterModifyOptions } from "../../model/center-modify-options";
 import {
   coordinateIsOnSegment,
   coordinatesAreEqual,
@@ -37,17 +34,6 @@ enum TabCoordinateDirection {
   Previous
 }
 
-export interface CenterModifyOptions extends CenterBaseOptions {
-  targetSource: VectorSource;
-  highlightStyle?: StyleLike;
-  modifyStyle?: StyleLike;
-  selectedPointStyle?: StyleLike;
-  modifyPointStyle?: StyleLike;
-  pixelTolerance?: number;
-  customKeyNextPoint?: string;
-  customKeyPrevPoint?: string;
-}
-
 export class CenterModify extends CenterBase {
   // type voor on overgenomen uit ol>interaction>Draw.d.ts
   on: DrawOnSignature<EventsKey>;
@@ -60,15 +46,15 @@ export class CenterModify extends CenterBase {
   private readonly pixelTolerance: number = 6;
   private highlightedFeature: Feature | undefined;
   private selectedFeatureCurrentCoordinateIndex: number | undefined;
-  private selectedPointStyle: StyleLike | undefined;
-  private modifyPointStyle: StyleLike | undefined;
-  private highlightStyle: StyleLike | undefined;
-  private modifyStyle: StyleLike | undefined;
+  private readonly selectedPointStyle: StyleLike | undefined;
+  private readonly modifyPointStyle: StyleLike | undefined;
+  private readonly highlightStyle: StyleLike | undefined;
+  private readonly modifyStyle: StyleLike | undefined;
 
   private keyNextPoint = "BracketRight"; // ]
   private keyPrevPoint = "BracketLeft"; // [
 
-  constructor(options: CenterModifyOptions) {
+  constructor(targetSource: VectorSource, options: CenterModifyOptions = {}) {
     super(options);
     this.modifyOverlay = this.createVectorLayerWithStyle(
       options.highlightStyle ?? defaultHighlightStyle,
@@ -82,7 +68,7 @@ export class CenterModify extends CenterBase {
     this.selectedPointStyle = options.selectedPointStyle;
     this.modifyPointStyle = options.modifyPointStyle;
     this.modifyStyle = options.modifyStyle;
-    this.targetSource = options.targetSource;
+    this.targetSource = targetSource;
     if (options.pixelTolerance) {
       this.pixelTolerance = options.pixelTolerance;
     }
