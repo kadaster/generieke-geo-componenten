@@ -507,10 +507,17 @@ export class CoreDrawService {
     this.moveInteractions.set(mapIndex, move);
     map.addInteraction(move);
     const eventsKeys: EventsKey[] = [];
+    const setViewportCursor = (cursor: string): void => {
+      const viewport = map.getViewport();
+      if (viewport) {
+        viewport.style.cursor = cursor;
+      }
+    };
+
     eventsKeys.push(
       move.on("translatestart", () => {
         isTranslating = true;
-        map.getViewport().style.cursor = "grabbing";
+        setViewportCursor("grabbing");
         if (drawOptions.validators) {
           const selectedStyle = this.decideAndGetStyles(
             layerName,
@@ -529,7 +536,7 @@ export class CoreDrawService {
       }),
       move.on("translateend", (event) => {
         isTranslating = false;
-        map.getViewport().style.cursor = "grab";
+        setViewportCursor("grab");
         modifyEventSubject.next(
           new ModifyInteractionEvent(
             ModifyInteractionEventTypes.MOVEEND,
@@ -553,7 +560,7 @@ export class CoreDrawService {
           (feat) => {
             onFeature = true;
             selected = feat as Feature<Geometry>;
-            map.getViewport().style.cursor = "grab";
+            setViewportCursor("grab");
             return true;
           },
           { layerFilter: (layer) => layer === drawLayer }
@@ -565,7 +572,7 @@ export class CoreDrawService {
           }
         } else {
           selected = undefined;
-          map.getViewport().style.cursor = "";
+          setViewportCursor("");
         }
       })
     );

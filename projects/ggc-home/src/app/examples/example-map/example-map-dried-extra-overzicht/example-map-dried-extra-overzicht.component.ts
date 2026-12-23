@@ -165,10 +165,11 @@ export class ExampleMapDriedExtraOverzichtComponent
     const mapTargetElement = this.mapService
       .getMap(this.mapIndexOverzichtkaart)
       .getTargetElement();
-
-    mapTargetElement.style.filter = greyedOut
-      ? "grayscale(1) brightness(0.75)"
-      : "none";
+    if (mapTargetElement) {
+      mapTargetElement.style.filter = greyedOut
+        ? "grayscale(1) brightness(0.75)"
+        : "none";
+    }
   }
 
   private toRdCorners(
