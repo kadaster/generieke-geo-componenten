@@ -100,7 +100,7 @@ export class GgcVectorTileLayerComponent
     // end that can be removed when deprecated style is removed in TMS-11524
 
     super.ngOnInit();
-    this.createVectorTileSource().then((source) => {
+    void this.createVectorTileSource().then((source) => {
       this.vectorTileSource = source;
       const vectorTileLayer = this.createVectorTileLayer();
       // Set style before adding layer preventing flickering

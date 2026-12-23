@@ -54,7 +54,7 @@ export class ExampleConversionComponent
     const files: FileList = ($event.target as HTMLInputElement)
       .files as FileList;
     Array.from(files).forEach((file) => {
-      (async () => {
+      void (async () => {
         const features = await this.conversionService.convertToFeatures(file);
         this.mapService.addFeaturesToHighlightLayer(features);
       })();

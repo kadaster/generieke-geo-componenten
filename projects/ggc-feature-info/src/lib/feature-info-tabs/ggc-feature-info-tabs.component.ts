@@ -230,7 +230,7 @@ export class GgcFeatureInfoTabsComponent
         "Het huidige weergegeven tabblad.",
         undefined
       );
-      this.featureInfoMapConnectService.clearHighlightLayer(
+      void this.featureInfoMapConnectService.clearHighlightLayer(
         this.viewerType(),
         this.mapIndex()
       );
@@ -281,7 +281,7 @@ export class GgcFeatureInfoTabsComponent
     const selectIndex = this.selectIndex();
 
     // Haal de meest recente selection op als deze bestaat
-    this.featureInfoMapConnectService
+    void this.featureInfoMapConnectService
       .getCurrentFeatureCollectionForMapSelection(
         viewerType,
         mapIndex,
@@ -294,7 +294,7 @@ export class GgcFeatureInfoTabsComponent
           currentFeatureCollectionForLayers?.featureCollectionForLayers
         );
       });
-    this.featureInfoMapConnectService
+    void this.featureInfoMapConnectService
       .getObservableForMapSelection(viewerType, mapIndex, selectIndex)
       .then((observable) => {
         this.subscriptionSelection = observable

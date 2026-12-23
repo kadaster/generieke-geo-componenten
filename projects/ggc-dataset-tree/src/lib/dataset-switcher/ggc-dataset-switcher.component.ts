@@ -109,13 +109,13 @@ export class GgcDatasetSwitcherComponent implements OnChanges {
       const becameAvailable = previous.length === 0 && current.length > 0;
       if (!becameAvailable) return;
 
-      this.setInitialActiveTheme();
+      void this.setInitialActiveTheme();
       return;
     }
 
     const initialActiveThemeChange = changes["initialActiveTheme"];
     if (initialActiveThemeChange) {
-      this.setInitialActiveTheme();
+      void this.setInitialActiveTheme();
     }
   }
 
