@@ -78,24 +78,24 @@ export class GeoJsonLayerService extends BaseLayerService {
       config?.resource ?? config?.features ?? url;
     void GeoJsonDataSource.load(data, {
       ...loadOptions
-    }).then((dataSource) => {
-      for (const entity of dataSource.entities.values) {
-        entity.name = layer.layerId;
-        if (config?.entitiesFunction !== undefined) {
-          config.entitiesFunction(entity);
+    })
+      .then((dataSource) => {
+        for (const entity of dataSource.entities.values) {
+          entity.name = layer.layerId;
+          if (config?.entitiesFunction !== undefined) {
+            config.entitiesFunction(entity);
+          }
         }
-      }
-      void (this.layers as DataSourceCollection)
-        .add(dataSource)
-        .then((item) => {
-          this.layerMap.set(layer.layerId, {
-            layer: item as GeoJsonDataSource,
-            showFromDataset: true
-          });
-          this.layerIdToCesiumLayer.set(layer.layerId, item);
-          super.addLayer(url, layer);
+        return (this.layers as DataSourceCollection).add(dataSource);
+      })
+      .then((item) => {
+        this.layerMap.set(layer.layerId, {
+          layer: item as GeoJsonDataSource,
+          showFromDataset: true
         });
-    });
+        this.layerIdToCesiumLayer.set(layer.layerId, item);
+        super.addLayer(url, layer);
+      });
   }
 
   getEnabled(layerId: string): boolean | undefined {
