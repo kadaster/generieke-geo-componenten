@@ -74,14 +74,15 @@ export class ExampleFeatureInfoTabsComponent
       .subscribe((data) => {
         this.mapConfig = data as Webservice[];
       });
-    this.featureInfoConfigService.setConfig(this.tabOrder);
+    this.featureInfoConfigService.setConfig(this.defaultTabOrder);
   }
 
   public toggleTabOrder(): void {
     this.isAlternativeTabOrder = !this.isAlternativeTabOrder;
-    this.tabOrder = this.isAlternativeTabOrder
-      ? this.alternativeTabOrder
-      : this.defaultTabOrder;
-    this.featureInfoConfigService.setConfig(this.tabOrder);
+    this.featureInfoConfigService.setConfig(
+      this.isAlternativeTabOrder
+        ? this.alternativeTabOrder
+        : this.defaultTabOrder
+    );
   }
 }

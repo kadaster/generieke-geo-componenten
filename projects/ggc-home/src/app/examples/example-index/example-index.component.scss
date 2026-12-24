@@ -14,7 +14,6 @@ a {
     overflow: hidden;
     padding: var(--ggc-card-padding-block-top) var(--ggc-card-padding-block-end)
       0 var(--ggc-card-padding-block-start);
-    padding-inline-end: 2rem;
 
     .card-title {
       font-weight: bold;
@@ -107,6 +106,14 @@ legend {
   .card > a,
   .card > a > .row{
     height: auto !important;
+  }
+
+  .card .card-body .card-title,
+  .card .card-body p.card-text {
+    display: block;
+    -webkit-line-clamp: unset;
+    -webkit-box-orient: unset;
+    overflow: visible;
   }
 
   .card > a > .row {

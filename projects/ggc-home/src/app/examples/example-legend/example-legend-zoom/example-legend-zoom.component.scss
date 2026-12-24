@@ -1,13 +1,11 @@
-.legend-example {
-  display: flex;
-  flex-wrap: wrap;
-}
-
 .legend-container {
   border: gray 1px solid;
   padding: 5px;
   text-align: left;
-  overflow: auto;
+}
+
+.legend-column {
+  min-width: min(335px, 100%);
 }
 
 .btn {
@@ -18,5 +16,4 @@
   text-align: left;
   justify-content: flex-start;
   width: 100%;
-  overflow-wrap: anywhere;
 }

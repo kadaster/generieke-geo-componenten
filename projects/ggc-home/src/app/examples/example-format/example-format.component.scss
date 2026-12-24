@@ -218,7 +218,8 @@ input:checked + .slider {
 }
 
 input:focus-visible + .slider {
-  box-shadow: 0 0 8px #0f67eb;
+  outline: 2px solid #2196f3;
+  outline-offset: 2px;
 }
 
 input:checked + .slider:before {
