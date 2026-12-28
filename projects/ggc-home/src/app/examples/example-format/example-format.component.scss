@@ -213,7 +213,7 @@ input[type="text"] {
   background-color: white;
 }
 
-input:checked + .slider {
+input:checked + .slider, input[type="button"] + .slider.checked {
   background-color: #2196f3;
 }
 
@@ -222,7 +222,7 @@ input:focus-visible + .slider {
   outline-offset: 2px;
 }
 
-input:checked + .slider:before {
+input:checked + .slider:before, input[type="button"] + .slider.checked:before {
   transform: translateX(13px);
 }
 
