@@ -23,7 +23,6 @@ import { FormsModule } from "@angular/forms";
     GgcFeatureInfoTabsComponent,
     FormsModule
   ],
-  styleUrl: "./example-feature-info-tabs.component.scss",
   templateUrl: "./example-feature-info-tabs.component.html"
 })
 export class ExampleFeatureInfoTabsComponent
