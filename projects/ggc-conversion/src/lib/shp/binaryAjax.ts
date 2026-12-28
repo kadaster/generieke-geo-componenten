@@ -21,7 +21,7 @@ const binaryAjax = async (
     const parsed = await resp.arrayBuffer();
     return Buffer.from(parsed);
   } catch (e) {
-    console.log("ERROR", e, type);
+    console.error("ERROR", e, type);
     if (isOptionalTxt || type === "dbf") {
       return false;
     }

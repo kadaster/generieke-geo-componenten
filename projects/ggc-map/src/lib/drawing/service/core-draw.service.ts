@@ -44,10 +44,8 @@ import VectorLayer from "ol/layer/Vector";
 import VectorSource from "ol/source/Vector";
 import { DrawValidator } from "../draw-validator";
 import { CenterBase } from "../center-interaction/center-base";
-import {
-  CenterModify,
-  CenterModifyOptions
-} from "../center-interaction/center-modify";
+import { CenterModify } from "../center-interaction/center-modify";
+import { CenterModifyOptions } from "../../model/center-modify-options";
 import { StyleLike } from "ol/style/Style";
 
 @Service()
@@ -93,17 +91,22 @@ export class CoreDrawService {
     this.coreMapService.getMap(mapIndex).addInteraction(activeCenterBase);
   }
 
+  /**
+   * @deprecated Gebruik startCenterModifyWithLayerName of startCenterModifyWithSource
+   * @param layerName
+   * @param mapIndex
+   * @param options
+   */
   startCenterModify(
     layerName: string,
     mapIndex: string,
-    options?: CenterModifyOptions
+    options?: CenterModifyOptions & { targetSource: VectorSource }
   ): CenterModify {
     this.removeActiveCenterInteraction(mapIndex);
     const targetSource = this.coreDrawLayerService
       .getDrawLayer(layerName, mapIndex)
       .getSource()!;
-    options = {
-      targetSource: targetSource,
+    const centerModifyOptions: CenterModifyOptions = {
       crossHairStyle: this.decideAndGetStyles(
         layerName,
         mapIndex,
@@ -113,7 +116,56 @@ export class CoreDrawService {
       )?.crossHairStyle,
       ...options
     };
-    const centerModify = new CenterModify(options);
+    return this.addCenterModifyInteraction(
+      options?.targetSource ?? targetSource,
+      mapIndex,
+      centerModifyOptions
+    );
+  }
+
+  startCenterModifyWithLayerName(
+    layerName: string,
+    mapIndex: string,
+    centerModifyOptions: CenterModifyOptions = {}
+  ): CenterModify {
+    this.removeActiveCenterInteraction(mapIndex);
+    const targetSource = this.coreDrawLayerService
+      .getDrawLayer(layerName, mapIndex)
+      .getSource();
+    if (!targetSource) {
+      throw new Error(`Tekenlaag "${layerName}" heeft geen vectorbron.`);
+    }
+    return this.addCenterModifyInteraction(targetSource, mapIndex, {
+      crossHairStyle: this.decideAndGetStyles(
+        layerName,
+        mapIndex,
+        "Polygon",
+        {},
+        true
+      )?.crossHairStyle,
+      ...centerModifyOptions
+    });
+  }
+
+  startCenterModifyWithSource(
+    source: VectorSource,
+    mapIndex: string,
+    centerModifyOptions: CenterModifyOptions = {}
+  ): CenterModify {
+    this.removeActiveCenterInteraction(mapIndex);
+    return this.addCenterModifyInteraction(
+      source,
+      mapIndex,
+      centerModifyOptions
+    );
+  }
+
+  private addCenterModifyInteraction(
+    targetSource: VectorSource,
+    mapIndex: string,
+    centerModifyOptions: CenterModifyOptions
+  ): CenterModify {
+    const centerModify = new CenterModify(targetSource, centerModifyOptions);
     this.activeCenterInteraction = centerModify;
     const map = this.coreMapService.getMap(mapIndex);
     map.addInteraction(centerModify);
@@ -507,10 +559,17 @@ export class CoreDrawService {
     this.moveInteractions.set(mapIndex, move);
     map.addInteraction(move);
     const eventsKeys: EventsKey[] = [];
+    const setViewportCursor = (cursor: string): void => {
+      const viewport = map.getViewport();
+      if (viewport) {
+        viewport.style.cursor = cursor;
+      }
+    };
+
     eventsKeys.push(
       move.on("translatestart", () => {
         isTranslating = true;
-        map.getViewport().style.cursor = "grabbing";
+        setViewportCursor("grabbing");
         if (drawOptions.validators) {
           const selectedStyle = this.decideAndGetStyles(
             layerName,
@@ -529,7 +588,7 @@ export class CoreDrawService {
       }),
       move.on("translateend", (event) => {
         isTranslating = false;
-        map.getViewport().style.cursor = "grab";
+        setViewportCursor("grab");
         modifyEventSubject.next(
           new ModifyInteractionEvent(
             ModifyInteractionEventTypes.MOVEEND,
@@ -553,7 +612,7 @@ export class CoreDrawService {
           (feat) => {
             onFeature = true;
             selected = feat as Feature<Geometry>;
-            map.getViewport().style.cursor = "grab";
+            setViewportCursor("grab");
             return true;
           },
           { layerFilter: (layer) => layer === drawLayer }
@@ -565,7 +624,7 @@ export class CoreDrawService {
           }
         } else {
           selected = undefined;
-          map.getViewport().style.cursor = "";
+          setViewportCursor("");
         }
       })
     );

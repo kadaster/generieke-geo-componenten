@@ -1,0 +1,19 @@
+[
+  {
+    "url": "https://service.pdok.nl/brt/achtergrondkaart/wmts/v2_0?",
+    "type": "wmts",
+    "layers": [
+      {
+        "layerId": "brtAchtergrondkaartStandaard",
+        "title": "BRT achtergrond kaart Standaard (WMTS)",
+        "layerName": "standaard",
+        "zIndex": -1
+      }
+    ]
+  },
+  {
+    "url": "https://service.pdok.nl/kadaster/brk-kadastrale-kaart/wms/v5_0",
+    "type": "wms",
+    "includeLayers": ["Perceel"]
+  }
+]

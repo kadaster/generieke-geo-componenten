@@ -62,10 +62,11 @@ import { ExampleConversionComponent } from "../example-conversion/example-conver
 import { ExampleDynamicLayerOgcBasicComponent } from "../example-layer/example-dynamic-layer-ogc-basic/example-dynamic-layer-ogc-basic.component";
 import { ExampleLayerStylesComponent } from "../example-layer/example-layer-styles/example-layer-styles.component";
 import { ExampleLayerStylesVectorTileComponent } from "../example-layer/example-layer-styles-vector-tile/example-layer-styles-vector-tile.component";
-import { ExampleCapabilitiesLayerOptionsComponent } from "../example-map/example-capabilities-layer-options/example-capabilities-layer-options.component";
+import { ExampleCapabilitiesLayerOptionsComponent } from "../example-layer/example-capabilities-layer-options/example-capabilities-layer-options.component";
 import { ExampleLayerStylesCapabilitiesComponent } from "../example-layer/example-layer-styles-capabilities/example-layer-styles-capabilities.component";
 import { ExampleLayerStylesCapabilitiesVectorTileComponent } from "../example-layer/example-layer-styles-capabilities-vector-tile/example-layer-styles-capabilities-vector-tile.component";
 import { ExampleLayerGeojsonFeaturesComponent } from "../example-layer/example-layer-geojson-features/example-layer-geojson-features.component";
+import { ExampleLayerCapabilitiesComponent } from "../example-layer/example-layer-capabilities/example-layer-capabilities.component";
 // PLOP:IMPORT
 
 interface GroupedCards {
@@ -148,12 +149,14 @@ export class ExampleIndexComponent {
     new ExampleConversionComponent().componentInfo,
     new ExampleDynamicLayerOgcBasicComponent().componentInfo,
     new ExampleCapabilitiesLayerOptionsComponent().componentInfo,
+    new ExampleLayerCapabilitiesComponent().componentInfo,
     // PLOP:CARD
     new Example3dLayerGeojsonComponent().componentInfo,
     new ExampleFeatureInfoTemplateComponent().componentInfo,
     new ExampleSearchLocationAlternativeSearchComponent().componentInfo,
     new ExampleLayerStylesComponent().componentInfo,
     new ExampleLayerStylesVectorTileComponent().componentInfo,
+    new Example3dLayerGeojsonComponent().componentInfo,
     new ExampleLayerStylesCapabilitiesComponent().componentInfo,
     new ExampleLayerStylesCapabilitiesVectorTileComponent().componentInfo,
     new ExampleMapExtraOverzichtComponent().componentInfo,

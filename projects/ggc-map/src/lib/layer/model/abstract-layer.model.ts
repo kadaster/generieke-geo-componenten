@@ -26,7 +26,7 @@ export interface AbstractBaseLayerOptions {
 
   /**
    * Optioneel: de weergavenaam van de kaartlaag.
-   * Kan worden opgehaald via de capabilities service, zie requestCapabilities.
+   * Kan worden opgehaald via de capabilities service, zie useCapabilities.
    */
   title?: string;
 
@@ -58,14 +58,14 @@ export interface AbstractConfigurableLayerOptions extends AbstractBaseLayerOptio
   /**
    * Optioneel: Instellen van de minimale resolutie waarbij de kaartlaag zichtbaar is
    * en er op de beschikbare featureInfo kan worden geklikt.
-   * Kan worden opgehaald via de capabilities service, zie requestCapabilities.
+   * Kan worden opgehaald via de capabilities service, zie useCapabilities.
    */
   minResolution?: number;
 
   /**
    * Optioneel: Instellen van de maximale resolutie waarbij de kaartlaag zichtbaar is
    * en er op de beschikbare featureInfo kan worden geklikt.
-   * Kan worden opgehaald via de capabilities service, zie requestCapabilities.
+   * Kan worden opgehaald via de capabilities service, zie useCapabilities.
    */
   maxResolution?: number;
 
@@ -130,13 +130,29 @@ export interface AbstractConfigurableLayerOptions extends AbstractBaseLayerOptio
 
   /**
    * Optioneel: De mogelijke styles van deze laag. Dit wordt momenteel alleen gesupport voor WMS, WMTS en vector tile layers.
-   * Kan worden opgehaald via de capabilities service, zie requestCapabilities.
+   * Kan worden opgehaald via de capabilities service, zie useCapabilities.
    */
   styles?: Style[];
 
   /**
+   * Optioneel: alleen styles met deze exacte, hoofdlettergevoelige namen uit de
+   * capabilities opnemen bij gebruik van useCapabilities. Een lege lijst beperkt
+   * niets. Heeft voorrang op excludeStyles wanneer beide lijsten niet leeg zijn.
+   * Werkt alleen wanneer styles niet expliciet is ingesteld.
+   */
+  includeStyles?: string[];
+
+  /**
+   * Optioneel: styles met deze exacte, hoofdlettergevoelige namen uit de
+   * capabilities uitsluiten bij gebruik van useCapabilities. Een lege lijst
+   * beperkt niets. Werkt alleen wanneer styles niet expliciet is ingesteld.
+   */
+  excludeStyles?: string[];
+
+  /**
    * Optioneel: De name van de actieve style van deze laag. In styles moet ook een style aanwezig zijn met deze name.
    * Als activeStyle niet is ingesteld, dan wordt de eerste style in styles gebruikt als actieve style.
+   * Een expliciet ingestelde activeStyle wordt niet aangepast door includeStyles of excludeStyles.
    * Dit wordt momenteel alleen gesupport voor WMS, WMTS en vector tile layers.
    */
   activeStyle?: string;
@@ -149,7 +165,7 @@ export interface AbstractConfigurableLayerOptions extends AbstractBaseLayerOptio
    * Na het succesvol ophalen van de capabilities wordt deze waarde op false gezet, zodat de
    * capabilities niet opnieuw worden opgehaald. Default false.
    */
-  requestCapabilities?: boolean;
+  useCapabilities?: boolean;
 }
 
 /**

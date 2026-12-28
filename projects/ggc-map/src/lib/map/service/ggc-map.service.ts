@@ -406,8 +406,13 @@ export class GgcMapService {
     formatType = FormatType.WKT
   ): Geometry {
     switch (formatType) {
-      case FormatType.GEOJSON:
-        return new GeoJSON().readGeometry(geometry);
+      case FormatType.GEOJSON: {
+        const geometryGeoJson = new GeoJSON().readGeometry(geometry);
+        if (geometryGeoJson === null) {
+          throw new Error("Could not read GeoJSON geometry.");
+        }
+        return geometryGeoJson;
+      }
       case FormatType.WKT:
       default:
         return new WKT().readGeometry(geometry);

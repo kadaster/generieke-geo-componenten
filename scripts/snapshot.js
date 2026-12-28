@@ -471,8 +471,7 @@ function cleanupOldTarballs(project) {
 function findGeneratedTarball(project) {
   const tarballs = fs
     .readdirSync(project.distDir)
-    .filter((entry) => entry.endsWith(".tgz"))
-    .sort();
+    .filter((entry) => entry.endsWith(".tgz"));
 
   if (tarballs.length !== 1) {
     throw new Error(

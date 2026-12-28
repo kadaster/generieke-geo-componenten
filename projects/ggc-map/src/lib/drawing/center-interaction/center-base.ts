@@ -10,10 +10,7 @@ import { Coordinate } from "ol/coordinate";
 import { calculateDistanceOfPixels } from "./center-coordinate-utils";
 import { unByKey } from "ol/Observable";
 import { crossHairImageStyle } from "../measure-styles";
-
-export interface CenterBaseOptions {
-  crossHairStyle?: StyleLike;
-}
+import { CenterBaseOptions } from "../../model/center-base-options";
 
 export interface FeatureCoordinateResult {
   feature: Feature;

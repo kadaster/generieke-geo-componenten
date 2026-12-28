@@ -32,7 +32,33 @@ export const defaultHighlightStyle: StyleLike = [
       if (geom instanceof LineString || geom instanceof Polygon) {
         return new MultiPoint(getCoordinatesOfGeometry(geom));
       }
+      return null as any;
+    }
+  })
+];
 
+export const defaultModifyStyle: StyleLike = [
+  // Dikke witte lijn
+  new Style({
+    stroke: new Stroke({ color: modifyWhite, width: 5 })
+  }),
+  // Dunne blauwe lijn
+  new Style({
+    stroke: new Stroke({ color: modifyBlue, width: 3 })
+  }),
+  // Bolletjes op elk punt van de lijn
+  new Style({
+    image: new CircleStyle({
+      radius: 5,
+      fill: new Fill({ color: modifyWhite }),
+      stroke: new Stroke({ color: modifyBlue, width: 2 })
+    }),
+    geometry: (feature: FeatureLike): Geometry => {
+      const geom = feature.getGeometry();
+
+      if (geom instanceof LineString || geom instanceof Polygon) {
+        return new MultiPoint(getCoordinatesOfGeometry(geom));
+      }
       return null as any;
     }
   })

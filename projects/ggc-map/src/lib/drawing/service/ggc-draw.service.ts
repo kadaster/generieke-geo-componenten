@@ -20,7 +20,7 @@ import {
   MapComponentDrawTypes
 } from "@kadaster/ggc-models";
 import { StyleLike } from "ol/style/Style";
-import { CenterModifyOptions } from "../center-interaction/center-modify";
+import { CenterModifyOptions } from "../../model/center-modify-options";
 
 /**
  * Service voor het beheren van teken- en bewerkingsinteracties op de kaart.
@@ -73,18 +73,53 @@ export class GgcDrawService {
    *
    * @param layerName - Naam van de laag met de te wijzigen objecten.
    * @param mapIndex - Index van de kaart. Default: `DEFAULT_MAPINDEX`.
-   * @param options - Optioneel: options voor:
-   *    - de laag,
-   *    - de stijl voor het highlighten van objecten,
-   *    - de stijl voor het highlighten van een te wijzigen punt van een object
-   *    - de toetsenbordknoppen voor het tabben door punten van een object
+   * @param options - Optionele instellingen met de te wijzigen vectorbron.
+   * @deprecated Gebruik {@link startCenterModifyWithLayerName} of {@link startCenterModifyWithSource}.
    */
   startCenterModify(
     layerName: string,
     mapIndex = DEFAULT_MAPINDEX,
-    options?: CenterModifyOptions
+    options?: CenterModifyOptions & { targetSource: VectorSource }
   ) {
     this.coreDrawService.startCenterModify(layerName, mapIndex, options);
+  }
+
+  /**
+   * Start het wijzigen van objecten in een tekenlaag met behulp van het midden van de kaart.
+   *
+   * @param layerName - Naam van de tekenlaag waarom de modify moet werken.
+   * @param mapIndex - Index van de kaart. Default: `DEFAULT_MAPINDEX`.
+   * @param centerModifyOptions - Optionele instellingen met de te wijzigen laag.
+   */
+  startCenterModifyWithLayerName(
+    layerName: string,
+    mapIndex = DEFAULT_MAPINDEX,
+    centerModifyOptions?: CenterModifyOptions
+  ) {
+    this.coreDrawService.startCenterModifyWithLayerName(
+      layerName,
+      mapIndex,
+      centerModifyOptions
+    );
+  }
+
+  /**
+   * Start het wijzigen van objecten in een vectorbron met behulp van het midden van de kaart.
+   *
+   * @param source - Vectorbron waarop gewijzigd kan worden.
+   * @param mapIndex - Index van de kaart. Default: `DEFAULT_MAPINDEX`.
+   * @param centerModifyOptions - Optionele instellingen met de te wijzigen vectorbron.
+   */
+  startCenterModifyWithSource(
+    source: VectorSource,
+    mapIndex = DEFAULT_MAPINDEX,
+    centerModifyOptions?: CenterModifyOptions
+  ) {
+    this.coreDrawService.startCenterModifyWithSource(
+      source,
+      mapIndex,
+      centerModifyOptions
+    );
   }
 
   /**

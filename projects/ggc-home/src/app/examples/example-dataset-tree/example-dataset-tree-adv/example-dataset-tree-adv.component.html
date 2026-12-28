@@ -1,11 +1,11 @@
 <ggc-home-example-format
-  [title]="componentInfo.title"
-  [pathModule]="urlComponentModule"
-  [urlTSDocs]="tsDocsUrl"
-  [pathCodeScss]="'example-dataset-tree/example-dataset-tree.component.scss'"
   [extraConfigLabel]="`DatasetTree Configuration (json)`"
-  pathKaartConfig="example-dataset-tree/kaartconfig.json"
-  pathExtraConfig="example-dataset-tree/treeconfig.json"
+  [pathCodeScss]="'example-dataset-tree/example-dataset-tree-adv/example-dataset-tree-adv.component.scss'"
+  [pathModule]="urlComponentModule"
+  [title]="componentInfo.title"
+  [urlTSDocs]="tsDocsUrl"
+  pathExtraConfig="example-dataset-tree/example-dataset-tree-adv/treeconfig.json"
+  pathKaartConfig="example-dataset-tree/example-dataset-tree-adv/kaartconfig.json"
 >
   @if (componentInfo.tags && componentInfo.tags?.length > 0) {
     <div page-labels>
@@ -21,6 +21,12 @@
     <p>
       {{ componentInfo.introduction }}
     </p>
+
+    <p>
+      Dit voorbeeld toont de uitgebreide instelmogelijkeden van de dataset-tree
+      en het automatisch ophalen van kaartlagen van een Webservice.
+    </p>
+
     <p>Instelmogelijkheden voor de dataset-tree boomstructuur:</p>
     <ul>
       <li>Aantal actieve lagen tonen met <code>showActiveCounters</code></li>
@@ -50,6 +56,18 @@
         >Label bij kaartlaag keuze</a
       >.
     </p>
+    <p>
+      In de kaartconfig.json kan een verzameling kaartlagen aan een webservice
+      worden gekoppeld met <code>"layers":[]</code>. Als
+      <code>"layers":[]</code> niet wordt toegevoegd aan de kaartconfig.json,
+      worden alle kaartlagen van die webservice automatisch opgehaald uit de
+      capabilities. In dit voorbeeld is dit toegepast voor de WMS van
+      bestuurlijke gebieden. Door het <code>serviceId</code> uit de
+      kaartconfig.json toe te voegen aan de treeconfig.json, worden alle
+      kaartlagen van die service automatisch toegevoegd aan de dataset-tree.
+      Hierdoor kunnen de kaartlagen van bestuurlijke gebieden aan/uit worden
+      gezet.
+    </p>
   </div>
 
   <div page-functionality>
@@ -58,23 +76,23 @@
       <div class="col-xl-3 col-md-3 col-sm-12">
         <div class="dataset-tree-container">
           <ggc-dataset-tree
-            [themes]="datasetTreeConfig"
-            [mapIndex]="mapIndex"
             [expandTreeOnInit]="expandTreeOnInit"
-            [showActiveCounters]="showActiveCounters"
             [iconAlignRight]="iconAlignRight"
-            [showOnlyDatasets]="showOnlyDatasets"
-            [iconExpanded]="iconExpanded"
-            [iconCollapsed]="iconCollapsed"
-            [iconUnchecked]="iconUnchecked"
             [iconChecked]="iconChecked"
+            [iconCollapsed]="iconCollapsed"
+            [iconExpanded]="iconExpanded"
             [iconInfoUrl]="iconInfoUrl"
+            [iconUnchecked]="iconUnchecked"
+            [mapIndex]="mapIndex"
+            [showActiveCounters]="showActiveCounters"
+            [showOnlyDatasets]="showOnlyDatasets"
+            [themes]="datasetTreeConfig"
           ></ggc-dataset-tree>
         </div>
       </div>
       <div class="col-xl-7 col-md-6 col-sm-12">
         <div class="map-container">
-          <ggc-map [webServices]="mapConfig" [mapIndex]="mapIndex"></ggc-map>
+          <ggc-map [mapIndex]="mapIndex" [webServices]="mapConfig"></ggc-map>
         </div>
       </div>
       <!-- DOCS:END functionality -->
@@ -88,19 +106,19 @@
         <br />
         <div>
           <label>
-            <input type="checkbox" [(ngModel)]="showActiveCounters" />
+            <input [(ngModel)]="showActiveCounters" type="checkbox" />
             Toon aantal actieve lagen
           </label>
         </div>
         <div>
           <label>
-            <input type="checkbox" [(ngModel)]="iconAlignRight" />
+            <input [(ngModel)]="iconAlignRight" type="checkbox" />
             Wijzig uitlijning van uit- inklap iconen (links/rechts)
           </label>
         </div>
         <div>
           <label>
-            <input type="checkbox" [(ngModel)]="showOnlyDatasets" />
+            <input [(ngModel)]="showOnlyDatasets" type="checkbox" />
             Verberg of toon hoogste niveau in de boom (theme)
           </label>
         </div>

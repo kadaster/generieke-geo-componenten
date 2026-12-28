@@ -7,11 +7,8 @@ import OlMap from "ol/Map";
 import { EventsKey } from "ol/events";
 import { StyleLike } from "ol/style/Style";
 import { Coordinate } from "ol/coordinate";
-import {
-  CenterBase,
-  CenterBaseOptions,
-  FeatureCoordinateResult
-} from "./center-base";
+import { CenterBase, FeatureCoordinateResult } from "./center-base";
+import { CenterModifyOptions } from "../../model/center-modify-options";
 import {
   coordinateIsOnSegment,
   coordinatesAreEqual,
@@ -27,6 +24,7 @@ import {
 } from "./center-coordinate-utils";
 import {
   defaultHighlightStyle,
+  defaultModifyStyle,
   defaultPointModifyStyle,
   defaultSelectedPointStyle
 } from "./default-modify-style";
@@ -34,15 +32,6 @@ import {
 enum TabCoordinateDirection {
   Next,
   Previous
-}
-
-export interface CenterModifyOptions extends CenterBaseOptions {
-  targetSource: VectorSource;
-  modifyStyle?: StyleLike;
-  selectedPointStyle?: StyleLike;
-  pixelTolerance?: number;
-  customKeyNextPoint?: string;
-  customKeyPrevPoint?: string;
 }
 
 export class CenterModify extends CenterBase {
@@ -57,22 +46,29 @@ export class CenterModify extends CenterBase {
   private readonly pixelTolerance: number = 6;
   private highlightedFeature: Feature | undefined;
   private selectedFeatureCurrentCoordinateIndex: number | undefined;
-  private selectedPointStyle: StyleLike | undefined;
+  private readonly selectedPointStyle: StyleLike | undefined;
+  private readonly modifyPointStyle: StyleLike | undefined;
+  private readonly highlightStyle: StyleLike | undefined;
+  private readonly modifyStyle: StyleLike | undefined;
+
   private keyNextPoint = "BracketRight"; // ]
   private keyPrevPoint = "BracketLeft"; // [
 
-  constructor(options: CenterModifyOptions) {
+  constructor(targetSource: VectorSource, options: CenterModifyOptions = {}) {
     super(options);
     this.modifyOverlay = this.createVectorLayerWithStyle(
-      options.modifyStyle ?? defaultHighlightStyle,
+      options.highlightStyle ?? defaultHighlightStyle,
       Infinity
     );
     this.selectedPointOverlay = this.createVectorLayerWithStyle(
       options.selectedPointStyle ?? defaultSelectedPointStyle,
       Infinity
     );
+    this.highlightStyle = options.highlightStyle;
     this.selectedPointStyle = options.selectedPointStyle;
-    this.targetSource = options.targetSource;
+    this.modifyPointStyle = options.modifyPointStyle;
+    this.modifyStyle = options.modifyStyle;
+    this.targetSource = targetSource;
     if (options.pixelTolerance) {
       this.pixelTolerance = options.pixelTolerance;
     }
@@ -109,11 +105,10 @@ export class CenterModify extends CenterBase {
     if (coordinate) {
       this.modifiedIndex = this.coordinateOfFeatureToIndex(feature, coordinate);
     }
-
-    if (!this.selectedPointStyle) {
-      this.selectedPointOverlay?.setStyle(defaultPointModifyStyle);
-    }
-
+    this.modifyOverlay.setStyle(this.modifyStyle ?? defaultModifyStyle);
+    this.selectedPointOverlay?.setStyle(
+      this.modifyPointStyle ?? defaultPointModifyStyle
+    );
     this.updateCenterPoint();
   }
 
@@ -124,10 +119,10 @@ export class CenterModify extends CenterBase {
     }
     this.dispatchEvent(new DrawEvent("modifyend", sketchFeature));
     this.targetSource?.addFeature(sketchFeature);
-
-    if (!this.selectedPointStyle) {
-      this.selectedPointOverlay?.setStyle(defaultSelectedPointStyle);
-    }
+    this.modifyOverlay.setStyle(this.highlightStyle ?? defaultHighlightStyle);
+    this.selectedPointOverlay?.setStyle(
+      this.selectedPointStyle ?? defaultSelectedPointStyle
+    );
 
     this.updateCenterPoint();
   }

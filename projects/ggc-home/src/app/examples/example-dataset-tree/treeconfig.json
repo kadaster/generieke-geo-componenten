@@ -30,7 +30,11 @@
         "datasetName": "Bestuurlijke gebieden (wms)",
         "services": [
           {
-            "serviceId": "serviceBestuurlijkeGebieden"
+            "layers": [
+              { "layerId": "landsgrens" },
+              { "layerId": "provincies" },
+              { "layerId": "gemeenten" }
+            ]
           }
         ]
       }

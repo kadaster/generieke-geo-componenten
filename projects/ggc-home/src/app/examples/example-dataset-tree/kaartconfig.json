@@ -28,15 +28,32 @@
         "title": "Luchtfoto Actueel Ortho 8cm RGB (WMS)",
         "visible": false,
         "layerName": "Actueel_orthoHR",
-        "zIndex": -20,
-        "persistent": true
+        "zIndex": -20
       }
     ]
   },
   {
     "url": "https://service.pdok.nl/kadaster/bestuurlijkegebieden/wms/v1_0",
     "type": "wms",
-    "serviceId": "serviceBestuurlijkeGebieden",
-    "requestCapabilities": true
+    "layers": [
+      {
+        "layerId": "landsgrens",
+        "title": "Landsgrens",
+        "layerName": "landgebied",
+        "visible": false
+      },
+      {
+        "layerId": "provincies",
+        "title": "Provincies",
+        "layerName": "provinciegebied",
+        "visible": false
+      },
+      {
+        "layerId": "gemeenten",
+        "title": "Gemeenten",
+        "layerName": "gemeentegebied",
+        "visible": true
+      }
+    ]
   }
 ]

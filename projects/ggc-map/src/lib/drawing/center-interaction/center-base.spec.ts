@@ -1,7 +1,8 @@
 import OlMap from "ol/Map";
 import View from "ol/View";
 import VectorSource from "ol/source/Vector";
-import { CenterBase, CenterBaseOptions } from "./center-base";
+import { CenterBase } from "./center-base";
+import { CenterBaseOptions } from "../../model/center-base-options";
 import VectorLayer from "ol/layer/Vector";
 import { Point } from "ol/geom";
 

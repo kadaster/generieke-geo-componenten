@@ -271,3 +271,62 @@ describe("DrawService", () => {
     expect(coreService.stopMove).toHaveBeenCalledWith(mapIndex);
   });
 });
+
+describe("GgcDrawService center modify delegation", () => {
+  const layerName = "testLayer";
+  const mapIndex = "testMap";
+  const centerModifyOptions = { pixelTolerance: 8 };
+  let service: GgcDrawService;
+  let coreDrawService: {
+    startCenterModifyWithLayerName: ReturnType<typeof vi.fn>;
+    startCenterModifyWithSource: ReturnType<typeof vi.fn>;
+  };
+
+  beforeEach(() => {
+    coreDrawService = {
+      startCenterModifyWithLayerName: vi
+        .fn()
+        .mockName("CoreDrawService.startCenterModifyWithLayerName"),
+      startCenterModifyWithSource: vi
+        .fn()
+        .mockName("CoreDrawService.startCenterModifyWithSource")
+    };
+    TestBed.configureTestingModule({
+      providers: [
+        { provide: CoreDrawService, useValue: coreDrawService },
+        { provide: CoreDrawLayerService, useValue: {} }
+      ]
+    });
+    service = TestBed.inject(GgcDrawService);
+  });
+
+  it("should call coreDrawService.startCenterModifyWithLayerName", () => {
+    service.startCenterModifyWithLayerName(
+      layerName,
+      mapIndex,
+      centerModifyOptions
+    );
+
+    expect(coreDrawService.startCenterModifyWithLayerName).toHaveBeenCalledWith(
+      layerName,
+      mapIndex,
+      centerModifyOptions
+    );
+  });
+
+  it("should call coreDrawService.startCenterModifyWithSource", () => {
+    const vectorSource = new VectorSource();
+
+    service.startCenterModifyWithSource(
+      vectorSource,
+      mapIndex,
+      centerModifyOptions
+    );
+
+    expect(coreDrawService.startCenterModifyWithSource).toHaveBeenCalledWith(
+      vectorSource,
+      mapIndex,
+      centerModifyOptions
+    );
+  });
+});
