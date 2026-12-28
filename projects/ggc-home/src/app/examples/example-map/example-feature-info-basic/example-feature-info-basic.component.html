@@ -46,11 +46,10 @@
       <!-- DOCS:END functionality -->
       <div class="col-xl-2 col-md-2 col-sm-2">
         <div class="row options-toggle">
-          <label class="switch">
-            <input (change)="goToPage('/feature-info-adv')" type="checkbox" />
-            <span class="slider round"></span>
-            Extra opties
-          </label>
+          <ggc-home-example-basic-adv-switch
+            route="/feature-info-adv"
+            [advanced]="false"
+          />
         </div>
       </div>
     </div>

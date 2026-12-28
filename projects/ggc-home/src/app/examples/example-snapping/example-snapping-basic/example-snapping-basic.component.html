@@ -39,11 +39,10 @@
       </div>
       <div class="col-md-2 col-sm-1">
         <div class="row options-toggle">
-          <label class="switch">
-            <input type="checkbox" (change)="goToPage('/snapping-advanced')" />
-            <span class="slider round"></span>
-            Extra opties
-          </label>
+          <ggc-home-example-basic-adv-switch
+            route="/snapping-advanced"
+            [advanced]="false"
+          />
         </div>
       </div>
     </div>

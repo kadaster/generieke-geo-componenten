@@ -1,4 +1,4 @@
-<div class="utrecht-document">
+<div class="utrecht-document app-layout">
   <div class="ggc-nav-bar__container">
     <div class="skiplink">
       <a (click)="$event.preventDefault(); focusContent()" href=""
@@ -16,8 +16,9 @@
       <ggc-home-menu-bar></ggc-home-menu-bar>
     </nav>
   </div>
-
-  <router-outlet></router-outlet>
+  <div class="app-content">
+    <router-outlet></router-outlet>
+  </div>
 
   <footer class="utrecht-page-footer ggc-page-footer ggc-page-footer--primary">
     <div class="ggc-page-footer__content ggc-page-footer__wrapper">

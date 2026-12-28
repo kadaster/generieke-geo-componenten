@@ -10,6 +10,7 @@ import {
   SearchLocationOptions
 } from "@kadaster/ggc-search-location";
 import { ExampleFormatComponent } from "../../example-format/example-format.component";
+import { ExampleBasicAdvSwitchComponent } from "../../example-basic-adv-switch/example-basic-adv-switch.component";
 import { ComponentInfo } from "../../component-info.model";
 import { Components } from "../../components.enum";
 import { Themes } from "../../themes.enum";
@@ -21,7 +22,8 @@ import { Tags } from "../../tags.enum";
     GgcLayerBrtAchtergrondkaartComponent,
     GgcMapComponent,
     GgcSearchLocationComponent,
-    ExampleFormatComponent
+    ExampleFormatComponent,
+    ExampleBasicAdvSwitchComponent
   ],
   templateUrl: "./example-search-location.component.html",
   styleUrl: "./example-search-location.component.scss"

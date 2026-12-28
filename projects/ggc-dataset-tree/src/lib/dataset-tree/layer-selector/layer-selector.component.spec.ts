@@ -94,4 +94,25 @@ describe("LayerSelectorComponent", () => {
       expect(element).toBeDefined();
     });
   });
+
+  describe("aria-expanded", () => {
+    it("should reflect dataset open state on collapse row", () => {
+      const dataset = new Dataset("myDataset", [service], "", false);
+      fixture.componentRef.setInput("datasets", [dataset]);
+      fixture.detectChanges();
+
+      let collapseRow = fixture.debugElement.query(
+        By.css(".ggc-dt-btn-ls-collapse")
+      );
+      expect(collapseRow.attributes["aria-expanded"]).toBe("false");
+
+      collapseRow.nativeElement.click();
+      fixture.detectChanges();
+
+      collapseRow = fixture.debugElement.query(
+        By.css(".ggc-dt-btn-ls-collapse")
+      );
+      expect(collapseRow.attributes["aria-expanded"]).toBe("true");
+    });
+  });
 });

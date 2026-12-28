@@ -1,5 +1,6 @@
 import { Component, inject, OnInit, signal } from "@angular/core";
 import { ExampleFormatComponent } from "../../example-format/example-format.component";
+import { ExampleBasicAdvSwitchComponent } from "../../example-basic-adv-switch/example-basic-adv-switch.component";
 import { GgcMapComponent, Webservice } from "@kadaster/ggc-map";
 import { GgcLegendComponent, GgcLegendService } from "@kadaster/ggc-legend";
 import { ComponentInfo } from "../../component-info.model";
@@ -11,6 +12,7 @@ import { Tags } from "../../tags.enum";
   selector: "ggc-home-example-legend-adv",
   imports: [
     ExampleFormatComponent,
+    ExampleBasicAdvSwitchComponent,
     GgcMapComponent,
     GgcLegendComponent,
     FormsModule

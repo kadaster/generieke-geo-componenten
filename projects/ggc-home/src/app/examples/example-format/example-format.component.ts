@@ -8,7 +8,6 @@ import {
   ViewEncapsulation
 } from "@angular/core";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
-import { Router } from "@angular/router";
 import { CodeFromUrlPipe } from "ngx-highlightjs/plus";
 import { Highlight } from "ngx-highlightjs";
 import { AsyncPipe } from "@angular/common";
@@ -58,7 +57,6 @@ export class ExampleFormatComponent {
     "https://github.com/kadaster/generieke-geo-componenten/blob/main/projects/ggc-home/src/app/examples/";
 
   protected readonly httpClient = inject(HttpClient);
-  private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
 
   constructor() {
@@ -92,10 +90,6 @@ export class ExampleFormatComponent {
         this.updateUrls(pathModule);
       }
     });
-  }
-
-  goToPage(routerLink: string) {
-    this.router.navigate([routerLink]);
   }
 
   private updateUrls(pathModule: string) {

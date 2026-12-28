@@ -1,5 +1,6 @@
 import { Component, inject, OnInit } from "@angular/core";
 import { ExampleFormatComponent } from "../../example-format/example-format.component";
+import { ExampleBasicAdvSwitchComponent } from "../../example-basic-adv-switch/example-basic-adv-switch.component";
 import { ComponentInfo } from "../../component-info.model";
 import {
   GgcMapComponent,
@@ -19,7 +20,8 @@ import { Tags } from "../../tags.enum";
     GgcMapComponent,
     GgcDatasetTreeComponent,
     FormsModule,
-    ExampleFormatComponent
+    ExampleFormatComponent,
+    ExampleBasicAdvSwitchComponent
   ],
   templateUrl: "./example-dataset-tree-basic.component.html",
   styleUrl: "./example-dataset-tree-basic.component.scss"

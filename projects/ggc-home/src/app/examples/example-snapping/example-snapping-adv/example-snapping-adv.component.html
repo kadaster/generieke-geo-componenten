@@ -51,15 +51,10 @@
       </div>
       <div class="col-md-2 col-sm-2">
         <div class="row options-toggle">
-          <label class="switch">
-            <input
-              type="checkbox"
-              checked
-              (change)="goToPage('/snapping-basic')"
-            />
-            <span class="slider round"></span>
-            Extra opties
-          </label>
+          <ggc-home-example-basic-adv-switch
+            route="/snapping-basic"
+            [advanced]="true"
+          />
         </div>
         <fieldset class="ggc-fieldset">
           <p>

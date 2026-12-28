@@ -49,14 +49,10 @@
       <!-- DOCS:END functionality -->
       <div class="col-xl-2 col-md-2 col-sm-12">
         <div class="row options-toggle">
-          <label class="switch">
-            <input
-              type="checkbox"
-              (change)="goToPage('/search-location-adv')"
-            />
-            <span class="slider round"></span>
-            Extra opties
-          </label>
+          <ggc-home-example-basic-adv-switch
+            route="/search-location-adv"
+            [advanced]="false"
+          />
         </div>
       </div>
     </div>

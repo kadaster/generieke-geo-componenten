@@ -1,5 +1,6 @@
 import { Component, inject, OnInit, OnDestroy } from "@angular/core";
 import { ExampleFormatComponent } from "../../example-format/example-format.component";
+import { ExampleBasicAdvSwitchComponent } from "../../example-basic-adv-switch/example-basic-adv-switch.component";
 import {
   GeojsonLayerOptions,
   GgcDrawService,
@@ -23,6 +24,7 @@ import { MapComponentDrawTypes } from "@kadaster/ggc-models";
   selector: "ggc-home-example-snapping-adv",
   imports: [
     ExampleFormatComponent,
+    ExampleBasicAdvSwitchComponent,
     GgcGeojsonLayerComponent,
     GgcLayerBrtAchtergrondkaartComponent,
     GgcMapComponent,

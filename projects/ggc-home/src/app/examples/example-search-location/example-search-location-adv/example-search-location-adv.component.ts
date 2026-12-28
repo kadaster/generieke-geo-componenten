@@ -12,6 +12,7 @@ import {
   SearchLocationOptions
 } from "@kadaster/ggc-search-location";
 import { ExampleFormatComponent } from "../../example-format/example-format.component";
+import { ExampleBasicAdvSwitchComponent } from "../../example-basic-adv-switch/example-basic-adv-switch.component";
 import { ComponentInfo } from "../../component-info.model";
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { Components } from "../../components.enum";
@@ -26,6 +27,7 @@ import { take } from "rxjs/operators";
     GgcMapComponent,
     GgcSearchLocationComponent,
     ExampleFormatComponent,
+    ExampleBasicAdvSwitchComponent,
     ReactiveFormsModule
   ],
   templateUrl: "./example-search-location-adv.component.html",

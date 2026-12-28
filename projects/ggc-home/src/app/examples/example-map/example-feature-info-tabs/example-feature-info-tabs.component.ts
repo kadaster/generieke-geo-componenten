@@ -49,6 +49,7 @@ export class ExampleFeatureInfoTabsComponent
   mapConfig: Webservice[];
   protected featureInfoDisplayType: FeatureInfoDisplayType =
     FeatureInfoDisplayType.LIST;
+  protected isAlternativeTabOrder = false;
   protected showEmptyMessage = true;
   protected hidePagerWithOneFeature = true;
   private readonly featureInfoConfigService = inject(
@@ -72,14 +73,15 @@ export class ExampleFeatureInfoTabsComponent
       .subscribe((data) => {
         this.mapConfig = data as Webservice[];
       });
-    this.featureInfoConfigService.setConfig(this.tabOrder);
+    this.featureInfoConfigService.setConfig(this.defaultTabOrder);
   }
 
   public toggleTabOrder(): void {
-    this.tabOrder =
-      this.tabOrder === this.defaultTabOrder
+    this.isAlternativeTabOrder = !this.isAlternativeTabOrder;
+    this.featureInfoConfigService.setConfig(
+      this.isAlternativeTabOrder
         ? this.alternativeTabOrder
-        : this.defaultTabOrder;
-    this.featureInfoConfigService.setConfig(this.tabOrder);
+        : this.defaultTabOrder
+    );
   }
 }

@@ -3,6 +3,11 @@
   padding: 5px;
   text-align: left;
 }
+
+.legend-column {
+  min-width: min(335px, 100%);
+}
+
 .btn {
   margin: 3px;
 }

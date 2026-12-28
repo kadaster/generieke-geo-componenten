@@ -42,13 +42,15 @@
             </ggc-feature-info
           ></ggc-feature-info-tabs>
           <br />
-          <div>
-            <label class="switch">
-              <input (change)="toggleTabOrder()" checked type="checkbox" />
-              <span class="slider round"></span>
-              Wissel volgorde van tabs
-            </label>
-          </div>
+          <label class="switch">
+            <input
+              type="checkbox"
+              [checked]="isAlternativeTabOrder"
+              (change)="toggleTabOrder()"
+            />
+            <span class="slider round"></span>
+            Wissel volgorde van tabs
+          </label>
         </div>
       </div>
       <div class="col-xl-9 col-md-7 col-sm7">

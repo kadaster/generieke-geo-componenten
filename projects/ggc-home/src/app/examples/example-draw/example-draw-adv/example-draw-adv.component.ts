@@ -1,5 +1,6 @@
 import { Component, inject, OnInit, signal } from "@angular/core";
 import { ExampleFormatComponent } from "../../example-format/example-format.component";
+import { ExampleBasicAdvSwitchComponent } from "../../example-basic-adv-switch/example-basic-adv-switch.component";
 import { ComponentInfo } from "../../component-info.model";
 import { Components } from "../../components.enum";
 import {
@@ -17,7 +18,11 @@ import { MapComponentDrawTypes } from "@kadaster/ggc-models";
 
 @Component({
   selector: "ggc-home-example-draw-adv",
-  imports: [ExampleFormatComponent, GgcMapComponent],
+  imports: [
+    ExampleFormatComponent,
+    ExampleBasicAdvSwitchComponent,
+    GgcMapComponent
+  ],
   templateUrl: "./example-draw-adv.component.html"
 })
 export class ExampleDrawAdvComponent

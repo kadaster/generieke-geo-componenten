@@ -1,5 +1,6 @@
 import { Component, OnInit } from "@angular/core";
 import { ExampleFormatComponent } from "../../example-format/example-format.component";
+import { ExampleBasicAdvSwitchComponent } from "../../example-basic-adv-switch/example-basic-adv-switch.component";
 import { GgcMapComponent, Webservice } from "@kadaster/ggc-map";
 import { GgcLegendComponent } from "@kadaster/ggc-legend";
 import { ComponentInfo } from "../../component-info.model";
@@ -9,7 +10,12 @@ import { Tags } from "../../tags.enum";
 
 @Component({
   selector: "ggc-home-example-legend-zoom",
-  imports: [ExampleFormatComponent, GgcMapComponent, GgcLegendComponent],
+  imports: [
+    ExampleFormatComponent,
+    ExampleBasicAdvSwitchComponent,
+    GgcMapComponent,
+    GgcLegendComponent
+  ],
   templateUrl: "./example-legend-zoom.component.html",
   styleUrl: "./example-legend-zoom.component.scss"
 })
