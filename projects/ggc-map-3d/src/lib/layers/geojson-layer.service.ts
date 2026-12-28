@@ -76,16 +76,19 @@ export class GeoJsonLayerService extends BaseLayerService {
 
     const data: Resource | string | object =
       config?.resource ?? config?.features ?? url;
-    GeoJsonDataSource.load(data, {
+    void GeoJsonDataSource.load(data, {
       ...loadOptions
-    }).then((dataSource) => {
-      for (const entity of dataSource.entities.values) {
-        entity.name = layer.layerId;
-        if (config?.entitiesFunction !== undefined) {
-          config.entitiesFunction(entity);
+    })
+      .then((dataSource) => {
+        for (const entity of dataSource.entities.values) {
+          entity.name = layer.layerId;
+          if (config?.entitiesFunction !== undefined) {
+            config.entitiesFunction(entity);
+          }
         }
-      }
-      (this.layers as DataSourceCollection).add(dataSource).then((item) => {
+        return (this.layers as DataSourceCollection).add(dataSource);
+      })
+      .then((item) => {
         this.layerMap.set(layer.layerId, {
           layer: item as GeoJsonDataSource,
           showFromDataset: true
@@ -93,7 +96,6 @@ export class GeoJsonLayerService extends BaseLayerService {
         this.layerIdToCesiumLayer.set(layer.layerId, item);
         super.addLayer(url, layer);
       });
-    });
   }
 
   getEnabled(layerId: string): boolean | undefined {

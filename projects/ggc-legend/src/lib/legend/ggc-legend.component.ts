@@ -441,7 +441,7 @@ export class GgcLegendComponent implements OnInit {
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((event) => {
         if (this.effectiveMapIndex() == event.mapIndex && event.legend) {
-          this.addLegend(event.legend);
+          void this.addLegend(event.legend);
         }
       });
   }
@@ -464,7 +464,7 @@ export class GgcLegendComponent implements OnInit {
         this.effectiveMapIndex()
       );
     currentLegends.forEach((legend) => {
-      this.addLegend(legend);
+      void this.addLegend(legend);
     });
   }
 

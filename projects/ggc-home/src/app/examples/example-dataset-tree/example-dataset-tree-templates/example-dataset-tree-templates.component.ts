@@ -105,7 +105,7 @@ export class ExampleDatasetTreeTemplatesComponent
     if (!this.datasetTypeCache.has(firstLayerId)) {
       this.datasetTypeCache.set(firstLayerId, "loading");
 
-      this.connectService
+      void this.connectService
         .getTypeOfLayer(firstLayerId, this.mapIndex, ViewerType.TWEE_D)
         .then((type) => {
           this.datasetTypeCache.set(firstLayerId, type.toUpperCase());

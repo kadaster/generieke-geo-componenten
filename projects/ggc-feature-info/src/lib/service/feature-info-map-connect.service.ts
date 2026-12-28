@@ -30,7 +30,7 @@ export class FeatureInfoMapConnectService {
     viewerType: ViewerType
   ): void {
     if (viewerType == ViewerType.TWEE_D) {
-      this.clearHighlightLayer(viewerType, mapIndex).then(() => {
+      void this.clearHighlightLayer(viewerType, mapIndex).then(() => {
         return this.addFeaturesToHighlightLayer([feature], mapIndex);
       });
     }
@@ -110,13 +110,13 @@ export class FeatureInfoMapConnectService {
    */
   startSelect(object: any, mapIndex: string, viewerType: ViewerType): void {
     if (viewerType == ViewerType.TWEE_D) {
-      this.connectService
+      void this.connectService
         .getMapSelectionService()
         .then((selectionService: any) => {
           selectionService?.startSelect(object, mapIndex);
         });
     } else if (viewerType == ViewerType.DRIE_D) {
-      this.connectService
+      void this.connectService
         .getCesiumSelectionService()
         .then((selectionService: any) => {
           selectionService?.addSelection();
@@ -135,7 +135,7 @@ export class FeatureInfoMapConnectService {
     mapIndex: string = DEFAULT_MAPINDEX
   ) {
     if (viewerType == ViewerType.TWEE_D) {
-      this.connectService.getMapService().then((mapService: any) => {
+      void this.connectService.getMapService().then((mapService: any) => {
         mapService?.clearHighlightLayer(mapIndex);
       });
     }

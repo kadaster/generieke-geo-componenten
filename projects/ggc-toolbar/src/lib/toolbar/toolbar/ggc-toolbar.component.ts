@@ -105,7 +105,7 @@ export class GgcToolbarComponent implements OnInit {
    * Lifecycle hook, Haalt de kaart op op basis van `mapIndex`.
    */
   ngOnInit(): void {
-    this.init();
+    void this.init();
   }
 
   async init(): Promise<void> {

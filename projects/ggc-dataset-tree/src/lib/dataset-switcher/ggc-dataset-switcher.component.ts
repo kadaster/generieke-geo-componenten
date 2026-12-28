@@ -166,12 +166,12 @@ export class GgcDatasetSwitcherComponent implements OnChanges {
    *
    * @param theme - The theme dat geactiveerd moet worden.
    */
-  private async processMap(theme: Theme) {
+  private processMap(theme: Theme) {
     if (this.activeTheme()) {
-      await this.setVisibilityTheme(this.activeTheme() as Theme, false);
+      this.setVisibilityTheme(this.activeTheme() as Theme, false);
     }
 
-    await this.setVisibilityTheme(theme, true);
+    this.setVisibilityTheme(theme, true);
     this.activeTheme.set(theme);
   }
 
@@ -194,7 +194,7 @@ export class GgcDatasetSwitcherComponent implements OnChanges {
    * @param theme - Theme waarvan de lagen aangepast moeten worden.
    * @param visible - Gewenste zichtbaarheid.
    */
-  private async setVisibilityTheme(theme: Theme, visible: boolean) {
+  private setVisibilityTheme(theme: Theme, visible: boolean) {
     theme.datasets.forEach((dataset: Dataset) =>
       dataset.services.forEach(
         async (service: DatasetTreeWebservice) =>
@@ -222,7 +222,7 @@ export class GgcDatasetSwitcherComponent implements OnChanges {
    * - update {@link activeTheme};
    * - emit een {@link DatasetSwitcherEvent}.
    */
-  private async setInitialActiveTheme() {
+  private setInitialActiveTheme() {
     const themes = this.themes();
 
     if (!themes.length) return;
