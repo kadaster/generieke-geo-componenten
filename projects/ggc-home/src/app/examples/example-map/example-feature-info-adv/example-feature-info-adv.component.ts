@@ -1,5 +1,6 @@
 import { Component, inject, OnInit } from "@angular/core";
 import { ExampleFormatComponent } from "../../example-format/example-format.component";
+import { ExampleBasicAdvSwitchComponent } from "../../example-basic-adv-switch/example-basic-adv-switch.component";
 import { GgcMapComponent, GgcMapService, Webservice } from "@kadaster/ggc-map";
 import {
   FeatureInfoDisplayType,
@@ -18,6 +19,7 @@ import Stroke from "ol/style/Stroke";
   selector: "ggc-home-example-feature-info-adv",
   imports: [
     ExampleFormatComponent,
+    ExampleBasicAdvSwitchComponent,
     GgcFeatureInfoComponent,
     GgcMapComponent,
     FormsModule

@@ -76,14 +76,10 @@
       </div>
       <div class="col-xl-2 col-md-2 col-sm-12">
         <div class="options-toggle">
-          <label class="switch">
-            <input
-              type="button"
-              (click)="goToPage('/search-location')"
-            />
-            <span class="slider round checked"></span>
-            Extra opties
-          </label>
+          <ggc-home-example-basic-adv-switch
+            route="/search-location"
+            [advanced]="true"
+          />
         </div>
         <div class="search-results-options">
           <h6 class="option-section-heading">Configureren zoeksuggesties</h6>

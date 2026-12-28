@@ -1,5 +1,6 @@
 import { Component, inject, OnInit } from "@angular/core";
 import { ExampleFormatComponent } from "../../example-format/example-format.component";
+import { ExampleBasicAdvSwitchComponent } from "../../example-basic-adv-switch/example-basic-adv-switch.component";
 import { ComponentInfo } from "../../component-info.model";
 import {
   GgcMapComponent,
@@ -20,6 +21,7 @@ import { RouterLink } from "@angular/router";
     GgcDatasetTreeComponent,
     FormsModule,
     ExampleFormatComponent,
+    ExampleBasicAdvSwitchComponent,
     RouterLink
   ],
   templateUrl: "./example-dataset-tree-adv.component.html",

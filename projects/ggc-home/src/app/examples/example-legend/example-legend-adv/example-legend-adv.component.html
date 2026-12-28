@@ -105,14 +105,10 @@
 
       <div class="col-xl-2 col-md-2 col-sm-12">
         <div class="row options-toggle">
-          <label class="switch">
-            <input
-              (click)="goToPage('/legend-basic')"
-              type="button"
-            />
-            <span class="slider round checked"></span>
-            Extra opties
-          </label>
+          <ggc-home-example-basic-adv-switch
+            route="/legend-basic"
+            [advanced]="true"
+          />
         </div>
         <br />
         <div>

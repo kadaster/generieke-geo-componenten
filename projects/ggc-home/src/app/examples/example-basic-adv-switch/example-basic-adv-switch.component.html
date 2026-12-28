@@ -1,0 +1,13 @@
+<button
+  type="button"
+  class="basic-adv-switch"
+  [routerLink]="route()"
+  [attr.aria-pressed]="advanced()"
+>
+  <span
+    class="indicator"
+    [class.checked]="advanced()"
+    aria-hidden="true"
+  ></span>
+  Extra opties
+</button>

@@ -54,11 +54,10 @@
       <!-- DOCS:END functionality -->
       <div class="col-xl-2 col-lg-2 col-md-2 col-sm-12 mt-3 mt-md-0">
         <div class="row options-toggle">
-          <label class="switch">
-            <input (click)="goToPage('/legend-advanced')" type="button" />
-            <span class="slider round"></span>
-            Extra opties
-          </label>
+          <ggc-home-example-basic-adv-switch
+            route="/legend-advanced"
+            [advanced]="false"
+          />
         </div>
       </div>
     </div>

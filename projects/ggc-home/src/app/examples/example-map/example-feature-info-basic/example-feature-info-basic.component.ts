@@ -1,5 +1,6 @@
 import { Component, OnInit, ChangeDetectionStrategy } from "@angular/core";
 import { ExampleFormatComponent } from "../../example-format/example-format.component";
+import { ExampleBasicAdvSwitchComponent } from "../../example-basic-adv-switch/example-basic-adv-switch.component";
 import { GgcMapComponent, Webservice } from "@kadaster/ggc-map";
 import { GgcFeatureInfoComponent } from "@kadaster/ggc-feature-info";
 import { ComponentInfo } from "../../component-info.model";
@@ -9,7 +10,12 @@ import { Tags } from "../../tags.enum";
 
 @Component({
   selector: "ggc-home-example-feature-info-basic",
-  imports: [ExampleFormatComponent, GgcFeatureInfoComponent, GgcMapComponent],
+  imports: [
+    ExampleFormatComponent,
+    ExampleBasicAdvSwitchComponent,
+    GgcFeatureInfoComponent,
+    GgcMapComponent
+  ],
   templateUrl: "./example-feature-info-basic.component.html"
 })
 export class ExampleFeatureInfoBasicComponent

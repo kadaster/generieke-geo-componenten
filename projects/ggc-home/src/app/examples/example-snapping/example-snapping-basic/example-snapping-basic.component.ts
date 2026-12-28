@@ -9,6 +9,7 @@ import {
   SnapOptions
 } from "@kadaster/ggc-map";
 import { ExampleFormatComponent } from "../../example-format/example-format.component";
+import { ExampleBasicAdvSwitchComponent } from "../../example-basic-adv-switch/example-basic-adv-switch.component";
 import Style from "ol/style/Style";
 import Stroke from "ol/style/Stroke";
 import { ComponentInfo } from "../../component-info.model";
@@ -23,6 +24,7 @@ import { MapComponentDrawTypes } from "@kadaster/ggc-models";
     GgcLayerBrtAchtergrondkaartComponent,
     GgcMapComponent,
     ExampleFormatComponent,
+    ExampleBasicAdvSwitchComponent,
     GgcGeojsonLayerComponent
   ],
   templateUrl: "./example-snapping-basic.component.html"
