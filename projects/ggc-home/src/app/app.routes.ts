@@ -2,6 +2,7 @@ import { Routes } from "@angular/router";
 import { ExampleSnappingBasicComponent } from "./examples/example-snapping/example-snapping-basic/example-snapping-basic.component";
 import { ExampleSnappingAdvComponent } from "./examples/example-snapping/example-snapping-adv/example-snapping-adv.component";
 import { ExampleSearchLocationComponent } from "./examples/example-search-location/example-search-location/example-search-location.component";
+import { ExampleSimulteClickOnMapComponent } from "./examples/example-search-location/example-search-location-simulte-click-on-map/example-search-location-simulte-click-on-map.component";
 import { ExampleIndexComponent } from "./examples/example-index/example-index.component";
 import { ExampleDatasetTreeBasicComponent } from "./examples/example-dataset-tree/example-dataset-tree-basic/example-dataset-tree-basic.component";
 import { ExampleDatasetTreeAdvComponent } from "./examples/example-dataset-tree/example-dataset-tree-adv/example-dataset-tree-adv.component";
@@ -269,6 +270,12 @@ export const routes: Routes = [
     title: "Zoeken | GGC-Home",
     component: ExampleSearchLocationComponent,
     data: { label: "search-location" }
+  },
+  {
+    path: "search-location-simulte-click-on-map",
+    title: "Zoekresultaten selecteren | GGC-Home",
+    component: ExampleSimulteClickOnMapComponent,
+    data: { label: "search-location-simulte-click-on-map" }
   },
   {
     path: "search-location-adv",

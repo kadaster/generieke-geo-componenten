@@ -44,6 +44,11 @@ import { PdokLocationApiService } from "../service/pdok-location-api.service";
 import { SearchLocationOptions } from "../model/search-location-options.model";
 import { GgcSearchLocationConnectService } from "../service/connect.service";
 import { ViewerType } from "@kadaster/ggc-models";
+import { MapBrowserEvent } from "ol";
+import GeoJSON from "ol/format/GeoJSON";
+import LineString from "ol/geom/LineString";
+import Point from "ol/geom/Point";
+import Polygon from "ol/geom/Polygon";
 
 const BTN_SUFFIX = "btn-form-icon";
 const proj4 = (proj4x as any).default;
@@ -501,8 +506,9 @@ export class GgcSearchLocationComponent implements OnChanges, OnInit {
     );
     this.showSuggestions.set(false);
     this.showCurrentLocation.set(false);
-    this.processZoomToResult(feature);
-    this.processMarkResult(feature);
+    await this.processZoomToResult(feature);
+    await this.processSimulateClickOnMap(feature);
+    await this.processMarkResult(feature);
   }
 
   /**
@@ -660,6 +666,64 @@ export class GgcSearchLocationComponent implements OnChanges, OnInit {
         }
       }
     }
+  }
+
+  private async processSimulateClickOnMap(
+    feature: PdokLocationApiSearchFeature | number[]
+  ) {
+    if (
+      !this.searchLocationOptions()?.simulateClickOnMap ||
+      !this.searchLocationOptions()?.zoomToResult ||
+      this.viewerType() !== ViewerType.TWEE_D
+    ) {
+      return;
+    }
+
+    const mapService = (await this.connectService.getMapService()) as any;
+    if (!mapService) {
+      return;
+    }
+
+    let coordinates: number[] | undefined;
+    if (Array.isArray(feature)) {
+      coordinates = feature;
+    } else if (
+      feature.geometry &&
+      "type" in feature.geometry &&
+      ["Point", "LineString", "Polygon"].includes(String(feature.geometry.type))
+    ) {
+      const geometry = new GeoJSON().readGeometry(
+        JSON.stringify(feature.geometry)
+      );
+      if (geometry instanceof Point) {
+        coordinates = geometry.getCoordinates();
+      } else if (geometry instanceof LineString) {
+        coordinates = geometry.getFirstCoordinate();
+      } else if (geometry instanceof Polygon) {
+        coordinates = geometry.getInteriorPoint().getCoordinates();
+      }
+    }
+
+    if (
+      !coordinates ||
+      !Number.isFinite(coordinates[0]) ||
+      !Number.isFinite(coordinates[1])
+    ) {
+      return;
+    }
+    coordinates = coordinates.slice(0, 2);
+
+    const map = mapService.getMap(this.searchLocationOptions()?.mapIndex);
+    map.renderSync();
+    const pixel = map.getPixelFromCoordinate(coordinates);
+    const mapBrowserEvent = new MapBrowserEvent(
+      "singleclick",
+      map,
+      new PointerEvent("click")
+    );
+    mapBrowserEvent.coordinate = coordinates;
+    mapBrowserEvent.pixel = pixel;
+    map.handleMapBrowserEvent(mapBrowserEvent);
   }
 
   /**

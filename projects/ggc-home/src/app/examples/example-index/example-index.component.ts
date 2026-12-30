@@ -1,5 +1,6 @@
 import { Component, inject, ViewEncapsulation } from "@angular/core";
 import { ExampleSearchLocationComponent } from "../example-search-location/example-search-location/example-search-location.component";
+import { ExampleSimulteClickOnMapComponent } from "../example-search-location/example-search-location-simulte-click-on-map/example-search-location-simulte-click-on-map.component";
 import { ExampleSnappingBasicComponent } from "../example-snapping/example-snapping-basic/example-snapping-basic.component";
 import { ComponentInfo } from "../component-info.model";
 import { RouterLink } from "@angular/router";
@@ -100,6 +101,7 @@ export class ExampleIndexComponent {
   protected available2D3D: Tags[] = [Tags.TWEED, Tags.DRIED];
   protected cards: ComponentInfo[] = [
     new ExampleSearchLocationComponent().componentInfo,
+    new ExampleSimulteClickOnMapComponent().componentInfo,
     new ExampleSearchLocationOnlyLocationComponent().componentInfo,
     new ExampleDatasetTreeBasicComponent().componentInfo,
     new ExampleDatasetTreeBasicListComponent().componentInfo,
