@@ -48,4 +48,11 @@ export interface SearchLocationOptions {
    * De custom collections waarin dit zoekcomponent moet zoeken. Voor elke collectie moet het id, version en relevance worden opgegeven.
    */
   customCollections?: SearchCollection[];
+  /**
+   * Indien true, wordt na het zoomen een klik op de kaart gesimuleerd bij het selecteren van een resultaat.
+   * Dit werkt alleen als ook `zoomToResult` true is. Default is false.
+   * Hierop kan bijvoorbeeld automatisch een zoekresultaat worden toegevoegd aan een selectie of worden getoond in een feature-info.
+   * Dit is alleen geïmplementeerd voor 2D viewers. De kaart waarop de klik wordt gesimuleerd wordt gekozen op basis van de gekoppelde mapIndex.
+   */
+  simulateClickOnMap?: boolean;
 }

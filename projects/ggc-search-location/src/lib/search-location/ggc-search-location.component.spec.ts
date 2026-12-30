@@ -11,8 +11,12 @@ import {
 } from "../model/search-component-event.model";
 import { HttpErrorResponse, provideHttpClient } from "@angular/common/http";
 import { SearchLocationOptions } from "../model/search-location-options.model";
-import { PdokLocationApiSearchResponse } from "../model/pdok-location-api-collection.model";
+import {
+  PdokLocationApiSearchFeature,
+  PdokLocationApiSearchResponse
+} from "../model/pdok-location-api-collection.model";
 import { provideHttpClientTesting } from "@angular/common/http/testing";
+import { ViewerType } from "@kadaster/ggc-models";
 
 describe("GgcSearchLocationComponent", () => {
   let component: GgcSearchLocationComponent;
@@ -28,6 +32,24 @@ describe("GgcSearchLocationComponent", () => {
     properties: { displayName: "Utrecht", href: "api/item/1" },
     geometry: { type: "Point", coordinates: [150000, 450000] }
   };
+
+  const searchFeatureWithGeometry = (
+    geometry: object
+  ): PdokLocationApiSearchFeature => ({
+    id: "1",
+    type: "Feature",
+    bbox: [0, 0, 10, 10],
+    geometry,
+    properties: {
+      collection_geometry_type: "",
+      collection_id: "",
+      collection_version: 1,
+      display_name: "Utrecht",
+      highlight: "",
+      href: [],
+      score: 1
+    }
+  });
 
   beforeEach(() => {
     pdokServiceSpy = {
@@ -359,6 +381,109 @@ describe("GgcSearchLocationComponent", () => {
       );
       expect(component["inputValue"]()).toBe("");
     });
+  });
+
+  describe("Simulated map clicks", () => {
+    it.each([
+      {
+        name: "coordinate array",
+        feature: [150000, 450000],
+        coordinates: [150000, 450000]
+      },
+      {
+        name: "point",
+        feature: { type: "Point", coordinates: [10, 20] },
+        coordinates: [10, 20]
+      },
+      {
+        name: "line string",
+        feature: {
+          type: "LineString",
+          coordinates: [
+            [1, 2],
+            [3, 4]
+          ]
+        },
+        coordinates: [1, 2]
+      },
+      {
+        name: "polygon with a hole",
+        feature: {
+          type: "Polygon",
+          coordinates: [
+            [
+              [0, 0],
+              [10, 0],
+              [10, 10],
+              [0, 10],
+              [0, 0]
+            ],
+            [
+              [4, 4],
+              [4, 6],
+              [6, 6],
+              [6, 4],
+              [4, 4]
+            ]
+          ]
+        },
+        coordinates: [2, 5]
+      }
+    ])(
+      "should simulate a click for a $name",
+      async ({ feature, coordinates }) => {
+        const map = {
+          renderSync: vi.fn(),
+          getPixelFromCoordinate: vi.fn().mockReturnValue([30, 40]),
+          handleMapBrowserEvent: vi.fn()
+        };
+        mapServiceMock.getMap = vi.fn().mockReturnValue(map);
+        fixture.componentRef.setInput("searchLocationOptions", {
+          simulateClickOnMap: true,
+          zoomToResult: true,
+          mapIndex: "test-map"
+        });
+        fixture.detectChanges();
+
+        await component["processSimulateClickOnMap"](
+          Array.isArray(feature) ? feature : searchFeatureWithGeometry(feature)
+        );
+
+        expect(mapServiceMock.getMap).toHaveBeenCalledWith("test-map");
+        expect(map.getPixelFromCoordinate).toHaveBeenCalledWith(coordinates);
+        expect(map.handleMapBrowserEvent).toHaveBeenCalledWith(
+          expect.objectContaining({
+            type: "singleclick",
+            coordinate: coordinates,
+            pixel: [30, 40]
+          })
+        );
+      }
+    );
+
+    it.each([
+      { simulateClickOnMap: false, zoomToResult: true },
+      { simulateClickOnMap: true, zoomToResult: false },
+      { simulateClickOnMap: true },
+      {
+        simulateClickOnMap: true,
+        zoomToResult: true,
+        viewerType: ViewerType.DRIE_D
+      }
+    ])(
+      "should not connect to a map when the click or zoom is disabled or using a 3D viewer: %o",
+      async (searchLocationOptions) => {
+        fixture.componentRef.setInput(
+          "searchLocationOptions",
+          searchLocationOptions
+        );
+        fixture.detectChanges();
+
+        await component["processSimulateClickOnMap"]([1, 2]);
+
+        expect(connectServiceSpy.getMapService).not.toHaveBeenCalled();
+      }
+    );
   });
 
   describe("Foutafhandeling", () => {

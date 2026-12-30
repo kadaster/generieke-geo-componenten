@@ -1,0 +1,121 @@
+<ggc-home-example-format
+  [pathModule]="urlComponentModule"
+  [title]="componentInfo.title"
+  [urlTSDocs]="tsDocsUrl"
+>
+  @if (componentInfo.tags && componentInfo.tags.length > 0) {
+    <div page-labels>
+      @for (tag of componentInfo.tags; track tag) {
+        <span class="badge rounded-pill tag-technical mx-1">{{
+          tag.toLocaleLowerCase()
+        }}</span>
+      }
+    </div>
+  }
+
+  <div page-introduction>
+    <p>{{ componentInfo.introduction }}</p>
+    <p>
+      Kies een kaartlaag. Deze kaartlaag wordt weergegeven in de kaart en de
+      zoekbalk zoekt in de collectie van de gekozen laag. Bij het kiezen van een
+      zoekresultaat wordt een klik op de kaart gesimuleerd met de optie
+      <code>simulateClickOnMap</code>. Hierdoor wordt het object aan de selectie
+      toegevoegd en verschijnt de informatie in Feature Info. Om deze
+      functionaliteit te laten werken moet ook
+      <code>zoomToResult</code> aanstaan.
+    </p>
+    <p>
+      Met single select wordt steeds één object geselecteerd. Met multi select
+      kunnen meerdere objecten worden toegevoegd. De selectie kan ook nog steeds
+      bewerkt worden door zelf te klikken op de kaart.
+    </p>
+  </div>
+
+  <div page-functionality>
+    <div class="row">
+      <!-- DOCS:START functionality -->
+      <div class="col-xl-4 col-lg-5 col-md-5 col-sm-12">
+        <fieldset class="ggc-fieldset" [disabled]="mapConfig.length === 0">
+          <legend>Zoekcollectie</legend>
+          <label for="province-layer">
+            <input
+              id="province-layer"
+              [(ngModel)]="selectedMapLayer"
+              (ngModelChange)="handleMapLayerChange()"
+              name="mapLayer"
+              type="radio"
+              value="provincies"
+            />
+            Provincies (OGC API Features)
+          </label>
+          <label for="municipality-layer">
+            <input
+              id="municipality-layer"
+              [(ngModel)]="selectedMapLayer"
+              (ngModelChange)="handleMapLayerChange()"
+              name="mapLayer"
+              type="radio"
+              value="gemeentes"
+            />
+            Gemeentes (WFS)
+          </label>
+          <label for="address-layer">
+            <input
+              id="address-layer"
+              [(ngModel)]="selectedMapLayer"
+              (ngModelChange)="handleMapLayerChange()"
+              name="mapLayer"
+              type="radio"
+              value="adressen"
+            />
+            Adressen (WMS)
+          </label>
+        </fieldset>
+        <fieldset class="ggc-fieldset">
+          <legend>Selectiemodus</legend>
+          <label for="single-select">
+            <input
+              id="single-select"
+              [(ngModel)]="selectMode"
+              (ngModelChange)="handleSelectModeChange()"
+              name="selectMode"
+              type="radio"
+              value="single"
+            />
+            Single select
+          </label>
+          <label for="multi-select">
+            <input
+              id="multi-select"
+              [(ngModel)]="selectMode"
+              (ngModelChange)="handleSelectModeChange()"
+              name="selectMode"
+              type="radio"
+              value="multi"
+            />
+            Multi select
+          </label>
+        </fieldset>
+        <section aria-labelledby="feature-info-title">
+          <h2 id="feature-info-title">Feature Info</h2>
+          <ggc-feature-info
+            [mapIndex]="mapIndex"
+            [autoStartSelect]="false"
+            [hidePagerWithOneFeature]="true"
+          ></ggc-feature-info>
+        </section>
+      </div>
+      <div class="col-xl-8 col-lg-7 col-md-7 col-sm-12">
+        <div class="search-bar">
+          <ggc-search-location
+            [searchLocationOptions]="searchLocationOptions"
+          ></ggc-search-location>
+        </div>
+        <div class="map-container">
+          <ggc-map [mapIndex]="mapIndex" [webServices]="mapConfig"></ggc-map>
+        </div>
+      </div>
+      <!-- DOCS:END functionality -->
+    </div>
+  </div>
+</ggc-home-example-format>
